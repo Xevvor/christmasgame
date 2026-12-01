@@ -1,17 +1,39 @@
 extends Node2D
 
-const FLAKES := 36
+const CELL_SIZE := 128
+const LANES := 7
+const SWAY := 3.0
+const SOFT := Color(0.99, 0.97, 0.90, 0.32)
+const BRIGHT := Color(0.99, 0.97, 0.90, 0.57)
+
 var elapsed := 0.0
 
 func _process(delta: float) -> void:
 	elapsed += delta
 	queue_redraw()
 
-func _draw() -> void:
-	var size := get_viewport_rect().size
-	for i in range(FLAKES):
-		var x := fposmod(i * 83.0 + elapsed * (4.4 + (i % 3)) + 3.0 * sin(elapsed + i), size.x)
-		var y := fposmod(i * 61.0 + elapsed * (9.0 + (i % 5)), size.y)
-		var color := Color(0.99, 0.97, 0.90, 0.57 if i % 4 == 0 else 0.32)
-		draw_rect(Rect2(Vector2(floorf(x), floorf(y)), Vector2.ONE), color)
+func flake_position(cell: Vector2i, lane: int, time: float) -> Vector2:
+	var seed := hash(Vector3i(cell.x, cell.y, lane))
+	var start := Vector2(seed % CELL_SIZE, (seed >> 8) % CELL_SIZE)
+	var sway := SWAY * sin(time + float((seed >> 16) % 628) * 0.01)
+	return Vector2(cell * CELL_SIZE) + start + wind(lane) * time + Vector2(sway, 0.0)
 
+func wind(lane: int) -> Vector2:
+	return Vector2(4.4 + (lane % 3), 9.0 + (lane % 5))
+
+func _draw() -> void:
+	var visible := get_global_transform_with_canvas().affine_inverse() * get_viewport_rect()
+	# Query the grid upstream of the view. Grid cells are stable flake IDs,
+	# so entering the query never resets a flake's position or age.
+	for lane in range(LANES):
+		var upstream := visible.grow(SWAY + 1.0)
+		upstream.position -= wind(lane) * elapsed
+		var first := Vector2i((upstream.position / CELL_SIZE).floor())
+		var last := Vector2i((upstream.end / CELL_SIZE).floor())
+		for y in range(first.y, last.y + 1):
+			for x in range(first.x, last.x + 1):
+				var cell := Vector2i(x, y)
+				var point := flake_position(cell, lane, elapsed).floor()
+				if visible.has_point(point):
+					var bright := hash(Vector3i(x, y, lane)) % 4 == 0
+					draw_rect(Rect2(point, Vector2.ONE), BRIGHT if bright else SOFT)

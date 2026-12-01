@@ -36,7 +36,10 @@ var help_tween: Tween
 func _ready() -> void:
 	ground.z_index = -2
 	populate()
-	interface.add_child(Snow.new())
+	var snowfall := Snow.new()
+	snowfall.name = "Snowfall"
+	snowfall.z_index = 1
+	add_child(snowfall)
 	build_interface()
 
 func populate() -> void:
