@@ -6,10 +6,13 @@ const WindTree := preload("res://scripts/wind_tree.gd")
 const PLAYER_ART := preload("res://art/cartoon/traveler.png")
 const ELIN_ART := preload("res://art/cartoon/elin.png")
 const MIKA_ART := preload("res://art/cartoon/mika.png")
-const PINES := [preload("res://art/pine.png"), preload("res://art/spruce.png")]
-const SHRUB := preload("res://art/shrub.png")
-const ROCK := preload("res://art/rock.png")
-const LANTERN := preload("res://art/lantern.png")
+const PINES := [preload("res://art/cartoon/pine.png"), preload("res://art/cartoon/spruce.png")]
+const SHRUB := preload("res://art/cartoon/shrub.png")
+const ROCK := preload("res://art/cartoon/rock.png")
+const LANTERN := preload("res://art/cartoon/lantern.png")
+const STUMP := preload("res://art/cartoon/stump.png")
+const SIGN := preload("res://art/cartoon/sign.png")
+const DRIFT := preload("res://art/cartoon/snowdrift.png")
 const MAP_SIZE := Vector2i(640, 384)
 
 @onready var ground: TileMapLayer = $Ground
@@ -34,39 +37,54 @@ func populate() -> void:
 	barrier(Vector2(644, 192), Vector2(16, 384))
 	barrier(Vector2(320, -4), Vector2(640, 16))
 	barrier(Vector2(320, 388), Vector2(640, 16))
-	var trees := [Vector2(32, 126), Vector2(61, 110), Vector2(105, 88), Vector2(124, 125),
-		Vector2(174, 89), Vector2(213, 104), Vector2(261, 83), Vector2(298, 112),
-		Vector2(351, 86), Vector2(414, 105), Vector2(445, 83), Vector2(482, 125),
-		Vector2(545, 99), Vector2(588, 123), Vector2(622, 95), Vector2(26, 255),
-		Vector2(63, 273), Vector2(103, 241), Vector2(144, 300), Vector2(186, 253),
-		Vector2(218, 278), Vector2(267, 252), Vector2(301, 295), Vector2(374, 272),
-		Vector2(413, 241), Vector2(463, 271), Vector2(504, 247), Vector2(549, 296),
-		Vector2(585, 254), Vector2(624, 276), Vector2(80, 352), Vector2(248, 363),
-		Vector2(398, 349), Vector2(563, 361), Vector2(144, 46), Vector2(381, 37)]
+	var trees := [
+		Vector2(24, 136), Vector2(47, 118), Vector2(70, 127), Vector2(82, 105),
+		Vector2(100, 134), Vector2(79, 156), Vector2(119, 111), Vector2(42, 94),
+		Vector2(247, 140), Vector2(268, 124), Vector2(282, 146), Vector2(301, 131),
+		Vector2(290, 109), Vector2(315, 103), Vector2(331, 122), Vector2(320, 152),
+		Vector2(489, 119), Vector2(513, 105), Vector2(538, 119), Vector2(529, 140),
+		Vector2(562, 122), Vector2(583, 140), Vector2(606, 108),
+		Vector2(45, 271), Vector2(67, 254), Vector2(87, 279), Vector2(97, 251),
+		Vector2(111, 294), Vector2(130, 276), Vector2(66, 308),
+		Vector2(247, 287), Vector2(270, 265), Vector2(289, 287), Vector2(307, 271),
+		Vector2(289, 315), Vector2(317, 305), Vector2(331, 324),
+		Vector2(487, 265), Vector2(511, 247), Vector2(533, 273), Vector2(551, 246),
+		Vector2(574, 268), Vector2(601, 255), Vector2(612, 280),
+		Vector2(120, 66), Vector2(151, 59), Vector2(375, 61), Vector2(401, 75),
+		Vector2(174, 353), Vector2(204, 367), Vector2(453, 335), Vector2(480, 354)]
 	for i in range(trees.size()):
 		var tree := WindTree.new()
 		tree.name = "Pine%02d" % (i + 1)
 		tree.position = trees[i]
 		tree.phase = i * 0.77
-		tree.plant(PINES[i % 2])
+		var silhouette := AtlasTexture.new()
+		silhouette.atlas = PINES[i % 2]
+		silhouette.region = Rect2i(108, 0, 36, 44)
+		tree.plant(silhouette)
 		world.add_child(tree)
-	for point in [Vector2(140, 180), Vector2(270, 153), Vector2(428, 198), Vector2(543, 168)]:
+	for point in [Vector2(118, 206), Vector2(241, 189), Vector2(327, 191), Vector2(430, 184), Vector2(554, 182)]:
 		place_prop(LANTERN, point, 4)
-	for point in [Vector2(80, 163), Vector2(168, 237), Vector2(232, 128),
-		Vector2(323, 224), Vector2(360, 127), Vector2(533, 221), Vector2(605, 224),
-		Vector2(331, 336), Vector2(116, 324)]:
+	for point in [Vector2(82, 235), Vector2(97, 230), Vector2(137, 147),
+		Vector2(259, 172), Vector2(291, 160), Vector2(488, 178), Vector2(517, 198),
+		Vector2(573, 220), Vector2(605, 223), Vector2(161, 303)]:
 		place_prop(SHRUB, point, 0)
-	for point in [Vector2(55, 215), Vector2(151, 147), Vector2(242, 219),
-		Vector2(310, 161), Vector2(388, 232), Vector2(576, 152), Vector2(465, 331)]:
+	for point in [Vector2(56, 222), Vector2(162, 173), Vector2(221, 256),
+		Vector2(451, 230), Vector2(476, 239), Vector2(589, 178), Vector2(622, 169)]:
 		place_prop(ROCK, point, 4)
-	add_villager("Elin", ELIN_ART, Vector2(218, 166),
+	for point in [Vector2(116, 161), Vector2(311, 241), Vector2(484, 130)]:
+		place_prop(STUMP, point, 4)
+	for point in [Vector2(137, 243), Vector2(174, 245), Vector2(267, 234), Vector2(313, 210),
+		Vector2(445, 247), Vector2(505, 163), Vector2(560, 218), Vector2(368, 280)]:
+		place_prop(DRIFT, point, 0)
+	place_prop(SIGN, Vector2(176, 191), 4)
+	add_villager("Elin", ELIN_ART, Vector2(216, 184),
 		["Welcome to Winter Crossing. You picked a quiet morning.", "Follow the lanterns. They keep the old road visible after a snowfall."])
 	var mika := add_villager("Mika", MIKA_ART, Vector2(342, 183),
 		["I'm checking the lanterns before the next flurry.", "The spruce by the bend always catches the first snow."])
 	mika.route = [Vector2(374, 177), Vector2(405, 178), Vector2(401, 212), Vector2(350, 211), Vector2(342, 183)]
 	player = Player.new()
 	player.name = "Player"
-	player.position = Vector2(191, 191)
+	player.position = Vector2(194, 205)
 	player.dress(PLAYER_ART)
 	world.add_child(player)
 	var camera := Camera2D.new()
@@ -91,7 +109,8 @@ func place_prop(texture: Texture2D, point: Vector2, radius: float) -> void:
 	prop.texture = texture
 	prop.position = point
 	prop.centered = false
-	prop.offset = Vector2(-floorf(texture.get_width() / 2.0), -texture.get_height() + 2)
+	var anchor_x := 7.0 if texture == LANTERN else floorf(texture.get_width() / 2.0)
+	prop.offset = Vector2(-anchor_x, -texture.get_height() + 2)
 	world.add_child(prop)
 	if radius > 0.0:
 		var body := StaticBody2D.new()
