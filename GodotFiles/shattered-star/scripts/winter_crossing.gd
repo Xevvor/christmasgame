@@ -57,10 +57,8 @@ func populate() -> void:
 		tree.name = "Pine%02d" % (i + 1)
 		tree.position = trees[i]
 		tree.phase = i * 0.77
-		var silhouette := AtlasTexture.new()
-		silhouette.atlas = PINES[i % 2]
-		silhouette.region = Rect2i(108, 0, 36, 44)
-		tree.plant(silhouette)
+		tree.wind_rate = 0.79 + float((i * 13) % 17) / 37.0
+		tree.plant(PINES[i % 2])
 		world.add_child(tree)
 	for point in [Vector2(118, 206), Vector2(241, 189), Vector2(327, 191), Vector2(430, 184), Vector2(554, 182)]:
 		place_prop(LANTERN, point, 4)
