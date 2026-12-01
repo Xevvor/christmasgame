@@ -84,7 +84,7 @@ func populate() -> void:
 	for point in [Vector2(116, 161), Vector2(311, 241), Vector2(484, 130)]:
 		place_prop(STUMP, point, 4)
 	for point in [Vector2(137, 243), Vector2(174, 258), Vector2(267, 234), Vector2(322, 225),
-		Vector2(445, 247), Vector2(495, 202), Vector2(560, 218), Vector2(368, 280)]:
+		Vector2(445, 247), Vector2(495, 216), Vector2(560, 218), Vector2(368, 280)]:
 		place_prop(DRIFT, point, 0)
 	place_prop(SIGN, Vector2(176, 191), 4)
 	add_villager("Elin", ELIN_ART, Vector2(216, 184),
