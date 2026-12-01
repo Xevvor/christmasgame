@@ -75,16 +75,16 @@ func populate() -> void:
 	for point in [Vector2(108, 231), Vector2(198, 180), Vector2(308, 214), Vector2(416, 133), Vector2(526, 188)]:
 		place_prop(LANTERN, point, 4)
 	for point in [Vector2(82, 235), Vector2(97, 230), Vector2(137, 147),
-		Vector2(259, 172), Vector2(291, 160), Vector2(488, 178), Vector2(517, 198),
-		Vector2(573, 220), Vector2(605, 223), Vector2(161, 303)]:
+		Vector2(259, 161), Vector2(291, 155), Vector2(488, 228), Vector2(517, 198),
+		Vector2(573, 230), Vector2(605, 231), Vector2(161, 303)]:
 		place_prop(SHRUB, point, 0)
 	for point in [Vector2(56, 222), Vector2(162, 173), Vector2(221, 256),
-		Vector2(451, 230), Vector2(476, 239), Vector2(589, 178), Vector2(622, 169)]:
+		Vector2(461, 247), Vector2(476, 239), Vector2(589, 161), Vector2(622, 169)]:
 		place_prop(ROCK, point, 4)
 	for point in [Vector2(116, 161), Vector2(311, 241), Vector2(484, 130)]:
 		place_prop(STUMP, point, 4)
-	for point in [Vector2(137, 243), Vector2(174, 245), Vector2(267, 234), Vector2(322, 225),
-		Vector2(445, 247), Vector2(505, 163), Vector2(560, 218), Vector2(368, 280)]:
+	for point in [Vector2(137, 243), Vector2(174, 258), Vector2(267, 234), Vector2(322, 225),
+		Vector2(445, 247), Vector2(495, 202), Vector2(560, 218), Vector2(368, 280)]:
 		place_prop(DRIFT, point, 0)
 	place_prop(SIGN, Vector2(176, 191), 4)
 	add_villager("Elin", ELIN_ART, Vector2(216, 184),
