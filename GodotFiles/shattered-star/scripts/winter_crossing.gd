@@ -13,6 +13,8 @@ const LANTERN := preload("res://art/cartoon/lantern.png")
 const STUMP := preload("res://art/cartoon/stump.png")
 const SIGN := preload("res://art/cartoon/sign.png")
 const DRIFT := preload("res://art/cartoon/snowdrift.png")
+const Snow := preload("res://scripts/crossing_snow.gd")
+const GroundDetail := preload("res://scripts/crossing_ground_detail.gd")
 const MAP_SIZE := Vector2i(640, 384)
 
 @onready var ground: TileMapLayer = $Ground
@@ -27,9 +29,14 @@ var prompt: Label
 var dialogue: PanelContainer
 var title_label: Label
 var dialogue_text: Label
+var controls_card: PanelContainer
+var help_hint: Label
+var help_tween: Tween
 
 func _ready() -> void:
+	ground.z_index = -2
 	populate()
+	interface.add_child(Snow.new())
 	build_interface()
 
 func populate() -> void:
@@ -59,6 +66,7 @@ func populate() -> void:
 		tree.phase = i * 0.77
 		tree.wind_rate = 0.79 + float((i * 13) % 17) / 37.0
 		tree.plant(PINES[i % 2])
+		add_ground_detail(tree, 8)
 		world.add_child(tree)
 	for point in [Vector2(118, 206), Vector2(241, 189), Vector2(327, 191), Vector2(430, 184), Vector2(554, 182)]:
 		place_prop(LANTERN, point, 4)
@@ -84,6 +92,7 @@ func populate() -> void:
 	player.name = "Player"
 	player.position = Vector2(194, 205)
 	player.dress(PLAYER_ART)
+	add_ground_detail(player, 5)
 	world.add_child(player)
 	var camera := Camera2D.new()
 	camera.name = "FollowCamera"
@@ -98,6 +107,7 @@ func add_villager(person: String, art: Texture2D, point: Vector2, lines: Array[S
 	npc.display_name = person
 	npc.lines = lines
 	npc.dress(art)
+	add_ground_detail(npc, 5)
 	world.add_child(npc)
 	villagers.append(npc)
 	return npc
@@ -111,6 +121,7 @@ func place_prop(texture: Texture2D, point: Vector2, radius: float) -> void:
 	prop.offset = Vector2(-anchor_x, -texture.get_height() + 2)
 	world.add_child(prop)
 	if radius > 0.0:
+		add_ground_detail(prop, 4, texture == LANTERN)
 		var body := StaticBody2D.new()
 		var hitbox := CollisionShape2D.new()
 		var shape := CircleShape2D.new()
@@ -118,6 +129,12 @@ func place_prop(texture: Texture2D, point: Vector2, radius: float) -> void:
 		hitbox.shape = shape
 		body.add_child(hitbox)
 		prop.add_child(body)
+
+func add_ground_detail(parent: Node2D, extent: int, lantern := false) -> void:
+	var detail := GroundDetail.new()
+	detail.extent = extent
+	detail.lantern = lantern
+	parent.add_child(detail)
 
 func barrier(point: Vector2, dimensions: Vector2) -> void:
 	var body := StaticBody2D.new()
@@ -130,87 +147,112 @@ func barrier(point: Vector2, dimensions: Vector2) -> void:
 	add_child(body)
 
 func build_interface() -> void:
-	var plate := Panel.new()
-	plate.position = Vector2(6, 6)
-	plate.size = Vector2(185, 34)
-	plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var plate_style := StyleBoxFlat.new()
-	plate_style.bg_color = Color("#192f3b")
-	plate_style.border_color = Color("#a5c8d1")
-	plate_style.set_border_width_all(1)
-	plate.add_theme_stylebox_override("panel", plate_style)
-	interface.add_child(plate)
-	var header := Label.new()
-	header.position = Vector2(12, 8)
-	header.text = "Winter Crossing"
-	header.add_theme_font_size_override("font_size", 12)
-	header.add_theme_color_override("font_color", Color("#f2c780"))
-	interface.add_child(header)
-	var controls := Label.new()
-	controls.position = Vector2(12, 23)
-	controls.text = "WASD / arrows  Move     F11  Fullscreen"
-	controls.add_theme_font_size_override("font_size", 9)
-	controls.add_theme_color_override("font_color", Color("#e2ecf4"))
-	interface.add_child(controls)
-	prompt = Label.new()
-	prompt.add_theme_font_size_override("font_size", 10)
-	prompt.add_theme_color_override("font_color", Color("#f9e3b4"))
-	prompt.add_theme_color_override("font_outline_color", Color("#152834"))
+	help_hint = label("F1  Controls", 9, Color("#fff0d6"))
+	help_hint.position = Vector2(318, 202)
+	help_hint.add_theme_color_override("font_outline_color", Color("#25264d"))
+	help_hint.add_theme_constant_override("outline_size", 4)
+	interface.add_child(help_hint)
+
+	controls_card = PanelContainer.new()
+	controls_card.name = "Controls"
+	controls_card.position = Vector2(8, 8)
+	controls_card.add_theme_stylebox_override("panel", panel_style())
+	interface.add_child(controls_card)
+	var controls := VBoxContainer.new()
+	controls.add_theme_constant_override("separation", 2)
+	controls_card.add_child(controls)
+	controls.add_child(label("WINTER CROSSING", 11, Color("#ffd365")))
+	controls.add_child(label("WASD / arrows  Move     E / Space  Talk", 9))
+	controls.add_child(label("Esc  Close dialogue     F11  Fullscreen", 9))
+	show_controls()
+
+	prompt = label("", 10, Color("#fff0d6"))
+	prompt.add_theme_color_override("font_outline_color", Color("#25264d"))
 	prompt.add_theme_constant_override("outline_size", 4)
 	prompt.hide()
 	interface.add_child(prompt)
+
 	dialogue = PanelContainer.new()
 	dialogue.name = "Dialogue"
 	interface.add_child(dialogue)
 	dialogue.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
-	dialogue.offset_left = 12
-	dialogue.offset_right = -12
+	dialogue.offset_left = 18
+	dialogue.offset_right = -18
 	dialogue.offset_top = -76
 	dialogue.offset_bottom = -10
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color("#192f3b")
-	style.border_color = Color("#a5c8d1")
-	style.set_border_width_all(1)
-	style.content_margin_left = 10
-	style.content_margin_right = 10
-	style.content_margin_top = 5
-	style.content_margin_bottom = 4
-	dialogue.add_theme_stylebox_override("panel", style)
+	dialogue.add_theme_stylebox_override("panel", panel_style())
 	var content := VBoxContainer.new()
-	content.add_theme_constant_override("separation", 1)
+	content.add_theme_constant_override("separation", 2)
 	dialogue.add_child(content)
-	title_label = Label.new()
-	title_label.add_theme_font_size_override("font_size", 12)
-	title_label.add_theme_color_override("font_color", Color("#f2c780"))
+
+	title_label = label("", 13, Color("#ffd365"))
 	content.add_child(title_label)
-	dialogue_text = Label.new()
-	dialogue_text.add_theme_font_size_override("font_size", 11)
+	dialogue_text = label("", 11)
 	dialogue_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	content.add_child(dialogue_text)
-	var footer := Label.new()
-	footer.text = "E / Space  Continue     Esc  Close"
-	footer.add_theme_font_size_override("font_size", 9)
-	footer.add_theme_color_override("font_color", Color("#a5c8d1"))
+	var footer := label("E / Space  Continue    •    Esc  Close", 9, Color("#b8c2ec"))
+	footer.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	content.add_child(footer)
 	dialogue.hide()
 
-func _process(_delta: float) -> void:
-	nearby = null
+func label(value: String, size: int, color := Color("#fff0d6")) -> Label:
+	var item := Label.new()
+	item.text = value
+	item.add_theme_font_size_override("font_size", size)
+	item.add_theme_color_override("font_color", color)
+	return item
+
+func panel_style() -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color("#25264d")
+	style.border_color = Color("#949ed6")
+	style.set_border_width_all(1)
+	style.set_corner_radius_all(3)
+	style.anti_aliasing = false
+	style.shadow_color = Color("#16163366")
+	style.shadow_offset = Vector2(2, 2)
+	style.shadow_size = 1
+	style.content_margin_left = 9
+	style.content_margin_right = 9
+	style.content_margin_top = 4
+	style.content_margin_bottom = 4
+	return style
+
+func show_controls() -> void:
+	if help_tween != null:
+		help_tween.kill()
+	help_hint.hide()
+	controls_card.show()
+	controls_card.modulate.a = 1.0
+	help_tween = create_tween()
+	help_tween.tween_interval(6.0)
+	help_tween.tween_property(controls_card, "modulate:a", 0.0, 0.45)
+	help_tween.tween_callback(controls_card.hide)
+	help_tween.tween_callback(help_hint.show)
+
+func nearest_villager() -> Villager:
+	var result: Villager
 	var distance := 30.0
 	for npc in villagers:
 		var candidate := npc.position.distance_to(player.position)
 		if candidate < distance:
 			distance = candidate
-			nearby = npc
+			result = npc
+	return result
+
+func _process(_delta: float) -> void:
+	nearby = nearest_villager()
 	prompt.visible = nearby != null and speaker == null
 	if prompt.visible:
-		prompt.text = "E  Talk to " + nearby.display_name
+		prompt.text = "[E] " + nearby.display_name
 		var point := get_viewport().get_canvas_transform() * nearby.global_position
 		var width := prompt.get_theme_font("font").get_string_size(prompt.text,
 			HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x
 		prompt.position = (point + Vector2(-width / 2.0, -46)).round()
 
 func _input(event: InputEvent) -> void:
+	if event is InputEventKey and event.physical_keycode == KEY_F1 and event.pressed and not event.echo:
+		show_controls()
 	if event.is_action_pressed("fullscreen") and not event.is_echo():
 		var full := DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED if full else DisplayServer.WINDOW_MODE_FULLSCREEN)
@@ -224,8 +266,10 @@ func _input(event: InputEvent) -> void:
 			end_dialogue()
 		else:
 			dialogue_text.text = speaker.lines[line_index]
-	elif nearby != null:
-		speaker = nearby
+	else:
+		speaker = nearest_villager()
+		if speaker == null:
+			return
 		speaker.begin_dialogue(player.position)
 		player.in_dialogue = true
 		line_index = 0
