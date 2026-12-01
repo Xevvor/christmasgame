@@ -13,20 +13,20 @@ func _process(delta: float) -> void:
 	queue_redraw()
 
 func flake_position(cell: Vector2i, lane: int, time: float) -> Vector2:
-	var seed := hash(Vector3i(cell.x, cell.y, lane))
-	var start := Vector2(seed % CELL_SIZE, (seed >> 8) % CELL_SIZE)
-	var sway := SWAY * sin(time + float((seed >> 16) % 628) * 0.01)
+	var flake_hash := hash(Vector3i(cell.x, cell.y, lane))
+	var start := Vector2(flake_hash % CELL_SIZE, (flake_hash >> 8) % CELL_SIZE)
+	var sway := SWAY * sin(time + float((flake_hash >> 16) % 628) * 0.01)
 	return Vector2(cell * CELL_SIZE) + start + wind(lane) * time + Vector2(sway, 0.0)
 
 func wind(lane: int) -> Vector2:
 	return Vector2(4.4 + (lane % 3), 9.0 + (lane % 5))
 
 func _draw() -> void:
-	var visible := get_global_transform_with_canvas().affine_inverse() * get_viewport_rect()
+	var view_bounds := (get_global_transform_with_canvas().affine_inverse() * get_viewport_rect()).grow(2.0)
 	# Query the grid upstream of the view. Grid cells are stable flake IDs,
 	# so entering the query never resets a flake's position or age.
 	for lane in range(LANES):
-		var upstream := visible.grow(SWAY + 1.0)
+		var upstream := view_bounds.grow(SWAY + 1.0)
 		upstream.position -= wind(lane) * elapsed
 		var first := Vector2i((upstream.position / CELL_SIZE).floor())
 		var last := Vector2i((upstream.end / CELL_SIZE).floor())
@@ -34,6 +34,6 @@ func _draw() -> void:
 			for x in range(first.x, last.x + 1):
 				var cell := Vector2i(x, y)
 				var point := flake_position(cell, lane, elapsed).floor()
-				if visible.has_point(point):
+				if view_bounds.has_point(point):
 					var bright := hash(Vector3i(x, y, lane)) % 4 == 0
 					draw_rect(Rect2(point, Vector2.ONE), BRIGHT if bright else SOFT)
