@@ -1,3 +1,17 @@
+# v0.0.4 verification
+
+The approved cartoon pixel-art direction now guides development. This release reuses all existing character, terrain, and prop sprites.
+
+- Sampled a single world-space flake while walking right, up, left, and down. Over the capture it fell approximately 18 world pixels relative to the stationary sign while the camera moved approximately 25 pixels to the right and 24 pixels up before returning. The field stores no full-map particle simulation.
+- Compared every visible sprite pixel of all 28 small decorations with the terrain atlas. The baseline had nine overlaps. After relocation, zero decorative sprite footprints and zero of the ten rock and stump collision footprints overlapped dirt. The road lamps and sign retained their coordinates.
+- In Godot MCP, the player walked and idled in all four directions. Mika blocked head-on without measurable drift and recovered when the player moved away. Elin still blocked the player. Both NPC dialogues worked, and Mika paused and resumed patrol around dialogue. Tree wind continued changing frames.
+- In a standalone run, F11 switched 1152×648 windowed to 1920×1080 fullscreen and back. The internal viewport remained 384×216.
+- The Intel UHD 630 Compatibility test measured 510 process frames in 3.534 seconds with ten 144 FPS readings, matching the prior short sample at the observed display rate. This does not measure uncapped render cost.
+
+[Winter Crossing](agent-tools/cartoon/verification-v004/winter-crossing.png) · [East trail in fullscreen](agent-tools/cartoon/verification-v004/east-trail-fullscreen.png) · [Tracked flake beside the sign](agent-tools/cartoon/verification-v004/world-snow-tracking.png)
+
+The historical commits retain the original local project author identity and backup-path text. The current README uses portable paths. The repository excludes local engine caches, connection settings, and backup bundles. The vendored Godot AI add-on retains its MIT license and upstream documentation.
+
 # v0.0.3 experimental verification
 
 - Captured the Traveler at normal playback speed in all four directions and Mika walking west on the live patrol. All six walk frames appeared in each captured cycle. The Traveler's camera target tracked the foot position, and each movement direction returned to its corresponding idle on release.

@@ -1,6 +1,6 @@
-# Experimental art direction
+# Approved cartoon art direction
 
-Winter Crossing uses the silhouettes of a Christmas picture book at a small game scale. Indigo outlines, rounded snow caps, lavender-blue shadows, plum dirt, and warm amber accents define the palette. The Traveler wears a wide blue ushanka and coral scarf. Elin has a tall pointed hood, round spectacles, and wide berry parka. Mika has a tilted teal hat, ochre jacket, and side satchel.
+The cartoon pixel-art direction was approved for v0.0.4. Continue using the existing character designs, terrain palette, and pixel scale. Winter Crossing uses the silhouettes of a Christmas picture book at a small game scale. Indigo outlines, rounded snow caps, lavender-blue shadows, plum dirt, and warm amber accents define the palette. The Traveler wears a wide blue ushanka and coral scarf. Elin has a tall pointed hood, round spectacles, and wide berry parka. Mika has a tilted teal hat, ochre jacket, and side satchel.
 
 | Asset | Specification |
 | --- | --- |

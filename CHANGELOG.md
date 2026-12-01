@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.0.4
+
+- Adopted the approved cartoon pixel-art direction.
+- Anchored snowfall in world space with viewport-bounded drawing.
+- Moved nine decorations away from the dirt trail and preserved the road lamps and sign.
+
 ## v0.0.3 experimental
 
 - Redrew coats, boots, and scarves around the existing character faces and hats. Side profiles sit upright.
