@@ -8,16 +8,16 @@ const TREE_FRAME := Vector2i(36, 44)
 
 func _initialize() -> void:
 	var failures: Array[String] = []
-	var actor_sheet := Image.create_empty(192, 384, false, Image.FORMAT_RGBA8)
+	var actor_sheet := Image.create_empty(216, 384, false, Image.FORMAT_RGBA8)
 	actor_sheet.fill(Color("#e3eaf9"))
 	for i in range(ACTORS.size()):
 		var texture := load(ART + ACTORS[i] + ".png") as Texture2D
 		var image := texture.get_image()
-		if image.get_size() != ACTOR_FRAME * Vector2i(8, 4):
+		if image.get_size() != ACTOR_FRAME * Vector2i(9, 4):
 			failures.append(ACTORS[i] + " has wrong atlas dimensions")
 			continue
 		for row in range(4):
-			for column in range(8):
+			for column in range(9):
 				var frame := image.get_region(Rect2i(Vector2i(column, row) * ACTOR_FRAME, ACTOR_FRAME))
 				var bounds := frame.get_used_rect()
 				if bounds.size.x < 8 or bounds.end.y != 31 or bounds.position.x < 1:
@@ -59,11 +59,11 @@ func _initialize() -> void:
 		quit(1)
 		return
 
-	var output := ProjectSettings.globalize_path("res://").path_join("../../agent-tools/cartoon/verification").simplify_path()
+	var output := ProjectSettings.globalize_path("res://").path_join("../../agent-tools/cartoon/verification-v003").simplify_path()
 	DirAccess.make_dir_recursive_absolute(output)
 	actor_sheet.save_png(output.path_join("character-frames.png"))
 	tree_sheet.save_png(output.path_join("tree-frames.png"))
-	print("96 actor frames and 12 tree frames checked")
+	print("108 actor frames and 12 tree frames checked")
 	quit()
 
 func has_connected_pixels(image: Image, bounds: Rect2i) -> bool:

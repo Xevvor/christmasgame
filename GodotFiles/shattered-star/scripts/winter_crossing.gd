@@ -91,7 +91,7 @@ func populate() -> void:
 	player = Player.new()
 	player.name = "Player"
 	player.position = Vector2(194, 205)
-	player.dress(PLAYER_ART)
+	player.dress(PLAYER_ART, 11.0)
 	add_ground_detail(player, 5)
 	world.add_child(player)
 	var camera := Camera2D.new()

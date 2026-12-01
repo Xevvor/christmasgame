@@ -5,20 +5,21 @@ const FRAME_SIZE := Vector2i(24, 32)
 var facing := 0
 var sprite: AnimatedSprite2D
 
-func dress(sheet: Texture2D) -> void:
+func dress(sheet: Texture2D, walk_fps := 7.5) -> void:
 	var frames := SpriteFrames.new()
 	frames.remove_animation("default")
 	for row in range(DIRECTIONS.size()):
 		for walking in [false, true]:
 			var animation := animation_name(row, walking)
 			frames.add_animation(animation)
-			frames.set_animation_speed(animation, 10.0 if walking else 2.0)
-			for column in range(2, 8) if walking else range(2):
+			frames.set_animation_speed(animation, walk_fps if walking else 4.0)
+			for column in range(3, 9) if walking else range(3):
 				var frame := AtlasTexture.new()
 				frame.atlas = sheet
 				frame.region = Rect2i(Vector2i(column, row) * FRAME_SIZE, FRAME_SIZE)
 				frame.filter_clip = true
-				frames.add_frame(animation, frame, 5.0 if column == 0 else 1.0)
+				var duration := 5.0 if column == 0 else 1.0
+				frames.add_frame(animation, frame, duration)
 	sprite = AnimatedSprite2D.new()
 	sprite.sprite_frames = frames
 	sprite.centered = false
@@ -46,7 +47,16 @@ func update_facing(direction: Vector2) -> void:
 
 func animate(direction: Vector2) -> void:
 	update_facing(direction)
-	sprite.play(animation_name(facing, not direction.is_zero_approx()))
+	var walking := not direction.is_zero_approx()
+	var next := animation_name(facing, walking)
+	if next == sprite.animation:
+		return
+	var preserve_stride := walking and String(sprite.animation).begins_with("walk_")
+	var stride_frame := sprite.frame
+	var stride_progress := sprite.frame_progress
+	sprite.play(next)
+	if preserve_stride:
+		sprite.set_frame_and_progress(stride_frame, stride_progress)
 
 func animation_name(row: int, walking: bool) -> StringName:
 	return StringName(("walk_" if walking else "idle_") + DIRECTIONS[row])

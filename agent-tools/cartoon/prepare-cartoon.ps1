@@ -110,87 +110,7 @@ function Save-Art($image,$name) {
     $image.Dispose()
 }
 
-function New-Character($name,$dimensions,$boot,$armColor) {
-    $inputImage=Open-Source $name
-    $poses=@()
-    for ($i=0;$i -lt 3;$i++) {
-        $left=[int][Math]::Floor($inputImage.Width*$i/3)
-        $right=[int][Math]::Floor($inputImage.Width*($i+1)/3)
-        $poseSize=@($dimensions[0],$dimensions[1])
-        if ($i -eq 1) { $poseSize[0]-=2 }
-        $poses+=Cell-Sprite $inputImage @($left,0,$right,$inputImage.Height) $poseSize 0.145
-    }
-    $sheet=[Drawing.Bitmap]::new(192,128)
-    $outline=Ink '161633'
-    $bootInk=Ink $boot
-    $armInk=Ink $armColor
-    # Contact, passing, push, then the opposite stride.
-    $legX=@(-2,-1,0,2,1,0)
-    $lift=@(1,2,1,0,0,0)
-    $bodyBob=@(0,-1,-1,0,-1,-1)
-    for ($direction=0;$direction -lt 4;$direction++) {
-        $side=$direction -in 1,3
-        $pose=$poses[$direction % 3]
-        if ($direction -eq 3) { $pose=$poses[1] }
-        for ($column=0;$column -lt 8;$column++) {
-            $frame=[Drawing.Bitmap]::new(24,32)
-            $step=$column-2
-            $bob=0
-            if ($step -ge 0) { $bob=$bodyBob[$step] }
-            $hem=25+$bob
-            $frontX=9
-            $backX=13
-            if ($side) { $frontX=9; $backX=12 }
-            $frontHeight=0; $backHeight=0
-            if ($step -ge 0) {
-                $frontHeight=$lift[$step]
-                $backHeight=$lift[($step+3)%6]
-                if ($side) {
-                    $sign=1
-                    if ($direction -eq 3) { $sign=-1 }
-                    $frontX+=$sign*$legX[$step]
-                    $backX+=$sign*$legX[($step+3)%6]
-                } else {
-                    $frontX-=[int]($step -eq 0)
-                    $backX+=[int]($step -eq 3)
-                }
-            }
-            foreach ($leg in @(@($backX,$backHeight),@($frontX,$frontHeight))) {
-                $toe=$leg[0]
-                if ($direction -eq 3) { $toe-- }
-                Block $frame $leg[0] ($hem-2) 3 (31-$leg[1]-($hem-2)) $outline
-                Block $frame $toe (28-$leg[1]) 4 2 $outline
-                Block $frame ($toe+1) (28-$leg[1]) 2 1 $bootInk
-            }
-            $bodyX=[int][Math]::Floor((24-$pose.Width)/2)
-            Put-Sprite $frame $pose $bodyX (26-$pose.Height+$bob) ($direction -eq 3)
-            if ($step -ge 0) {
-                $armX=7
-                if ($direction -eq 3) { $armX=14 }
-                if ($direction -eq 1) { $armX=8 }
-                $armY=$hem-4+[int]($step -ge 3)
-                if ($frame.GetPixel($armX,$armY).A -gt 0) {
-                    Block $frame $armX $armY 2 2 $armInk
-                }
-                $otherX=15
-                if (-not $side -and $frame.GetPixel($otherX,$armY-1).A -gt 0) {
-                    Block $frame $otherX ($armY-1) 2 2 $armInk
-                }
-            } elseif ($column -eq 1) {
-                # Short idle accent tucked inside the opaque silhouette.
-                $breathX=12
-                $breathY=$hem-4
-                if ($frame.GetPixel($breathX,$breathY).A -gt 0) {
-                    $frame.SetPixel($breathX,$breathY,$armInk)
-                }
-            }
-            Keep-Connected $frame
-            Put-Sprite $sheet $frame ($column*24) ($direction*32)
-            $frame.Dispose()
-        }
-    }
-    Save-Art $sheet $name
-}
+. (Join-Path $PSScriptRoot 'character-motion.ps1')
 
 function New-Tree($sprite,$name) {
     $sheet=[Drawing.Bitmap]::new(216,44)
@@ -247,9 +167,9 @@ function New-Ground {
 }
 
 if ($Part -in 'Characters','All') {
-    New-Character 'traveler' @(21,20) '4e528b' 'e46563'
-    New-Character 'elin' @(19,24) '713153' 'ffd365'
-    New-Character 'mika' @(20,21) '573451' 'd89b53'
+    New-Character 'traveler' @(21,20)
+    New-Character 'elin' @(19,24)
+    New-Character 'mika' @(20,21)
 }
 if ($Part -in 'Environment','All') {
     $study=Open-Source 'style-study'
