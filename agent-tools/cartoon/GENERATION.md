@@ -1,6 +1,6 @@
-# Built-in image generation inputs
+# Vaizdų generavimo užklausos
 
-v0.0.4 retains the approved cartoon character and environment assets. No images were generated for this maintenance release. All five originals are in `source/`. `style-study.png` was generated first and inspected at 1×. It was then attached as the style reference for the four remaining generations. All requests enabled transparent backgrounds.
+v0.0.4 naudoja patvirtintus veikėjų ir aplinkos vaizdus. Viešos šaltinių kopijos yra aplanke `source/`. Pirmiausia sukurtas `style-study.png`, peržiūrėtas tikruoju dydžiu ir pateiktas kaip stiliaus pavyzdys keturioms tolesnėms užklausoms. Toliau užklausos pateiktos originalo kalba.
 
 ## style-study.png
 

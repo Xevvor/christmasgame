@@ -1,7 +1,6 @@
 GodotFiles/shattered-star/addons/.godot_ai_update/
 .env
 .env.*
-agent-tools/cartoon/verification/*.tmp
 
 .godot/
 .codex/
@@ -9,4 +8,7 @@ agent-tools/cartoon/verification/*.tmp
 *.bundle
 *.pem
 *.pfx
-agent-tools/cartoon/verification-v*/*.tmp
+
+agent-tools/cartoon/verification*/
+*.log
+*.tmp

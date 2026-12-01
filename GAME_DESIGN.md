@@ -1,13 +1,23 @@
-# Winter Crossing
+# Žaidimo sumanymas
 
-Shattered Star is an original low-resolution winter adventure and Christmas mystery. This slice explores the feel of walking through a lantern-lit trail and meeting two people. The Traveler is playable, Elin tends the crossing, and Mika patrols the nearby trail.
+*Shattered Star* – kalėdinės paslapties nuotykis iš viršaus. Šis prototipas skirtas išbandyti, kaip jaučiasi kelionė per apsnigtą mišką ir kaip veikėjai reaguoja į žaidėją. **Winter Crossing** yra viena kompaktiška vietovė su vingiuotu taku, žibintais ir dviem pašnekovais.
 
-## Scene architecture
+## Veikėjai ir sąveika
 
-- `winter_crossing.tscn` owns the editable terrain TileMapLayer, a Y-sorted world container, and a CanvasLayer.
-- `winter_crossing.gd` assembles the three actors, trees, collidable props, boundaries, and interface, and handles proximity dialogue.
-- `winter_actor.gd` builds four idle and four walk animations and maintains facing. `player.gd` applies direct, normalized movement at 76 px/s and locks controls during dialogue.
-- `villager.gd` manages idle, walking, blocked, and talking states. Mika traverses a short route at 25 px/s and yields when an obstruction is detected. Elin has no route.
-- The player follows Godot's normal slide collision. Patrollers sweep each planned step before attempting motion, then retry after a pause or try an unobstructed route waypoint. Actor collision circles sit at the feet.
-- `wind_tree.gd` selects anchored canopy frames. Rendering and collisions share world ground-contact points. The player has a bounded follow camera.
-- `crossing_ground_detail.gd` draws flat contact shadows and lantern warmth. `crossing_snow.gd` draws a sparse world-space snow field. It computes only flakes near the viewport. The lamps and sign are intentional roadside fixtures, and small decorative props sit on snow.
+- **Traveler** – valdomas keliautojas. Juda iš karto, o įstrižai jo greitis išlieka toks pat. Sustojęs veikėjas išlaiko paskutinę judėjimo kryptį.
+- **Elin** prižiūri perėją ir kalbasi stovėdamas vienoje vietoje.
+- **Mika** eina trumpu maršrutu. Patikrina, ar kitas žingsnis laisvas, palaukia kliūties arba renkasi laisvą maršruto tašką. Pokalbio metu atsisuka į žaidėją, sustoja ir po pokalbio tęsia kelią.
+
+## Scenos architektūra
+
+| Dalis | Paskirtis |
+| --- | --- |
+| `winter_crossing.tscn` | Redaguojamas `TileMapLayer`, pagal Y koordinatę rikiuojamas pasaulis ir sąsajos sluoksnis |
+| `winter_crossing.gd` | Veikėjų ir rekvizitų išdėstymas, kamera, sąveika ir dialogų rodymas |
+| `winter_actor.gd`, `player.gd`, `villager.gd` | Animacijos, judėjimas, kojų susidūrimo formos ir patruliavimo būsenos |
+| `wind_tree.gd` | Kadrinė lajos animacija su nejudančiu kamienu |
+| `crossing_ground_detail.gd`, `crossing_snow.gd` | Kontaktiniai šešėliai, žibintų šviesa ir pasaulio erdvėje krintantis sniegas |
+
+Kamera seka keliautoją žemėlapio ribose. Medžiai, veikėjai ir tinkami rekvizitai rikiuojami pagal jų sąlyčio su žeme taškus. Sniego lauko koordinatės nepriklauso nuo kameros. Kiekvienam kadrui apskaičiuojamos tik arti matomos srities esančios snaigės.
+
+v0.0.4 apima vieną vietovę ir du trumpus pokalbius. Sąsaja ir dialogai anglų kalba. Žaidimo garsas dar nepridėtas.

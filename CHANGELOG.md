@@ -1,26 +1,22 @@
-# Changelog
+# Pakeitimų istorija
 
-## v0.0.4
+## v0.0.4 – pirmas viešas konkurso pristatymas
 
-- Adopted the approved cartoon pixel-art direction.
-- Anchored snowfall in world space with viewport-bounded drawing.
-- Moved nine decorations away from the dirt trail and preserved the road lamps and sign.
+- Snaigės krinta pasaulio erdvėje ir juda nepriklausomai nuo kameros.
+- Devyni smulkūs aplinkos objektai perkelti nuo tako ant sniego. Žibintų ir kelio ženklo vietos išlaikytos.
+- Patvirtinta animacinė pikselių grafikos kryptis. Viešam pristatymui parengta lietuviška dokumentacija ir trys viso ekrano vaizdai. Žaidimo versija liko v0.0.4.
 
-## v0.0.3 experimental
+## v0.0.3
 
-- Redrew coats, boots, and scarves around the existing character faces and hats. Side profiles sit upright.
-- Added three-pose breathing and scarf idles. Six-frame walks use alternating support feet, keep their phase on turns, and run at different cadences for the Traveler and villagers.
-- Alternated all five road lamps and centered a slightly warmer, crisp light pool under each bulb.
+- Perpieštos stovėjimo ir ėjimo pozos. Šoninis siluetas tiesesnis, žingsniai išraiškingesni, šalikų judesys santūresnis.
+- Penki žibintai išdėstyti pakaitomis abipus tako. Sustiprinta tik vietinė šviesa ant žemės.
 
-## v0.0.2 experimental
+## v0.0.2
 
-- Added reliable yielding, blocked recovery, dialogue pauses, and steady directional facing.
-- Rebuilt character art with distinct silhouettes and six-frame walks.
-- Redesigned the trail, terrain transitions, forest stands, and decorations in a cartoon winter palette.
-- Replaced whole-tree rotation with individually timed anchored frames.
-- Added contact shadows, warm lantern accents, sparse snowfall, and a redesigned dialogue and controls UI.
-- Added source art, reproducible preparation, validation images, and version restoration instructions.
+- Sutvarkyti susidūrimai su patruliuojančiu Mika, kliūties apėjimas ir judėjimo atnaujinimas po pokalbio.
+- Sukurti trys skirtingi animaciniai veikėjai, atnaujintas takas, miško grupės ir dekoracijos.
+- Pridėta kadrinė medžių animacija, nauja dialogų sąsaja ir išnykstanti valdymo atmintinė.
 
 ## v0.0.1
 
-- Preserved the original playable Winter Crossing prototype, source art, preparation scripts, and Godot MCP add-on.
+- Pirmas žaidžiamas **Winter Crossing** prototipas su judėjimu, dviem veikėjais, dialogais ir žiemiška aplinka.

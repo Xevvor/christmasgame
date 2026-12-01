@@ -1,25 +1,26 @@
-# Approved cartoon art direction
+# Vizualinė kryptis
 
-The cartoon pixel-art direction was approved for v0.0.4. Continue using the existing character designs, terrain palette, and pixel scale. Winter Crossing uses the silhouettes of a Christmas picture book at a small game scale. Indigo outlines, rounded snow caps, lavender-blue shadows, plum dirt, and warm amber accents define the palette. The Traveler wears a wide blue ushanka and coral scarf. Elin has a tall pointed hood, round spectacles, and wide berry parka. Mika has a tilted teal hat, ochre jacket, and side satchel.
+*Shattered Star* vizualinis pagrindas – animacinio kalėdinio pasakojimo pikselių grafika. Aplinką sieja tamsūs indigo kontūrai, levandų atspalvio sniego šešėliai ir prislopintas slyvų spalvos takas. Gintaro spalvos žibintai suteikia šiltą atsvarą šaltai miško paletei.
 
-| Asset | Specification |
+Veikėjus lengva atskirti pagal siluetą. Keliautojas dėvi plačią mėlyną kepurę ir koralinį šaliką, Elin – aukštą gobtuvą ir akinius, Mika – pasvirusią žalsvą kepurę, ochros spalvos striukę ir krepšį per petį.
+
+| Išteklius | Specifikacija |
 | --- | --- |
-| Character sheets | 216×128 PNG. Four rows ordered down, right, up, left. Each has three idle and six walk frames, on a 24×32 frame grid. |
-| Terrain | 256×64 PNG. Four variants of 16 snow/dirt corner masks on a 16×16 tile grid. |
-| Pine and spruce | Each is a 216×44 alpha PNG with six 36×44 frames. The lower six rows stay fixed through all frames. |
-| Props | Transparent lantern, shrub, rock, stump, sign, and snowdrift. Sized from 13×10 to 20×25. |
-| Display | 384×216 internal viewport with nearest filtering and integer scaling. |
+| Veikėjų lapai | 216×128 PNG. Keturios kryptys, po tris stovėjimo ir šešis ėjimo kadrus. Kadro dydis 24×32. |
+| Reljefas | 256×64 PNG, 16×16 plytelės. Sniego ir žemės kampai, kraštai bei jų variantai. |
+| Eglės | 216×44 PNG, šeši 36×44 kadrai. Laja juda, kamieno pagrindas lieka vietoje. |
+| Atvaizdavimas | 384×216 vidinis vaizdas, artimiausio kaimyno filtravimas ir sveikasis mastelis. |
 
-The poses were cropped, alpha-thresholded, and palette-quantized. The v0.0.3 walk cycles use six poses with alternating support feet, lifted swing feet, and a one-pixel body movement. Side poses have a centered coat and shorter trailing scarf. Three idle poses hold the feet in place while the torso and scarf settle. Each final frame has a connected silhouette. The wind frames progress through small canopy leans with an anchored trunk. Independent phase and speed keep the trees from moving in unison.
+Ėjimo kadruose kaitaliojama atraminė koja. Stovint batai lieka vietoje, o kvėpavimą ir šaliko judesį perteikia vieno pikselio pokyčiai. Žibintų šviesa piešiama dviem nedideliais laiptuotais plotais, todėl išlieka aiški ir nereikalauja papildomo apšvietimo efekto.
 
-## Rebuild
+## Išteklių paruošimas
 
-From the repository root, run `agent-tools/cartoon/prepare-cartoon.ps1`. The built-in image generation outputs are stored under `agent-tools/cartoon/source`, with prompts in [GENERATION.md](agent-tools/cartoon/GENERATION.md). Open the project so Godot imports the PNGs. To regenerate the TileSet and trail layout, close the scene or keep it saved before running the standalone bake script.
+[Šaltiniai ir užklausos](agent-tools/cartoon/GENERATION.md) dokumentuoja, kaip DI sukurti vaizdai buvo atrenkami, apkarpomi, pritaikomi bendrai paletei ir papildomi rankomis aprašytais animacijos kadrais. Paruošti PNG jau įtraukti į Godot projektą. Vaizdų generavimo įrankių žaidimui paleisti nereikia.
+
+Jei reikia atkurti veikėjų vaizdus iš įtrauktų šaltinių, iš saugyklos šaknies paleiskite:
 
 ```powershell
-godot --headless --path GodotFiles/shattered-star --import
-godot --headless --path GodotFiles/shattered-star --script "$PWD/agent-tools/cartoon/bake-crossing.gd"
-godot --headless --path GodotFiles/shattered-star --script "$PWD/agent-tools/cartoon/check-sprites.gd"
+./agent-tools/cartoon/prepare-cartoon.ps1 Characters
 ```
 
-The bake writes the scene's terrain layer. Only run it when you intend to replace hand-edited terrain with the scripted trail. The sprite check also produces contact sheets. The original source art and preparation pipeline remain under `agent-tools`.
+Scenarijui reikia `System.Drawing` palaikančios Windows aplinkos. Reljefo generavimo scenarijus `agent-tools/cartoon/bake-crossing.gd` perrašo scenos reljefo sluoksnį, todėl kasdieniam žaidimo paleidimui jis nenaudojamas.
