@@ -3,9 +3,9 @@ extends Node2D
 const Player := preload("res://scripts/player.gd")
 const Villager := preload("res://scripts/villager.gd")
 const WindTree := preload("res://scripts/wind_tree.gd")
-const PLAYER_ART := preload("res://art/traveler.png")
-const ELIN_ART := preload("res://art/elin.png")
-const MIKA_ART := preload("res://art/mika.png")
+const PLAYER_ART := preload("res://art/cartoon/traveler.png")
+const ELIN_ART := preload("res://art/cartoon/elin.png")
+const MIKA_ART := preload("res://art/cartoon/mika.png")
 const PINES := [preload("res://art/pine.png"), preload("res://art/spruce.png")]
 const SHRUB := preload("res://art/shrub.png")
 const ROCK := preload("res://art/rock.png")
