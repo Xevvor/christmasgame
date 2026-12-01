@@ -228,7 +228,7 @@ func show_controls() -> void:
 	help_tween.tween_interval(6.0)
 	help_tween.tween_property(controls_card, "modulate:a", 0.0, 0.45)
 	help_tween.tween_callback(controls_card.hide)
-	help_tween.tween_callback(help_hint.show)
+	help_tween.tween_callback(func(): help_hint.visible = not dialogue.visible)
 
 func nearest_villager() -> Villager:
 	var result: Villager
@@ -275,6 +275,7 @@ func _input(event: InputEvent) -> void:
 		line_index = 0
 		title_label.text = speaker.display_name
 		dialogue_text.text = speaker.lines[0]
+		help_hint.hide()
 		dialogue.show()
 
 func end_dialogue() -> void:
@@ -282,3 +283,4 @@ func end_dialogue() -> void:
 	speaker = null
 	player.in_dialogue = false
 	dialogue.hide()
+	help_hint.visible = not controls_card.visible

@@ -44,6 +44,5 @@ func is_trail(corner: Vector2i) -> bool:
 	var middle := 11.6 + 1.7 * sin((x - 3.0) * 0.19) - 0.35 * sin(x * 0.44)
 	var width := 1.05 + 0.45 * sin(x * 0.40) + 1.25 * exp(-pow((x - 13.0) / 4.0, 2.0))
 	var spur_x := 27.0 + 2.1 * sin((y - 10.0) * 0.30)
-	var right_spur := y > 11.0 and y < 15.0 and absf(x - spur_x) < (15.6 - y) * 0.65
+	var right_spur := y >= 9.0 and y < 15.0 and absf(x - spur_x) < (15.6 - y) * 0.65
 	return absf(y - middle) < width or right_spur
-
