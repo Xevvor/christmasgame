@@ -179,7 +179,7 @@ func build_interface() -> void:
 
 func _process(_delta: float) -> void:
 	nearby = null
-	var distance := 34.0
+	var distance := 30.0
 	for npc in villagers:
 		var candidate := npc.position.distance_to(player.position)
 		if candidate < distance:
@@ -209,8 +209,7 @@ func _input(event: InputEvent) -> void:
 			dialogue_text.text = speaker.lines[line_index]
 	elif nearby != null:
 		speaker = nearby
-		speaker.talking = true
-		speaker.face(player.position)
+		speaker.begin_dialogue(player.position)
 		player.in_dialogue = true
 		line_index = 0
 		title_label.text = speaker.display_name
@@ -218,7 +217,7 @@ func _input(event: InputEvent) -> void:
 		dialogue.show()
 
 func end_dialogue() -> void:
-	speaker.talking = false
+	speaker.end_dialogue()
 	speaker = null
 	player.in_dialogue = false
 	dialogue.hide()

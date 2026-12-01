@@ -31,14 +31,22 @@ func dress(sheet: Texture2D) -> void:
 	add_child(feet)
 	animate(Vector2.ZERO)
 
+func update_facing(direction: Vector2) -> void:
+	if direction.is_zero_approx():
+		return
+	var horizontal := absf(direction.x)
+	var vertical := absf(direction.y)
+	var use_x := horizontal > vertical
+	if absf(horizontal - vertical) < 0.08:
+		use_x = facing == 1 or facing == 3
+	if use_x:
+		facing = 1 if direction.x > 0 else 3
+	else:
+		facing = 0 if direction.y > 0 else 2
+
 func animate(direction: Vector2) -> void:
-	if not direction.is_zero_approx():
-		if absf(direction.x) > absf(direction.y):
-			facing = 1 if direction.x > 0 else 3
-		else:
-			facing = 0 if direction.y > 0 else 2
+	update_facing(direction)
 	sprite.play(animation_name(facing, not direction.is_zero_approx()))
 
 func animation_name(row: int, walking: bool) -> StringName:
 	return StringName(("walk_" if walking else "idle_") + DIRECTIONS[row])
-

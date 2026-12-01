@@ -1,32 +1,72 @@
 extends "res://scripts/winter_actor.gd"
 
+enum State { IDLE, WALKING, BLOCKED, TALKING }
+
+const SPEED := 25.0
+const ARRIVAL_DISTANCE := 1.5
+const RETRY_DELAY := 0.18
+const REROUTE_DELAY := 1.2
+
 var display_name := ""
 var lines: Array[String] = []
 var route: Array[Vector2] = []
-var talking := false
+var state := State.IDLE
 var next_stop := 0
 var wait_time := 0.6
+var blocked_time := 0.0
 
 func _physics_process(delta: float) -> void:
-	if talking or route.is_empty():
-		velocity = Vector2.ZERO
-		animate(velocity)
+	if state == State.TALKING or route.is_empty():
 		return
+	wait_time -= delta
 	if wait_time > 0.0:
-		wait_time -= delta
 		return
-	var target := route[next_stop]
-	if position.distance_to(target) < 2.0:
+	var offset := route[next_stop] - position
+	if offset.length() <= ARRIVAL_DISTANCE:
 		next_stop = (next_stop + 1) % route.size()
-		wait_time = 1.15
-		velocity = Vector2.ZERO
-		animate(velocity)
+		stop(State.IDLE, 0.9)
+		blocked_time = 0.0
 		return
-	velocity = position.direction_to(target) * 29.0
-	move_and_slide()
-	animate(velocity if get_real_velocity().length() > 2.0 else Vector2.ZERO)
 
-func face(point: Vector2) -> void:
-	animate(position.direction_to(point))
-	animate(Vector2.ZERO)
+	var motion := offset.limit_length(SPEED * delta)
+	# Patrollers yield before moving. Continuous slide/recovery on both
+	# actors lets each body move into the other's separation margin.
+	if test_move(global_transform, motion, null, safe_margin, true):
+		blocked_time += RETRY_DELAY
+		if blocked_time >= REROUTE_DELAY:
+			try_other_waypoint(delta)
+		stop(State.BLOCKED, RETRY_DELAY)
+		return
+
+	move_and_collide(motion)
+	velocity = motion / delta
+	state = State.WALKING
+	blocked_time = 0.0
+	animate(velocity)
+
+func try_other_waypoint(delta: float) -> void:
+	for step in range(1, route.size()):
+		var candidate := (next_stop + step) % route.size()
+		var offset := route[candidate] - position
+		if offset.length() <= ARRIVAL_DISTANCE:
+			continue
+		# Check the path to the candidate before changing heading.
+		if not test_move(global_transform, offset, null, safe_margin, true):
+			next_stop = candidate
+			break
+	blocked_time = maxf(0.0, delta)
+
+func stop(next_state: State, delay: float) -> void:
+	state = next_state
+	wait_time = delay
+	velocity = Vector2.ZERO
+	animate(velocity)
+
+func begin_dialogue(point: Vector2) -> void:
+	update_facing(position.direction_to(point))
+	stop(State.TALKING, 0.0)
+
+func end_dialogue() -> void:
+	blocked_time = 0.0
+	stop(State.IDLE, 0.25)
 
