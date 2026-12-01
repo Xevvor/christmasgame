@@ -1,0 +1,14 @@
+# Changelog
+
+## v0.0.2 experimental
+
+- Added reliable yielding, blocked recovery, dialogue pauses, and steady directional facing.
+- Rebuilt character art with distinct silhouettes and six-frame walks.
+- Redesigned the trail, terrain transitions, forest stands, and decorations in a cartoon winter palette.
+- Replaced whole-tree rotation with individually timed anchored frames.
+- Added contact shadows, warm lantern accents, sparse snowfall, and a redesigned dialogue and controls UI.
+- Added source art, reproducible preparation, validation images, and version restoration instructions.
+
+## v0.0.1
+
+- Preserved the original playable Winter Crossing prototype, source art, preparation scripts, and Godot MCP add-on.
