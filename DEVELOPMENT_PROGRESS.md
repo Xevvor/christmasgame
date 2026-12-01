@@ -1,3 +1,15 @@
+# v0.0.3 experimental verification
+
+- Captured the Traveler at normal playback speed in all four directions and Mika walking west on the live patrol. All six walk frames appeared in each captured cycle. The Traveler's camera target tracked the foot position, and each movement direction returned to its corresponding idle on release.
+- Sampled the idle loops for all three actors in all four directions. Each produced three distinct frames. The offline sheet checker passed all 108 actor frames for dimensions, foot alignment, transparency, and connected silhouettes.
+- Godot MCP repeated four moving-contact trials and the stationary collision trial. Mika blocked with zero measured drift in all four trials, then resumed after the player moved away. Elin still blocked the player. Both dialogue interactions passed, including advancing Elin's dialogue and stopping, facing, and resuming Mika's patrol.
+- All five lamp positions alternate shoulders along the trail. Light stays local to the bases, using two stepped translucent bands. The full-screen capture shows the last three posts and their pools.
+- The standalone window switched from 1152×648 to 1920×1080 with a 384×216 viewport and returned to 1152×648. The MCP run stayed live over two minutes with no errors in game or editor logs.
+
+[Previous trail](agent-tools/cartoon/verification/trail.png) · [Updated trail](agent-tools/cartoon/verification-v003/trail.png) · [East trail in fullscreen](agent-tools/cartoon/verification-v003/east-fullscreen.png) · [Traveler in motion](agent-tools/cartoon/verification-v003/player-live-strides.png) · [Mika in motion](agent-tools/cartoon/verification-v003/mika-live-stride.png) · [Character contact sheet](agent-tools/cartoon/verification-v003/character-frames.png)
+
+The compact silhouettes and one-pixel motion remain intentionally subtle. The art direction remains experimental. Evaluate the cadence and scarf readability in a fresh play session at your usual display size.
+
 # v0.0.2 experimental verification
 
 The workspace had no Git repository at the start of this pass. The original 366 project and tooling files were copied to a new sibling backup directory, compared by SHA-256, imported from scratch, and launched headlessly. The backup also contains a verified Git bundle of the baseline. The original version is `863d154` and tagged `v0.0.1`. The branch `experimental/v0.0.2` builds on `2398436`, tagged `v0.0.2-gameplay`, which provides the behavior fixes with the original presentation.

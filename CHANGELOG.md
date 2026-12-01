@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.0.3 experimental
+
+- Redrew coats, boots, and scarves around the existing character faces and hats. Side profiles sit upright.
+- Added three-pose breathing and scarf idles. Six-frame walks use alternating support feet, keep their phase on turns, and run at different cadences for the Traveler and villagers.
+- Alternated all five road lamps and centered a slightly warmer, crisp light pool under each bulb.
+
 ## v0.0.2 experimental
 
 - Added reliable yielding, blocked recovery, dialogue pauses, and steady directional facing.

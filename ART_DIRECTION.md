@@ -4,13 +4,13 @@ Winter Crossing uses the silhouettes of a Christmas picture book at a small game
 
 | Asset | Specification |
 | --- | --- |
-| Character sheets | 192×128 PNG. Four rows ordered down, right, up, left. Each has two idle and six walk frames, on a 24×32 frame grid. |
+| Character sheets | 216×128 PNG. Four rows ordered down, right, up, left. Each has three idle and six walk frames, on a 24×32 frame grid. |
 | Terrain | 256×64 PNG. Four variants of 16 snow/dirt corner masks on a 16×16 tile grid. |
 | Pine and spruce | Each is a 216×44 alpha PNG with six 36×44 frames. The lower six rows stay fixed through all frames. |
 | Props | Transparent lantern, shrub, rock, stump, sign, and snowdrift. Sized from 13×10 to 20×25. |
 | Display | 384×216 internal viewport with nearest filtering and integer scaling. |
 
-The poses were cropped, alpha-thresholded, and palette-quantized. The new walk cycles use six authored poses with alternating foot lift, boot placement, a one-pixel body dip, and opposite mitten accents. Idle uses a sparse clothing accent. Each final frame has a connected silhouette. The wind frames progress through small canopy leans with an anchored trunk. Independent phase and speed keep the trees from moving in unison.
+The poses were cropped, alpha-thresholded, and palette-quantized. The v0.0.3 walk cycles use six poses with alternating support feet, lifted swing feet, and a one-pixel body movement. Side poses have a centered coat and shorter trailing scarf. Three idle poses hold the feet in place while the torso and scarf settle. Each final frame has a connected silhouette. The wind frames progress through small canopy leans with an anchored trunk. Independent phase and speed keep the trees from moving in unison.
 
 ## Rebuild
 

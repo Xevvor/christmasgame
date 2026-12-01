@@ -32,8 +32,6 @@ func _initialize() -> void:
 				actor_sheet.blend_rect(frame, Rect2i(Vector2i.ZERO, ACTOR_FRAME),
 					Vector2i(column * ACTOR_FRAME.x, i * 128 + row * ACTOR_FRAME.y))
 
-	var tree_sheet := Image.create_empty(216, 88, false, Image.FORMAT_RGBA8)
-	tree_sheet.fill(Color("#e3eaf9"))
 	for i in range(TREES.size()):
 		var image := (load(ART + TREES[i] + ".png") as Texture2D).get_image()
 		if image.get_size() != TREE_FRAME * Vector2i(6, 1):
@@ -50,7 +48,6 @@ func _initialize() -> void:
 				distinct.append(hash_value)
 			if not has_connected_pixels(frame, frame.get_used_rect()):
 				failures.append("%s tree frame %d has disconnected pixels" % [TREES[i], f])
-			tree_sheet.blend_rect(frame, Rect2i(Vector2i.ZERO, TREE_FRAME), Vector2i(f * 36, i * 44))
 		if distinct.size() != 6:
 			failures.append(TREES[i] + " has duplicate frames")
 	if not failures.is_empty():
@@ -62,7 +59,6 @@ func _initialize() -> void:
 	var output := ProjectSettings.globalize_path("res://").path_join("../../agent-tools/cartoon/verification-v003").simplify_path()
 	DirAccess.make_dir_recursive_absolute(output)
 	actor_sheet.save_png(output.path_join("character-frames.png"))
-	tree_sheet.save_png(output.path_join("tree-frames.png"))
 	print("108 actor frames and 12 tree frames checked")
 	quit()
 

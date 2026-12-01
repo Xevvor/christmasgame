@@ -152,4 +152,3 @@ function New-Character($name, $dimensions) {
     foreach ($head in $heads) { $head.Dispose() }
     Save-Art $sheet $name
 }
-
