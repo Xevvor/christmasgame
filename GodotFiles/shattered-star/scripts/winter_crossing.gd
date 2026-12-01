@@ -68,7 +68,8 @@ func populate() -> void:
 		tree.plant(PINES[i % 2])
 		add_ground_detail(tree, 8)
 		world.add_child(tree)
-	for point in [Vector2(118, 206), Vector2(241, 189), Vector2(327, 191), Vector2(430, 184), Vector2(554, 182)]:
+	# From west to east, the lanterns alternate between the two road shoulders.
+	for point in [Vector2(108, 231), Vector2(198, 180), Vector2(308, 214), Vector2(416, 133), Vector2(526, 188)]:
 		place_prop(LANTERN, point, 4)
 	for point in [Vector2(82, 235), Vector2(97, 230), Vector2(137, 147),
 		Vector2(259, 172), Vector2(291, 160), Vector2(488, 178), Vector2(517, 198),
@@ -79,7 +80,7 @@ func populate() -> void:
 		place_prop(ROCK, point, 4)
 	for point in [Vector2(116, 161), Vector2(311, 241), Vector2(484, 130)]:
 		place_prop(STUMP, point, 4)
-	for point in [Vector2(137, 243), Vector2(174, 245), Vector2(267, 234), Vector2(313, 210),
+	for point in [Vector2(137, 243), Vector2(174, 245), Vector2(267, 234), Vector2(322, 225),
 		Vector2(445, 247), Vector2(505, 163), Vector2(560, 218), Vector2(368, 280)]:
 		place_prop(DRIFT, point, 0)
 	place_prop(SIGN, Vector2(176, 191), 4)
