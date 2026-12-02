@@ -1,6 +1,6 @@
 # Winter Crossing
 
-Shattered Star is a winter adventure based on the TECHIN story Pavogta žvaigždė. Grinčas shattered the Kelrodė žvaigždė into twelve shards. The Traveler must restore the reindeer's guide by Kūčių vidurnaktis. Elin and Mika introduce the journey from Žiemos kryžkelė toward the enchanted forest. The story is in its opening chapter.
+Shattered Star is a winter adventure based on the TECHIN story Pavogta žvaigždė. Grinčas shattered the Kelrodė žvaigždė into twelve shards. The Traveler must restore the reindeer's guide by Kūčių vidurnaktis. Elė and Mikas introduce the journey from Žiemos kryžkelė toward the enchanted forest. The story is in its opening chapter.
 
 ## Scene architecture
 
@@ -13,6 +13,10 @@ Shattered Star is a winter adventure based on the TECHIN story Pavogta žvaigžd
 - The player follows Godot's normal slide collision. Patrollers sweep each planned step before attempting motion, then retry after a pause or try an unobstructed route waypoint. Actor collision circles sit at the feet.
 - `wind_tree.gd` selects anchored canopy frames. Rendering and collisions share world ground-contact points. The player has a bounded follow camera.
 - `crossing_display.gd` swaps area scenes under a 380 ms fade using a destination scene and named entrance. It reparents the existing player and clears conversations, locks and area-local modifiers. Area NPCs and environmental props are rebuilt on entry. There is no save system.
-- `forest_outskirts.gd` builds an anchored 40×24 tile map with winding lantern trail, old spruce and cairn, windblown drifts and a blocked eastern continuation. Only defined exit rectangles trigger travel. Snowdrift contours share their rows with the slowdown query, and overlapping rows never stack.
-- Elin's optional line and choice data live in `winter_text.gd`. Choices can reference a branch, end a conversation, or use a callable condition or event. Movement locks only during the choice list or a transition. The nearby conversation bubble follows the closest valid NPC and holds its target through a four-pixel tie margin.
+- `forest_outskirts.gd` builds an anchored 40×24 tile map with a short drift-covered route and a longer northern bypass. The routes rejoin at the old spruce. Logs block the eastern continuation. Only defined exit rectangles trigger travel. Snowdrift textures supply an alpha mask for movement at the Traveler's feet. Overlapping masks never stack.
+- Elė's optional line and choice data live in `winter_text.gd`. `importance = &"story"` adds a gold star for the primary objective topic. The parchment highlight remains a separate selection cue. Choices can reference a branch, end a conversation, or use a callable condition or event. Movement locks only during the choice list or a transition. The nearby conversation bubble follows the closest valid NPC and holds its target through a four-pixel tie margin.
+
+## World design standard
+
+Reuse compatible assets while giving each major area a recognizable layout, landmark, mood, exploration pattern, narrative purpose and gameplay purpose. Žiemos kryžkelė welcomes the player into an open, inhabited place. Labanoro girios pakraštys narrows into dark spruce clusters and offers a route decision. Future concepts include open, exposed frozen lakes; unusual formations in the enchanted spruce forest; constrained ice-bridge crossings; a colder Ledinis kalnas; and the enclosed Grinčo ola. These concepts preserve canonical geography and await their own development scope.
 - `crossing_ground_detail.gd` draws flat contact shadows and lantern warmth. `crossing_snow.gd` draws a sparse world-space snow field. It computes only flakes near the viewport. The lamps and sign are intentional roadside fixtures, and small decorative props sit on snow.

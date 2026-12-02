@@ -2,6 +2,8 @@
 
 ## v0.0.6
 
+- Refined Lithuanian type and names, added a filled continuation arrow and a gold story-topic marker, and moved small HUD text to the display-resolution layer.
+- Rebuilt the Labanoro forest around branching routes, an ancient spruce clearing and painted, footprint-matched snowdrifts.
 - Added the Lithuanian opening of the twelve-shard quest and playable Labanoro girios pakraštys.
 - Connected the two areas in both directions with a short fade and persistent player instance.
 - Implemented Klampios pusnys with non-stacking half-speed snowdrifts and slower strides.

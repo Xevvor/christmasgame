@@ -2,7 +2,7 @@
 
 **v0.0.6** – kalėdinio nuotykių žaidimo pradžia, kuriama konkursui „TECHIN Kalėdų vibe coding 2026“.
 
-Grinčas sudaužė Kelrodę žvaigždę į dvylika šukių. Be jos Kalėdų Senelio elniai neras kelio į žmonių namus. Pasikalbėk su Elin ir Mika Žiemos kryžkelėje, tada sek žibintus į rytus, link Labanoro girios pakraščio. Pusnys perpus sulėtina žingsnį. Kai kur jas galima apeiti tako pakraščiu.
+Grinčas sudaužė Kelrodę žvaigždę į dvylika šukių. Be jos Kalėdų Senelio elniai neras kelio į žmonių namus. Pasikalbėk su Ele ir Miku Žiemos kryžkelėje, tada keliauk į rytus, link Labanoro girios pakraščio. Girioje gali pėsčiomis bristi per pusnis arba apeiti jas šiauriniu taku.
 
 ## Kaip paleisti
 

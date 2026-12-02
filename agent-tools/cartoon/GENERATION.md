@@ -1,5 +1,9 @@
 # Built-in image generation inputs
 
+## v0.0.6 forest refinement
+
+[prepare-forest.py](prepare-forest.py) creates original AI-assisted, hand-authored pixel polygons for the ancient spruce, fallen log, root stone and three snowdrift textures. Drift alpha masks drive the existing half-speed rule. No external forest imagery or audio was added.
+
 ## v0.0.6 trail and interface
 
 The forest trail reuses the existing atlas, spruce frames, lanterns and props. AI-assisted original artwork for the snowdrifts, frame edges, chevron and interaction bubble is drawn in Godot from hand-placed color strips. The current 64×64 portrait source cels were reused.

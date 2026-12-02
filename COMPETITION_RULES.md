@@ -35,7 +35,7 @@ Grinčas descended from his cave on Ledinis kalnas. The map points to frozen lak
 | v0.0.5 has Elin, Mika, one area and two English conversations without the official quest | Missing narrative integration, rather than a contradictory story. Introduce the twelve-shard objective and deadline in Lithuanian dialogue. No shard was awarded in the baseline. |
 | Historical prototype had no countdown | Permissible. The story places the disappearance on the night of December 23, discovery the next morning and the deadline at Kūčių vidurnaktis. Retain urgency without specifying a revised calendar or adding a real-time timer. |
 | No playable final act or canonical destination circuit | Remaining evaluation gap. The first trail is an approach to the enchanted forest. Lakes, bridges, Ledinis kalnas and the cave remain canonical future areas. |
-| Public v0.0.4 has a Lithuanian presentation commit while local working files were v0.0.5 on a v0.0.4 branch | Technical version and localization divergence. Keep branch history and distinguish local builds from publications. |
+| Public v0.0.4 has a Lithuanian presentation commit while local working files reached v0.0.6 on a v0.0.4 branch | Technical version divergence. The local branch is now `development`. Version metadata is in `project.godot`. A prepared public branch does not count as a submission. |
 | Existing README explains launch and play | Requirement met in the baseline. Update the public-facing text in Lithuanian for new controls and scope. |
 | Godot MIT, OFL fonts, earlier CC0 sample and local chirp | Attribution is present. Audit material and history again before publication. |
 | Development and submission are separate | Publication proceeds through the registered public repository after review. |

@@ -1,5 +1,9 @@
 # Naujausia pažanga
 
+Patikslinti Elės ir Miko vardai, pagerintas lietuviškų tekstų įskaitomumas, perpieštas girios takas ir pusnys. Atnaujintos pusnys nepakeitė išmatuoto greičio.
+
+# Naujausia pažanga
+
 v0.0.6 pridėtas Labanoro girios pakraštys, lietuviški pokalbiai su pasirinkimais ir trukdis „Klampios pusnys“. Patikrinta, kad veikėjas juda 76 tšk./s įprastu paviršiumi ir 38 tšk./s pusnyje, taip pat įstrižai.
 
 # Naujausia pažanga

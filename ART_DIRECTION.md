@@ -15,9 +15,9 @@ The poses were cropped, alpha-thresholded, and palette-quantized. The v0.0.3 wal
 
 Dialogue plaques use asymmetric cut wood, a small overlapping Pixelify Sans name tab, brass accents, and folded cream parchment with plum ink. A short wooden connector joins the octagonal portrait frame on the right. Elin retains her pointed berry hood, spectacles and teal scarf. Mika retains his tilted teal cap, coral scarf, ochre coat and satchel strap. Each portrait uses 64×64 base and expression cels displayed at 48×48 logical pixels.
 
-In v0.0.6, the dialogue frame uses stepped pixel strips, top-left highlights and worn lower rails. The nameplate holds one carved star. A downward chevron floats gently only after a page finishes, and the choice list uses its own parchment highlight. Body type uses 19 px Pixelify Sans at half scale in the display-resolution layer, with antialiasing and fractional glyph positioning disabled. The full page determines the frame dimensions before text appears.
+The dialogue frame uses stepped pixel strips, top-left highlights and worn lower rails. A filled seven-pixel triangle floats gently on a 1.4-second cycle after a page finishes. The choice list has a separately animated parchment highlight and a carved gold star on the primary objective topic. IBM Plex Sans is used across the display-resolution interface. Dialogue uses a 21 px raster at half scale. The full page determines the frame dimensions before text appears.
 
-Labanoro girios pakraštys reuses the crossing's terrain and evergreen palette. Its windblown snow piles use asymmetrical stepped rows and pale blue shoulders. Each visible contour also controls where the Traveler slows down.
+Labanoro girios pakraštys is a dense woodland with narrow branches, a shaded island between its routes and a clearing around a 78×89 px ancient spruce. New fallen logs and root stones tie irregular snow banks to the landscape. Three painted drift silhouettes use raised caps and lavender shadows. Their alpha shapes also control where the Traveler slows, with small foreground snow clumps at the boots.
 
 ## Rebuild
 

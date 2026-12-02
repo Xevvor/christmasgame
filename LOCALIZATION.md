@@ -1,6 +1,6 @@
 # Lietuviška žaidimo kalba
 
-Žaidėjas mato lietuviškus tekstus pagal numatytąją žaidimo versiją. Elin ir Mika vardai išlaiko šiaurietišką pasaulio nuotaiką. Pokalbių šakos ir bendros valdymo eilutės saugomos `winter_text.gd`, o vietinės nuorodos priskiriamos jų vietovėse. Angliški v0.0.5 tekstai išsaugoti ankstesniuose įrašuose. Kalbos perjungiklio nėra.
+Numatytoji žaidimo kalba – lietuvių. Veikėjai vadinami Ele ir Miku. Vardininko formos – Elė ir Mikas, kreipiniai – Ele ir Mikai. Ankstesni vardai Elin ir Mika liko vidiniuose ištekliuose. Pokalbių šakos ir bendros valdymo eilutės saugomos `winter_text.gd`, o vietinės nuorodos priskiriamos jų vietovėse. Angliški v0.0.5 tekstai išsaugoti ankstesniuose įrašuose. Kalbos perjungiklio nėra.
 
 | Terminas | Vartojimas |
 | --- | --- |
@@ -14,4 +14,4 @@
 | Labanoro girios pakraštys | Nauja išgalvota vietovė, kurios vardas įkvėptas tikros Labanoro girios. Žaidimas neatkuria tikrojo žemėlapio ir nekeičia oficialios šiaurinės aplinkos. [VSTT informacija apie Labanoro regioninį parką](https://vstt.lrv.lt/lt/saugomu-teritoriju-sistema/regioniniai-parkai/labanoro-regioninis-parkas/) |
 | Shattered Star · Sudužusi žvaigždė | Shattered Star lieka projekto ir lango vardu. Lietuviška paantraštė naudojama pristatyme. Pavogta žvaigždė yra oficialios istorijos pavadinimas. |
 
-Pokalbių peržiūroje perskaityti Elin klausimai su atsakymais ir trumpesnis Mika pokalbis. Žaidime patikrinta, ar lietuviški žodžiai telpa į eilutes. Šriftas turi visas 18 lietuviškų raidžių, kabutes „ “, brūkšnį ir skaitmenis. Veido animacija tebėra stilizuota pagal raides, todėl netiksliai perteikia dvibalsių ir skiemenų tarimą.
+Peržiūrėti Elės atsakymai į visus klausimus ir trumpesnis Miko pokalbis. Žaidime patikrinta, ar lietuviški žodžiai telpa į eilutes. „IBM Plex Sans“ turi visas 18 lietuviškų raidžių, kabutes „ “, brūkšnį ir skaitmenis. Veido animacija tebėra stilizuota pagal raides, todėl netiksliai perteikia dvibalsių ir skiemenų tarimą.
