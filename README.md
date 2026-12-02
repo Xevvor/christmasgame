@@ -12,10 +12,10 @@ Grinčas sudaužė Kelrodę žvaigždę į dvylika šukių. Be jos Kalėdų Sene
 | Klavišai | Veiksmas |
 | --- | --- |
 | WASD arba rodyklės | Judėti |
-| E arba tarpo klavišas | Kalbėti, parodyti likusį tekstą, tęsti arba patvirtinti atsakymą |
+| E arba tarpo klavišas | Kalbėti, tęsti, patvirtinti atsakymą arba perskaityti nuorodą |
 | ↑ ir ↓ arba W ir S | Pasirinkti atsakymą iš sąrašo |
-| Esc | Baigti pokalbį |
-| F1 | Parodyti valdymą |
+| Esc | Baigti pokalbį arba užverti nuorodą |
+| F1 | Atverti arba užverti valdymo kortelę |
 | F11 | Įjungti arba išjungti viso ekrano režimą |
 
 Keliu į vakarus iš girios pakraščio galima grįžti į kryžkelę. Kelias į užburtą eglių mišką dar užverstas. Dabartinėje versijoje veikia pradinė kelionės atkarpa, o dvylikos šukių rinkimas ir istorijos pabaiga dar kuriami.
@@ -27,5 +27,6 @@ Keliu į vakarus iš girios pakraščio galima grįžti į kryžkelę. Kelias į
 - [Vietovių pavadinimai ir terminai](LOCALIZATION.md)
 - [Žaidimo dizainas](GAME_DESIGN.md) · [Pakeitimų žurnalas](CHANGELOG.md) · [Patikros](DEVELOPMENT_PROGRESS.md)
 - [Išteklių licencijos](THIRD_PARTY_ASSETS.md) · [Kūrimo ir skelbimo tvarka](PUBLICATION_WORKFLOW.md)
+- [Garso ištekliai](AUDIO_ASSETS.md)
 
 Ankstesnės versijos pasiekiamos pagal Git žymas nuo `v0.0.1` iki `v0.0.4`, jei jos yra jūsų kopijoje. Godot AI priedas licencijuotas pagal MIT. Žaisti galima be priedo ryšio. Kuriant žaidimą ir meno išteklius naudoti DI įrankiai.

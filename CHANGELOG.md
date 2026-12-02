@@ -2,6 +2,10 @@
 
 ## v0.0.6
 
+- Added six inspectable wooden signs, an original lift sound, and a reliable two-way F1 toggle.
+- Kept readable Plex letterforms at intermediate raster density and replaced the continuation triangle with an illustrated interaction key.
+- Gave Labanoro its own cool woodland floor, sideways flurries, compacted snow trails and naturally merged deep-snow banks.
+
 - Refined Lithuanian type and names, added a filled continuation arrow and a gold story-topic marker, and moved small HUD text to the display-resolution layer.
 - Rebuilt the Labanoro forest around branching routes, an ancient spruce clearing and painted, footprint-matched snowdrifts.
 - Added the Lithuanian opening of the twelve-shard quest and playable Labanoro girios pakraštys.

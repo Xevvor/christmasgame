@@ -15,3 +15,5 @@ Numatytoji žaidimo kalba – lietuvių. Veikėjai vadinami Ele ir Miku. Vardini
 | Shattered Star · Sudužusi žvaigždė | Shattered Star lieka projekto ir lango vardu. Lietuviška paantraštė naudojama pristatyme. Pavogta žvaigždė yra oficialios istorijos pavadinimas. |
 
 Peržiūrėti Elės atsakymai į visus klausimus ir trumpesnis Miko pokalbis. Žaidime patikrinta, ar lietuviški žodžiai telpa į eilutes. „IBM Plex Sans“ turi visas 18 lietuviškų raidžių, kabutes „ “, brūkšnį ir skaitmenis. Veido animacija tebėra stilizuota pagal raides, todėl netiksliai perteikia dvibalsių ir skiemenų tarimą.
+
+Nuorodos skaitomos paspaudus sąveikos klavišą. Kryžkelės lentelės rodo kelią į Labanoro girios pakraštį. Girioje pažymėti grįžimo kelias, Šiaurinis takas, Senoji eglė ir užverstas kelias į Užburtą eglių mišką.

@@ -1,5 +1,9 @@
 # Naujausia pažanga
 
+V0.0.6 atnaujintas Labanoro girios apšvietimas, sniego takai ir pusnys. Pridėtos šešios perskaitomos medinės nuorodos. F1 atveria ir užveria valdymo kortelę. Patikrinta, kad veikėjas juda 76 tšk./s įprastu paviršiumi ir 38 tšk./s pusnyje, taip pat įstrižai.
+
+# Naujausia pažanga
+
 Patikslinti Elės ir Miko vardai, pagerintas lietuviškų tekstų įskaitomumas, perpieštas girios takas ir pusnys. Atnaujintos pusnys nepakeitė išmatuoto greičio.
 
 # Naujausia pažanga

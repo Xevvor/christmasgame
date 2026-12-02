@@ -8,3 +8,5 @@
 | Talk 1.wav, from 8-Bit Sound Effect Pack (Vol. 001) | Deva, credited as @Shades as requested by the creator | [Original OpenGameArt asset page](https://opengameart.org/content/8-bit-sound-effect-pack-vol-001) · [CC0 1.0 Universal](GodotFiles/shattered-star/art/dialogue/CC0-1.0.txt) | Earlier v0.0.5 sample. Downloaded December 2, 2026 and prepared as the retained 76 ms mono `chirp.wav`. |
 
 The active `wooden-syllable.wav` is an original, locally synthesized 82 ms mono sample. It is the same WAV as the approved audition asset and has no third-party source. To rebuild the earlier CC0 sample, pass its original archive to `python agent-tools/cartoon/prepare-dialogue-chirp.py <archive.zip>`.
+
+The wooden sign illustration and lift sound were authored for this project. The sound uses mathematical synthesis with no sample source. [Audio notes](AUDIO_ASSETS.md).
