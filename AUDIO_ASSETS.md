@@ -1,7 +1,7 @@
-# Audio assets
+# Garso ištekliai
 
-- `wooden-syllable.wav` remains the approved spoken dialogue chirp.
-- [Wooden sign lift](GodotFiles/shattered-star/art/audio/wooden-sign-lift.wav) is original procedural mono PCM at 44.1 kHz, lasting 430 ms. A filtered noise bed and low resonant slide rise into two damped taps and a short release. Peak sample magnitude is 4,917 out of 32,767. The reader plays it once at −12 dB on opening and stops it on close or transition.
-- The optional 510 ms preview is generated with `--preview` and peaks at 4,124. The shorter variant was chosen for the matching opening duration. Playback state and clipping were checked technically. Subjective listening awaits owner review.
+- `wooden-syllable.wav` – originalus 82 ms pokalbio garsas.
+- [Medinės lentelės pakėlimas](GodotFiles/shattered-star/art/audio/wooden-sign-lift.wav) – originalus 430 ms monofoninis 44,1 kHz PCM garsas. Jį sudaro filtruotas triukšmas, žemas slydimo tonas ir du slopinami stuksenimai. Garsas atkuriamas vieną kartą atveriant lentelę, o užveriant arba keičiantis vietovei sustabdomas. Didžiausia mėginio amplitudė – 4 917 iš 32 767.
+- Ankstesnis CC0 mėginys įvardytas [licencijų sąraše](THIRD_PARTY_ASSETS.md).
 
-Rebuild with `uv run --no-project --with pillow python agent-tools/cartoon/prepare-signboards.py`.
+Pakėlimo garsą galima sugeneruoti komanda `uv run --no-project --with pillow python agent-tools/cartoon/prepare-signboards.py`.

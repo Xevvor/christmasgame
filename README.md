@@ -20,6 +20,14 @@ Grinčas sudaužė Kelrodę žvaigždę į dvylika šukių. Be jos Kalėdų Sene
 
 Keliu į vakarus iš girios pakraščio galima grįžti į kryžkelę. Kelias į užburtą eglių mišką dar užverstas. Dabartinėje versijoje veikia pradinė kelionės atkarpa, o dvylikos šukių rinkimas ir istorijos pabaiga dar kuriami.
 
+## Žaidimo vaizdai
+
+![Pokalbis su Ele Žiemos kryžkelėje](screenshots/v006-kryzkele.png)
+
+![Senoji eglė Labanoro girios pakraštyje](screenshots/v006-giria.png)
+
+![Įrėžta medinė nuoroda](screenshots/v006-nuoroda.png)
+
 ## Dokumentacija
 
 - [Konkurso taisyklės ir oficiali istorija](COMPETITION_RULES.md)

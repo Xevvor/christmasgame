@@ -1,24 +1,11 @@
-# Winter Crossing
+# Žaidimo sandara
 
-Shattered Star is a winter adventure based on the TECHIN story Pavogta žvaigždė. Grinčas shattered the Kelrodė žvaigždė into twelve shards. The Traveler must restore the reindeer's guide by Kūčių vidurnaktis. Elė and Mikas introduce the journey from Žiemos kryžkelė toward the enchanted forest. The story is in its opening chapter.
+Kelrodė žvaigždė sudaužyta į dvylika šukių. Elė ir Mikas pristato kelionę, kuri prasideda Žiemos kryžkelėje. Žaidėjas gali pasikalbėti su veikėjais, perskaityti nuorodas ir pereiti į Labanoro girios pakraštį.
 
-## Scene architecture
+- `crossing_display.tscn` rodo 384×216 pasaulį ir valdo perėjimą tarp vietovių. Pereinant išsaugomas tas pats žaidėjo veikėjas.
+- `winter_crossing.gd` valdo kryžkelę ir artimiausio sąveikos objekto pasirinkimą. Pokalbių šakos įrašytos `winter_text.gd`.
+- `dialogue_plaque.gd` rodo prie kalbančio veikėjo pririštą lentelę, portretą ir atsakymus. Auksinė žvaigždė žymi pagrindinę istorijos temą.
+- `sign_reader.gd` rodo nuorodos stambų planą, kol veikėjas nevaikšto. Uždarius lentelę judėjimas atkuriamas.
+- `forest_outskirts.gd` aprašo šiaurinį ir pietinį takus, susitinkančius prie Senosios eglės. Pusnies matomas kontūras lemia sulėtėjimo zoną. Persidengusios zonos poveikio nesumuoja.
 
-- `crossing_display.tscn` displays the 384×216 world viewport with nearest-neighbor integer scaling and renders the dialogue composition at display resolution. `winter_crossing.tscn` still owns the editable terrain TileMapLayer, Y-sorted world container, and controls layer.
-- `winter_crossing.gd` assembles the actors, trees, collidable props, boundaries, and interface. Villagers can start dialogue within 30 pixels. Conversation ends beyond 46 pixels, on dismissal, or after the last page. A short debounce prevents reopening during the closing animation.
-- `dialogue_plaque.gd` measures up to three lines per page and draws the parchment and frame. The speaker's world position is projected through the world viewport's camera each frame, then the combined text and portrait are shifted together to fit. Interaction still reveals the remaining text or advances one page. One player on the Dialogue audio bus makes the approved wooden syllable interruptible.
-- `dialogue_portrait.gd` draws a base cel, an eye-and-brow cel, and a mouth cel. Reveal events choose short mouth poses from character groups, including Lithuanian letters. Punctuation, skipping and closing rest the mouth. Optional villager expressions apply to the source line and all of its pages. Missing expressions use neutral.
-- `winter_actor.gd` builds eight idle and eight walk animations and maintains facing with angular hysteresis. `player.gd` applies normalized movement at 76 px/s, selects facing from actual travel, and keeps movement available during dialogue.
-- `villager.gd` manages idle, walking, blocked, and talking states. While talking, villagers update their facing toward the player with no translation. Mika resumes his 25 px/s patrol after dialogue and yields when an obstruction is detected. Elin has no route.
-- The player follows Godot's normal slide collision. Patrollers sweep each planned step before attempting motion, then retry after a pause or try an unobstructed route waypoint. Actor collision circles sit at the feet.
-- `wind_tree.gd` selects anchored canopy frames. Rendering and collisions share world ground-contact points. The player has a bounded follow camera.
-- `crossing_display.gd` swaps area scenes under a 380 ms fade using a destination scene and named entrance. It reparents the existing player and clears conversations, locks and area-local modifiers. Area NPCs and environmental props are rebuilt on entry. There is no save system.
-- `forest_outskirts.gd` builds an anchored 40×24 tile map with a short drift-covered southern route and a longer northern route with one small bank. They rejoin at the old spruce on a continuous packed-snow surface. Logs block the eastern continuation. Only defined exit rectangles trigger travel. Snowdrift textures supply an alpha mask for movement at the Traveler's feet. Overlapping masks never stack.
-- Elė's optional line and choice data live in `winter_text.gd`. `importance = &"story"` adds a gold star for the primary objective topic. The parchment highlight remains a separate selection cue. Choices can reference a branch, end a conversation, or use a callable condition or event. Movement locks during choice lists, sign reading, and transitions. Nearby Villagers use a three-dot bubble and a four-pixel tie margin.
-- Signs use a record with an ID, position, Lithuanian title and detail, direction and shared artwork. The closest eligible object wins over a farther NPC. Equal distances favor the NPC. `sign_reader.gd` manages the modal lock and separate 430 ms lift and 300 ms close. A transition resets the reader. Ordinary signs show a keycap in range and reveal directions on interaction.
-- F1 toggles the area controls card while the player is free to explore. The initial controls hint times out. The manually opened card stays visible until closed or superseded by an interaction.
-
-## World design standard
-
-Reuse compatible assets while giving each major area a recognizable layout, landmark, mood, exploration pattern, narrative purpose and gameplay purpose. Žiemos kryžkelė welcomes the player into an open, inhabited place. Labanoro girios pakraštys narrows into dark spruce clusters and offers a route decision. Future concepts include open, exposed frozen lakes; unusual formations in the enchanted spruce forest; constrained ice-bridge crossings; a colder Ledinis kalnas; and the enclosed Grinčo ola. These concepts preserve canonical geography and await their own development scope.
-- `crossing_ground_detail.gd` draws flat contact shadows and lantern warmth. `crossing_snow.gd` draws a sparse world-space snow field. It computes only flakes near the viewport. The lamps and sign are intentional roadside fixtures, and small decorative props sit on snow.
+Kiekviena vietovė turi savitą paletę, erdvių išdėstymą ir paskirtį. Atvira kryžkelė pristato veikėjus, o melsvoje girioje tenka rinktis tarp dviejų takų. Kelias už girios ir tolesnės istorijos dalys dar kuriami.

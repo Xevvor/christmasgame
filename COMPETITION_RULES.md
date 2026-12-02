@@ -1,43 +1,32 @@
 # TECHIN Kalėdų vibe coding 2026
 
-Source is the owner-provided transcription of the official competition Discord announcements. No private Discord records are reproduced here.
+Santrauka pagal organizatorių pranešimus, kuriuos perdavė projekto autorius.
 
-## Official schedule and rules
+## Tvarkaraštis ir taisyklės
 
-The competition runs December 1, 2026 through January 4, 2027 at 23:59. Updates uploaded after the deadline will not be evaluated. On December 1 the story was published in `kalėdų-istorija` and development began. From December 2 through 22 the announced schedule calls for a morning challenge in `grinčo-trukdžiai` and GitHub updates. That schedule implies 21 challenges. Only challenge 1 is known here. The deadline time zone was not specified in the supplied extracts.
+Konkursas vyksta nuo 2026 m. gruodžio 1 d. iki 2027 m. sausio 4 d. 23:59 val. Pakeitimai po termino nevertinami. Gruodžio 1 d. paskelbta istorija ir pradėti kurti žaidimai. Gruodžio 2–22 d. numatyta kas rytą skelbti po trukdį. Šiame projekte dokumentuotas pirmasis paskelbtas trukdis.
 
-Participants work individually, may use any AI tools, and must create an original Christmas game. Inspiration, experimentation and describing desired behavior to AI tools are encouraged. The registered public GitHub repository must contain the game code and a README explaining how to launch and play it. Organizers evaluate that repository directly. There is no separate submission. Upload changes regularly. A separate commit per challenge is an official recommendation. Missed challenges may be added before the deadline.
+Dalyviai dirba individualiai ir gali naudoti DI įrankius. Žaidimas turi būti originalus, kalėdinis ir remtis oficialia istorija. Naujus trukdžius galima kūrybiškai pritaikyti savo žaidimui. Žaidimo kodas ir paleidimo bei valdymo instrukcijos turi būti registruotoje viešoje „GitHub“ saugykloje. Organizatoriai vertina pačią saugyklą. Atskiros paraiškos pateikti nereikia.
 
-The December 1 clarification says to begin from the official story immediately and adapt each challenge to the story and the participant's game idea. Use content with redistribution rights, protect private information and credentials, avoid inappropriate content and follow organizer and moderator decisions.
+Pakeitimus reikia skelbti reguliariai. Atskiras įrašas kiekvienam trukdžiui rekomenduojamas. Praleistus trukdžius galima įgyvendinti iki galutinio termino. Naudojami kūriniai, kuriuos leidžiama platinti. Asmens duomenys ir prisijungimo duomenys turi būti saugomi.
 
-| Evaluation | Weight | Judges look for |
+| Vertinimo sritis | Svoris | Kas vertinama |
 | --- | ---: | --- |
-| Grinčo trukdžių įgyvendinimas | 40% | Number completed on time, originality, preservation of previous work |
-| Veikimas ir stabilumas | 25% | Play from start to finish, correct input response, absence of crashes and broken features |
-| Kūrybiškumas ir žaidimo patirtis | 20% | Original development of the official story, clarity, comfort and festive audiovisual atmosphere |
-| Dokumentacija ir darbo procesas | 15% | Launch and play instructions, consistent development history |
+| Grinčo trukdžių įgyvendinimas | 40 % | Įgyvendintų trukdžių skaičius, originalumas ir ankstesnių funkcijų išsaugojimas |
+| Veikimas ir stabilumas | 25 % | Paleidimas, valdymo reakcija ir galimybė žaisti iki pabaigos |
+| Kūrybiškumas ir žaidimo patirtis | 20 % | Oficialios istorijos plėtotė, suprantamumas ir kalėdinė atmosfera |
+| Dokumentacija ir darbo procesas | 15 % | Instrukcijos ir nuosekli pakeitimų istorija |
 
-## Official story · Pavogta žvaigždė
+## Oficiali istorija „Pavogta žvaigždė“
 
-On the night of December 23, the Kelrodė žvaigždė darkened above Kalėdų Senelis's workshop after guiding the reindeer toward homes across the world for centuries. The elves found long green claw prints blackening the snow the following morning. A map and note hung on the workshop door.
+Gruodžio 23-iosios naktį virš Kalėdų Senelio dirbtuvių užgeso Kelrodė žvaigždė, šimtmečius rodžiusi elniams kelią į žmonių namus. Kitą rytą elfai sniege aptiko žalius nagų pėdsakus, o ant dirbtuvių durų rado žemėlapį ir raštelį:
 
 > „Jūsų žvaigždė sudaužyta į dvylika šukių. Paslėpiau jas ten, kur niekas nedrįs eiti. Jei iki Kūčių vidurnakčio surinksite visas šukes, galbūt Kalėdos įvyks. Jei ne, šiais metais pasaulis jų neturės.
 >
 > – G.“
 
-Grinčas descended from his cave on Ledinis kalnas. The map points to frozen lakes, an enchanted spruce forest, collapsing ice bridges and Grinčas's cave. The note adds „Paklauskit Kalėdų Senelio, ką jis padarė prieš 50 metų.“ Kalėdų Senelis looks away in silence. Recover exactly twelve shards by Kūčių vidurnaktis to restore the reindeer's guide and save Christmas. Why Grinčas hates Christmas and the event fifty years ago remain mysteries.
+Grinčas nusileido iš olos Lediniame kalne. Žemėlapis veda prie užšalusių ežerų, į užburtą eglių mišką, prie griūvančių ledo tiltų ir į Grinčo olą. Raštelyje taip pat parašyta: „Paklauskit Kalėdų Senelio, ką jis padarė prieš 50 metų.“ Kalėdų Senelis nusuka akis. Norint išgelbėti Kalėdas, iki Kūčių vidurnakčio reikia susigrąžinti visas dvylika šukių.
 
-## Project interpretation and audit
+## Žaidimo apimtis
 
-| Finding | Classification and disposition |
-| --- | --- |
-| Shattered Star differs from the official story title | Permissible branding. Retain the registered project name with the Lithuanian subtitle Sudužusi žvaigždė. |
-| v0.0.5 has Elin, Mika, one area and two English conversations without the official quest | Missing narrative integration, rather than a contradictory story. Introduce the twelve-shard objective and deadline in Lithuanian dialogue. No shard was awarded in the baseline. |
-| Historical prototype had no countdown | Permissible. The story places the disappearance on the night of December 23, discovery the next morning and the deadline at Kūčių vidurnaktis. Retain urgency without specifying a revised calendar or adding a real-time timer. |
-| No playable final act or canonical destination circuit | Remaining evaluation gap. The first trail is an approach to the enchanted forest. Lakes, bridges, Ledinis kalnas and the cave remain canonical future areas. |
-| Public v0.0.4 has a Lithuanian presentation commit while local working files reached v0.0.6 on a v0.0.4 branch | Technical version divergence. The local branch is now `development`. Version metadata is in `project.godot`. A prepared public branch does not count as a submission. |
-| Existing README explains launch and play | Requirement met in the baseline. Update the public-facing text in Lithuanian for new controls and scope. |
-| Godot MIT, OFL fonts, earlier CC0 sample and local chirp | Attribution is present. Audit material and history again before publication. |
-| Development and submission are separate | Publication proceeds through the registered public repository after review. |
-
-No evidence in the supplied official information requires identical game and story titles, a specific engine, a countdown or a single language. Lithuanian localization and Lithuanian-inspired geography are project choices. Registration details and additional future announcements have not been independently verified.
+„Shattered Star · Sudužusi žvaigždė“ yra projekto pavadinimas. v0.0.6 pristato istorijos pradžią, dvi vietoves ir pirmąjį trukdį. Vėlesnės vietovės ir istorijos pabaiga dar kuriamos. Istorijos terminas išlaikytas pokalbiuose, o realaus laiko atgalinis skaičiavimas žaidime nenaudojamas. Penkiasdešimties metų paslaptis lieka neatskleista.
