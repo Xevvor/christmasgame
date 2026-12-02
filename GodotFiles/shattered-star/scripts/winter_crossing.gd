@@ -8,6 +8,7 @@ const WindTree := preload("res://scripts/wind_tree.gd")
 const DialoguePlaque := preload("res://scripts/dialogue_plaque.gd")
 const ConversationMarker := preload("res://scripts/conversation_marker.gd")
 const Text := preload("res://scripts/winter_text.gd")
+const Typography := preload("res://scripts/ui_type.gd")
 const PLAYER_DIAGONALS := preload("res://art/cartoon/traveler-diagonal.png")
 const ELIN_DIAGONALS := preload("res://art/cartoon/elin-diagonal.png")
 const MIKA_DIAGONALS := preload("res://art/cartoon/mika-diagonal.png")
@@ -40,6 +41,7 @@ var dialogue: DialoguePlaque
 var controls_card: PanelContainer
 var help_hint: Label
 var help_tween: Tween
+var hud := Control.new()
 var waymark_label: Label
 var waymarks := {
 	Vector2(176, 191): "Į rytus – Labanoro girios pakraštys",
@@ -114,9 +116,11 @@ func populate() -> void:
 		Text.MIKA_LINES)
 	mika.route = [Vector2(374, 177), Vector2(405, 178), Vector2(401, 212), Vector2(350, 211), Vector2(342, 183)]
 	elin.portrait = preload("res://art/dialogue/elin-portrait.png")
+	elin.display_name = "Elė"
 	elin.expressions = [&"happy", &"neutral"]
 	elin.branches = Text.ELIN
 	mika.portrait = preload("res://art/dialogue/mika-portrait.png")
+	mika.display_name = "Mikas"
 	mika.expressions = [&"neutral", &"concerned"]
 	build_player()
 
@@ -198,17 +202,20 @@ func barrier(point: Vector2, dimensions: Vector2) -> void:
 	add_child(body)
 
 func build_interface() -> void:
+	hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var hud_parent: Node = get_viewport().get_meta(&"dialogue_overlay", interface)
+	hud_parent.add_child(hud)
 	help_hint = label("F1  Valdymas", 9, Color("#fff0d6"))
 	help_hint.position = Vector2(310, 202)
 	help_hint.add_theme_color_override("font_outline_color", Color("#25264d"))
 	help_hint.add_theme_constant_override("outline_size", 4)
-	interface.add_child(help_hint)
+	hud.add_child(help_hint)
 
 	controls_card = PanelContainer.new()
 	controls_card.name = "Controls"
 	controls_card.position = Vector2(8, 8)
 	controls_card.add_theme_stylebox_override("panel", panel_style())
-	interface.add_child(controls_card)
+	hud.add_child(controls_card)
 	var controls := VBoxContainer.new()
 	controls.add_theme_constant_override("separation", 2)
 	controls_card.add_child(controls)
@@ -225,19 +232,20 @@ func build_interface() -> void:
 	waymark_label = label("", 10)
 	waymark_label.add_theme_color_override("font_outline_color", Color("#25264d"))
 	waymark_label.add_theme_constant_override("outline_size", 4)
-	interface.add_child(waymark_label)
+	hud.add_child(waymark_label)
 	waymark_label.hide()
 
 	dialogue = DialoguePlaque.new()
 	dialogue.name = "DialoguePlaque"
 	dialogue.world_view = get_viewport()
+	dialogue.listener = player
 	var overlay: Node = get_viewport().get_meta(&"dialogue_overlay", self)
 	overlay.add_child(dialogue)
 
 func label(value: String, size: int, color := Color("#fff0d6")) -> Label:
 	var item := Label.new()
 	item.text = value
-	item.add_theme_font_size_override("font_size", size)
+	Typography.apply(item, size)
 	item.add_theme_color_override("font_color", color)
 	return item
 
@@ -246,7 +254,7 @@ func show_area_title() -> void:
 	title.position = Vector2(9, 8)
 	title.add_theme_color_override("font_outline_color", Color("#25264d"))
 	title.add_theme_constant_override("outline_size", 5)
-	interface.add_child(title)
+	hud.add_child(title)
 	var tween := create_tween()
 	tween.tween_interval(2.2)
 	tween.tween_property(title, "modulate:a", 0.0, 0.4)
@@ -399,5 +407,7 @@ func prepare_departure() -> void:
 	player.velocity = Vector2.ZERO
 
 func _exit_tree() -> void:
+	if is_instance_valid(hud) and hud.get_parent() != interface:
+		hud.queue_free()
 	if is_instance_valid(dialogue) and dialogue.get_parent() != self:
 		dialogue.queue_free()

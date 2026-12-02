@@ -10,14 +10,14 @@ const MIKA_LINES := [
 	"Prie senosios eglės pusnis siekia kelius. Pakraščiu praeisi greičiau.",
 ]
 const ELIN_TOPICS := [
-	{"text": "Kas nutiko Kelrodei žvaigždei?", "target": "star"},
+	{"text": "Kas nutiko Kelrodei žvaigždei?", "target": "star", "importance": &"story"},
 	{"text": "Kur veda šis kelias?", "target": "trail"},
 	{"text": "Ką žinai apie šukes?", "target": "shards"},
-	{"text": "Ačiū. Man laikas keliauti.", "end": true},
+	{"text": "Ačiū. Man jau laikas keliauti.", "end": true},
 ]
 const FOLLOW_UP := [
 	{"text": "Norėčiau dar kai ko paklausti.", "target": "menu"},
-	{"text": "Ačiū, Elin. Iki pasimatymo.", "end": true},
+	{"text": "Ačiū, Ele. Iki pasimatymo.", "end": true},
 ]
 const ELIN := {
 	"start": {
