@@ -12,6 +12,8 @@ var shade := ColorRect.new()
 var board := Sprite2D.new()
 var title := Label.new()
 var detail := Label.new()
+var title_lip := Label.new()
+var detail_lip := Label.new()
 var hint := Label.new()
 var voice := AudioStreamPlayer.new()
 var animation: Tween
@@ -26,10 +28,14 @@ func _ready() -> void:
 	board.centered = false
 	board.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	add_child(board)
-	setup_label(title, 12, 24.0, Color("#fff0cc"))
-	setup_label(detail, 9, 40.0, Color("#f0d7b4"))
+	setup_label(title_lip, 12, 24.5, Color("#ddb182"))
+	setup_label(detail_lip, 9, 40.5, Color("#cc9c70"))
+	setup_label(title, 12, 24.0, Color("#291918"))
+	setup_label(detail, 9, 40.0, Color("#311d19"))
 	setup_label(hint, 9, 101.0, Color("#fff0cc"))
 	hint.text = "%s / Esc – užverti" % Keycap.binding()
+	hint.add_theme_color_override("font_outline_color", Color("#56352e"))
+	hint.add_theme_constant_override("outline_size", 2)
 	voice.stream = LIFT
 	voice.volume_db = -12.0
 	add_child(voice)
@@ -42,8 +48,6 @@ func setup_label(label: Label, pixels: int, y: float, color: Color) -> void:
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	label.add_theme_color_override("font_color", color)
-	label.add_theme_color_override("font_outline_color", Color("#56352e"))
-	label.add_theme_constant_override("outline_size", 2)
 	board.add_child(label)
 
 func read_sign(signpost: Dictionary) -> void:
@@ -52,9 +56,13 @@ func read_sign(signpost: Dictionary) -> void:
 	board.texture = signpost.art
 	title.text = signpost.text
 	detail.text = signpost.detail
+	title_lip.text = title.text
+	detail_lip.text = detail.text
 	var shift := 8 if signpost.direction == -1 else (-5 if signpost.direction == 1 else 0)
 	title.position.x = 22 + shift
 	detail.position.x = 22 + shift
+	title_lip.position.x = title.position.x + 0.5
+	detail_lip.position.x = detail.position.x + 0.5
 	show()
 	voice.play()
 	animation = create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
