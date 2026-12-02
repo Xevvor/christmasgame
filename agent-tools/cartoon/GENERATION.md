@@ -1,5 +1,9 @@
 # Built-in image generation inputs
 
+## v0.0.6 final polish
+
+`prepare-woodland-floor.py` joins the two existing trails and the spruce clearing with a single local packed-snow mask. It also draws the small northern wind lip. The sign artwork and sound are reused. The reader draws a dark engraving and a one-raster-pixel warm lower edge over the wood.
+
 ## v0.0.6 atmospheric pass
 
 [prepare-woodland-floor.py](prepare-woodland-floor.py) draws the forest's 640×384 ground from the authored route and spruce layout, then produces three stepped alpha silhouettes for windblown snow. [prepare-signboards.py](prepare-signboards.py) draws the east, west and plain sign illustrations and synthesizes the opening sound. Both are original AI-assisted, code-authored assets.

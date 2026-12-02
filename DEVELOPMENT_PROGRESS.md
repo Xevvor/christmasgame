@@ -1,5 +1,9 @@
 # Naujausia pažanga
 
+V0.0.6 nuorodų užrašai įrėžti medyje, patikslintas veikėjų vardų ir sąveikos klavišo lygiavimas. Prie Senosios eglės sutvarkyta takų sandūra ir pridėta nedidelė pusnis šiauriniame take. Patikrinta, kad veikėjas juda 76 tšk./s įprastu paviršiumi ir 38 tšk./s pusnyje, taip pat įstrižai.
+
+# Naujausia pažanga
+
 V0.0.6 atnaujintas Labanoro girios apšvietimas, sniego takai ir pusnys. Pridėtos šešios perskaitomos medinės nuorodos. F1 atveria ir užveria valdymo kortelę. Patikrinta, kad veikėjas juda 76 tšk./s įprastu paviršiumi ir 38 tšk./s pusnyje, taip pat įstrižai.
 
 # Naujausia pažanga

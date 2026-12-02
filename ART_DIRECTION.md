@@ -19,7 +19,7 @@ The dialogue frame uses stepped pixel strips, top-left highlights and worn lower
 
 Labanoro girios pakraštys has an independently painted blue-gray floor, compacted snow trails, shaded spruce beds and restrained sideways flurries. Its cool foliage and enclosed ancient spruce clearing contrast with the bright crossing. A single landmark lantern marks the roots. Deep bands of snow spread from the trail shoulder and use layered blue ridges whose alpha also controls the slowdown. Distinct atmospheres require their own palettes, composition, and gameplay identity. A path change or extra props alone is insufficient.
 
-Directional signs use one native-pixel illustration at two scales. The full-size arrow or plain plank preserves the world sign silhouette and reveals snow clumps, wood grain, nails and icicles. The lettering sits on the plank in warm painted ink.
+Directional signs use one native-pixel illustration at two scales. The full-size arrow or plain plank preserves the world sign silhouette and reveals snow clumps, wood grain, nails and icicles. Dark carved lettering has a restrained warm lower lip, offset by one glyph-raster pixel. Dialogue names are centered in a separate region beside the star. The interaction key sits inside a reserved parchment margin with room to float.
 
 ## Rebuild
 

@@ -2,6 +2,9 @@
 
 ## v0.0.6
 
+- Blended the spruce clearing junctions, moved signs and lanterns to trail shoulders, and added a small northern snowbank.
+- Engraved the sign lettering and balanced dialogue nameplates and continuation keycaps.
+
 - Added six inspectable wooden signs, an original lift sound, and a reliable two-way F1 toggle.
 - Kept readable Plex letterforms at intermediate raster density and replaced the continuation triangle with an illustrated interaction key.
 - Gave Labanoro its own cool woodland floor, sideways flurries, compacted snow trails and naturally merged deep-snow banks.
