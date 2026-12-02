@@ -108,6 +108,8 @@ func add_villager(person: String, art: Texture2D, point: Vector2, lines: Array[S
 	var npc := Villager.new()
 	npc.name = person
 	npc.position = point
+	camera.limit_left = 0
+	camera.limit_top = 0
 	npc.display_name = person
 	npc.lines = lines
 	npc.dress(art)
