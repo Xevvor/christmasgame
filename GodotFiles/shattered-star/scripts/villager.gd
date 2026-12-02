@@ -12,6 +12,7 @@ var voice_pitch := 1.0
 var lines: Array[String] = []
 var portrait: Texture2D
 var expressions: Array[StringName] = []
+var branches: Dictionary = {}
 var route: Array[Vector2] = []
 var state := State.IDLE
 var next_stop := 0

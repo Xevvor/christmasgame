@@ -7,6 +7,7 @@ const Villager := preload("res://scripts/villager.gd")
 const WindTree := preload("res://scripts/wind_tree.gd")
 const DialoguePlaque := preload("res://scripts/dialogue_plaque.gd")
 const ConversationMarker := preload("res://scripts/conversation_marker.gd")
+const Text := preload("res://scripts/winter_text.gd")
 const PLAYER_DIAGONALS := preload("res://art/cartoon/traveler-diagonal.png")
 const ELIN_DIAGONALS := preload("res://art/cartoon/elin-diagonal.png")
 const MIKA_DIAGONALS := preload("res://art/cartoon/mika-diagonal.png")
@@ -39,6 +40,11 @@ var dialogue: DialoguePlaque
 var controls_card: PanelContainer
 var help_hint: Label
 var help_tween: Tween
+var waymark_label: Label
+var waymarks := {
+	Vector2(176, 191): "Į rytus – Labanoro girios pakraštys",
+	Vector2(604, 207): "Į rytus – Labanoro girios pakraštys",
+}
 var incoming_player: Player
 var entrance := &"start"
 var transitioning := false
@@ -102,12 +108,13 @@ func populate() -> void:
 		place_prop(DRIFT, point, 0)
 	place_prop(SIGN, Vector2(176, 191), 4)
 	var elin := add_villager("Elin", ELIN_ART, ELIN_DIAGONALS, Vector2(216, 184), 0.92,
-		["Welcome to Winter Crossing. You picked a quiet morning.", "Follow the lanterns. They keep the old road visible after a snowfall."])
+		Text.ELIN.start.lines)
 	var mika := add_villager("Mika", MIKA_ART, MIKA_DIAGONALS, Vector2(342, 183), 1.08,
-		["I'm checking the lanterns before the next flurry.", "The spruce by the bend always catches the first snow."])
+		Text.MIKA_LINES)
 	mika.route = [Vector2(374, 177), Vector2(405, 178), Vector2(401, 212), Vector2(350, 211), Vector2(342, 183)]
 	elin.portrait = preload("res://art/dialogue/elin-portrait.png")
 	elin.expressions = [&"happy", &"neutral"]
+	elin.branches = Text.ELIN
 	mika.portrait = preload("res://art/dialogue/mika-portrait.png")
 	mika.expressions = [&"neutral", &"concerned"]
 	build_player()
@@ -142,12 +149,12 @@ func build_player() -> void:
 	camera.limit_bottom = MAP_SIZE.y
 	player.add_child(camera)
 
-func add_villager(person: String, art: Texture2D, diagonals: Texture2D, point: Vector2, pitch: float, lines: Array[String]) -> Villager:
+func add_villager(person: String, art: Texture2D, diagonals: Texture2D, point: Vector2, pitch: float, lines: Array) -> Villager:
 	var npc := Villager.new()
 	npc.name = person
 	npc.position = point
 	npc.display_name = person
-	npc.lines = lines
+	npc.lines.assign(lines)
 	npc.voice_pitch = pitch
 	npc.dress(art, diagonals)
 	add_ground_detail(npc, 5)
@@ -190,8 +197,8 @@ func barrier(point: Vector2, dimensions: Vector2) -> void:
 	add_child(body)
 
 func build_interface() -> void:
-	help_hint = label("F1  Controls", 9, Color("#fff0d6"))
-	help_hint.position = Vector2(318, 202)
+	help_hint = label("F1  Valdymas", 9, Color("#fff0d6"))
+	help_hint.position = Vector2(310, 202)
 	help_hint.add_theme_color_override("font_outline_color", Color("#25264d"))
 	help_hint.add_theme_constant_override("outline_size", 4)
 	interface.add_child(help_hint)
@@ -205,11 +212,16 @@ func build_interface() -> void:
 	controls.add_theme_constant_override("separation", 2)
 	controls_card.add_child(controls)
 	controls.add_child(label(area_title, 11, Color("#ffd365")))
-	controls.add_child(label("WASD / arrows  Move     E / Space  Talk", 9))
-	controls.add_child(label("Esc  Close dialogue     F11  Fullscreen", 9))
+	for line in Text.CONTROLS:
+		controls.add_child(label(line, 9))
 	show_controls()
 
 	add_child(prompt)
+	waymark_label = label("", 10)
+	waymark_label.add_theme_color_override("font_outline_color", Color("#25264d"))
+	waymark_label.add_theme_constant_override("outline_size", 4)
+	interface.add_child(waymark_label)
+	waymark_label.hide()
 
 	dialogue = DialoguePlaque.new()
 	dialogue.name = "DialoguePlaque"
@@ -277,8 +289,17 @@ func _process(delta: float) -> void:
 			end_dialogue()
 		else:
 			speaker.face_listener(player.global_position)
+			player.input_locked = dialogue.choosing
 	nearby = nearest_villager()
 	prompt.track(nearby if speaker == null and reopen_delay == 0.0 else null, delta)
+	waymark_label.hide()
+	if speaker == null and nearby == null:
+		for point in waymarks:
+			if player.position.distance_to(point) < 27.0:
+				waymark_label.text = waymarks[point]
+				waymark_label.position = Vector2(roundf((384.0 - waymark_label.get_minimum_size().x) * 0.5), 188)
+				waymark_label.show()
+				break
 
 func _input(event: InputEvent) -> void:
 	if transitioning:
@@ -291,11 +312,27 @@ func _input(event: InputEvent) -> void:
 	if speaker != null and event.is_action_pressed("ui_cancel"):
 		end_dialogue()
 		return
+	if speaker != null and dialogue.choosing and not event.is_echo():
+		if event.is_action_pressed("move_up") or event.is_action_pressed("move_down"):
+			dialogue.move_choice(-1 if event.is_action_pressed("move_up") else 1)
+			return
+		if event.is_action_pressed("interact"):
+			var choice := dialogue.choices[dialogue.selected]
+			var effect: Callable = choice.get("event", Callable())
+			if effect.is_valid():
+				effect.call()
+			var branch: String = choice.get("target", "")
+			if choice.get("end", false) or not speaker.branches.has(branch):
+				end_dialogue()
+			else:
+				show_branch(branch)
+			return
 	if not event.is_action_pressed("interact") or event.is_echo():
 		return
 	if speaker != null:
 		if not dialogue.advance():
 			end_dialogue()
+		player.input_locked = dialogue.choosing
 		return
 	if reopen_delay > 0.0:
 		return
@@ -304,17 +341,32 @@ func _input(event: InputEvent) -> void:
 		return
 	speaker.begin_dialogue(player.global_position)
 	player.face_speaker(speaker.global_position)
-	dialogue.begin(speaker, speaker.display_name, speaker.lines, speaker.voice_pitch,
-		speaker.portrait, speaker.expressions)
+	if speaker.branches.is_empty():
+		dialogue.begin(speaker, speaker.display_name, speaker.lines, speaker.voice_pitch,
+			speaker.portrait, speaker.expressions)
+	else:
+		show_branch("start")
 	controls_card.hide()
+	prompt.amount = 0.0
 	prompt.hide()
 	help_hint.hide()
+
+func show_branch(branch: String) -> void:
+	var node: Dictionary = speaker.branches[branch]
+	var lines: Array[String] = []
+	var moods: Array[StringName] = []
+	lines.assign(node.lines)
+	moods.assign(node.get("moods", []))
+	dialogue.begin(speaker, speaker.display_name, lines, speaker.voice_pitch,
+		speaker.portrait, moods, node.get("choices", []))
+	player.input_locked = false
 
 func end_dialogue() -> void:
 	speaker.end_dialogue()
 	speaker = null
 	reopen_delay = 0.18
 	dialogue.dismiss()
+	player.input_locked = false
 	help_hint.visible = not controls_card.visible
 
 func _physics_process(_delta: float) -> void:

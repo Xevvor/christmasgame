@@ -11,6 +11,11 @@ func _init() -> void:
 	exit_rect = Rect2(0, 189, 19, 38)
 	destination = "res://winter_crossing.tscn"
 	destination_entrance = &"east"
+	waymarks = {
+		Vector2(75, 181): "Į vakarus – Žiemos kryžkelė",
+		Vector2(422, 187): "Senoji eglė · laikykis tako pakraščio",
+		Vector2(553, 170): "Į užburtą eglių mišką – takas užverstas",
+	}
 
 func populate() -> void:
 	build_boundaries()

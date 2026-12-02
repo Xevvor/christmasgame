@@ -22,6 +22,13 @@ var title := Label.new()
 var body := Label.new()
 var typeface: Font
 var voice := AudioStreamPlayer.new()
+var choice_panel := Node2D.new()
+var choices: Array[Dictionary] = []
+var choice_labels: Array[Label] = []
+var choosing := false
+var selected := 0
+var choice_height := 0.0
+var choice_fade := 0.0
 var pages: Array[String] = []
 var page_expressions: Array[StringName] = []
 var page_index := 0
@@ -56,6 +63,9 @@ func _ready() -> void:
 	body.add_theme_constant_override("line_spacing", LINE_HEIGHT * 2 - roundi(typeface.get_height(BODY_SIZE)))
 	portrait.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	plaque.add_child(portrait)
+	plaque.add_child(choice_panel)
+	choice_panel.draw.connect(draw_choices)
+	choice_panel.hide()
 	voice.stream = CHIRP
 	voice.bus = &"Dialogue"
 	voice.volume_db = -14.0
@@ -70,13 +80,18 @@ func configure_label(item: Label, font: Font, font_size: int, color: Color) -> v
 	plaque.add_child(item)
 
 func begin(actor: Node2D, display_name: String, lines: Array[String], voice_pitch: float,
-		art: Texture2D = null, expressions: Array[StringName] = []) -> void:
+		art: Texture2D = null, expressions: Array[StringName] = [], options: Array = []) -> void:
 	voice.stop()
 	anchor = actor
 	title.text = display_name
 	pitch = voice_pitch
 	pages.clear()
 	page_expressions.clear()
+	choices.clear()
+	for option in options:
+		var condition: Callable = option.get("condition", Callable())
+		if not condition.is_valid() or condition.call():
+			choices.append(option)
 	portrait.start(art)
 	for index in range(lines.size()):
 		var expression := expressions[index] if index < expressions.size() else &"neutral"
@@ -107,11 +122,15 @@ func paginate(line: String, expression: StringName) -> void:
 
 func show_page() -> void:
 	voice.stop()
+	choosing = false
+	choice_panel.hide()
 	var message := pages[page_index]
 	var rows := message.split("\n")
 	var name_width := NAME_FONT.get_string_size(title.text, HORIZONTAL_ALIGNMENT_LEFT, -1, NAME_SIZE).x
 	tab_width = clampf(ceilf(name_width) + 18.0, 40.0, 106.0)
 	text_width = tab_width + 10.0
+	if not choices.is_empty():
+		text_width = maxf(text_width, 166.0)
 	for row in rows:
 		var width := typeface.get_string_size(row, HORIZONTAL_ALIGNMENT_LEFT, -1, BODY_SIZE).x * 0.5
 		text_width = maxf(text_width, ceilf(width) + PADDING * 2 + 5.0)
@@ -145,10 +164,13 @@ func finish_reveal() -> void:
 	body.visible_characters = -1
 	voice.stop()
 	portrait.rest()
+	if page_index == pages.size() - 1 and not choices.is_empty():
+		show_choices()
 
 func dismiss() -> void:
 	voice.stop()
 	portrait.express(&"neutral")
+	choosing = false
 	closing = true
 
 func _process(delta: float) -> void:
@@ -168,6 +190,8 @@ func _process(delta: float) -> void:
 	if not closing:
 		portrait.animate(delta)
 		update_text(delta)
+		if choosing:
+			choice_fade = move_toward(choice_fade, 1.0, delta * 8.0)
 	place_plaque()
 
 func update_text(delta: float) -> void:
@@ -202,13 +226,23 @@ func place_plaque() -> void:
 	var view := world_view.get_visible_rect()
 	var camera_transform := world_view.get_canvas_transform()
 	var foot := camera_transform * anchor.global_position
-	var desired := foot - Vector2(extent.x * 0.5, extent.y + 37.0 - 4.0 * (1.0 - lift))
-	var top_left := desired.clamp(view.position + Vector2(3, 3), view.end - extent - Vector2(3, 11)).round()
+	var footprint := extent + Vector2(0, choice_height + 4.0 if choice_panel.visible else 0.0)
+	var desired := foot - Vector2(footprint.x * 0.5, footprint.y + 37.0 - 4.0 * (1.0 - lift))
+	if choice_panel.visible and desired.y < view.position.y + 3.0:
+		if foot.x - view.position.x >= text_width + 16.0:
+			desired.x = foot.x - text_width - 14.0
+		elif foot.x + footprint.x + 17.0 <= view.end.x:
+			desired.x = foot.x + 14.0
+	var top_left := desired.clamp(view.position + Vector2(3, 3), view.end - footprint - Vector2(3, 11)).round()
 	plaque.global_position = (camera_transform.affine_inverse() * top_left) if get_viewport() == world_view else top_left
 	pointer = clampf(roundf(foot.x - top_left.x), 8, extent.x - 8)
 	var portrait_lift := lift if closing else ease(clampf((open_amount - 0.12) / 0.88, 0.0, 1.0), 0.55)
 	portrait.position = Vector2(text_width + PORTRAIT_GAP, extent.y - PORTRAIT_WIDTH + roundf(3.0 * (1.0 - portrait_lift)))
 	portrait.modulate.a = portrait_lift
+	if choice_panel.visible:
+		choice_panel.position.y = extent.y + 4.0
+		choice_panel.modulate.a = choice_fade
+		pointer = minf(pointer, text_width - 8.0)
 	plaque.queue_redraw()
 
 func draw_frame() -> void:
@@ -239,7 +273,7 @@ func draw_frame() -> void:
 	plaque.draw_rect(Rect2(9, y + 2, tab - 4, 9), Color("#8b5138"))
 	plaque.draw_rect(Rect2(11, y + 1, tab - 9, 1), Color("#bb8052"))
 	draw_star(Vector2(tab - 1, y + 6), gold)
-	if not closing and revealed == body.text.length():
+	if not closing and not choosing and revealed == body.text.length():
 		var marker := Vector2(w - 11, h - 10 + sin(pulse * TAU / 1.4) * 0.75)
 		for i in range(4):
 			plaque.draw_rect(Rect2(marker + Vector2(i, mini(i, 3 - i)), Vector2(1, 1)), Color("#794626"))
@@ -249,6 +283,8 @@ func draw_frame() -> void:
 		plaque.draw_rect(Rect2(w - 1, h - 19, 6, 2), Color("#b17b50"))
 	# If screen-edge fitting puts the portrait over the speaker, the tail
 	# joins the portrait frame instead of pointing back across the parchment.
+	if choice_panel.visible:
+		h += choice_height + 4.0
 	for step in range(3):
 		var half_width := 4 - step
 		plaque.draw_rect(Rect2(pointer - half_width, h - 1 + step * 2, half_width * 2 + 1, 2), ink)
@@ -259,3 +295,46 @@ func draw_star(point: Vector2, color: Color) -> void:
 	plaque.draw_rect(Rect2(point - Vector2(0, 3), Vector2(1, 7)), color)
 	plaque.draw_rect(Rect2(point - Vector2(3, 0), Vector2(7, 1)), color)
 	plaque.draw_rect(Rect2(point - Vector2.ONE, Vector2(3, 3)), color)
+
+func show_choices() -> void:
+	if choosing:
+		return
+	for item in choice_labels:
+		item.queue_free()
+	choice_labels.clear()
+	selected = 0
+	choice_fade = 0.0
+	choice_height = 5.0
+	for option in choices:
+		var item := Label.new()
+		item.add_theme_font_override("font", typeface)
+		item.add_theme_font_size_override("font_size", BODY_SIZE)
+		item.add_theme_color_override("font_color", Color("#402932"))
+		item.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		item.scale = Vector2(0.5, 0.5)
+		item.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		item.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		item.text = option.text
+		item.position = Vector2(14, choice_height)
+		item.size.x = (text_width - 22.0) * 2.0
+		choice_panel.add_child(item)
+		choice_labels.append(item)
+		choice_height += ceilf(item.get_minimum_size().y * 0.5) + 2.0
+	choice_height += 4.0
+	choosing = true
+	choice_panel.show()
+	choice_panel.queue_redraw()
+
+func move_choice(direction: int) -> void:
+	selected = posmod(selected + direction, choices.size())
+	choice_panel.queue_redraw()
+
+func draw_choices() -> void:
+	choice_panel.draw_rect(Rect2(0, 0, text_width, choice_height), Color("#4b3037"))
+	choice_panel.draw_rect(Rect2(2, 2, text_width - 4, choice_height - 4), Color("#875138"))
+	choice_panel.draw_rect(Rect2(4, 4, text_width - 8, choice_height - 8), Color("#f9e9c7"))
+	if not choice_labels.is_empty():
+		var item := choice_labels[selected]
+		choice_panel.draw_rect(Rect2(5, item.position.y, text_width - 10, ceilf(item.get_minimum_size().y * 0.5)), Color("#ecd1a4"))
+		for i in range(3):
+			choice_panel.draw_rect(Rect2(8 + i, item.position.y + 3 + i, 1, 5 - 2 * i), Color("#794626"))
