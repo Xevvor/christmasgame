@@ -16,11 +16,13 @@ const HOLLOW := preload("res://art/cartoon/forest/terrain-drift-inlet.png")
 
 func _init() -> void:
 	area_title = "Labanoro girios pakraštys"
-	woodland_air = true
 	entrances = {&"west": Vector2(34, 207), &"start": Vector2(34, 207)}
 	exit_rect = Rect2(0, 189, 19, 38)
 	destination = "res://winter_crossing.tscn"
 	destination_entrance = &"east"
+
+func uses_woodland_air() -> bool:
+	return true
 
 func populate() -> void:
 	build_boundaries()

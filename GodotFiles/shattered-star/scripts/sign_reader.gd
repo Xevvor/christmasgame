@@ -46,13 +46,13 @@ func setup_label(label: Label, pixels: int, y: float, color: Color) -> void:
 	label.add_theme_constant_override("outline_size", 2)
 	board.add_child(label)
 
-func read_sign(sign: Dictionary) -> void:
+func read_sign(signpost: Dictionary) -> void:
 	if visible:
 		return
-	board.texture = sign.art
-	title.text = sign.text
-	detail.text = sign.detail
-	var shift := 8 if sign.direction == -1 else (-5 if sign.direction == 1 else 0)
+	board.texture = signpost.art
+	title.text = signpost.text
+	detail.text = signpost.detail
+	var shift := 8 if signpost.direction == -1 else (-5 if signpost.direction == 1 else 0)
 	title.position.x = 22 + shift
 	detail.position.x = 22 + shift
 	show()

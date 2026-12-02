@@ -58,18 +58,20 @@ var exit_rect := Rect2(620, 189, 20, 39)
 var destination := "res://forest_outskirts.tscn"
 var destination_entrance := &"west"
 var snowdrifts: Array[Node2D] = []
-var woodland_air := false
 
 func _ready() -> void:
 	ground.z_index = -2
 	populate()
 	player.snowdrifts = snowdrifts
 	var snowfall := Snow.new()
-	snowfall.woodland = woodland_air
+	snowfall.woodland = uses_woodland_air()
 	snowfall.name = "Snowfall"
 	snowfall.z_index = 1
 	add_child(snowfall)
 	build_interface()
+
+func uses_woodland_air() -> bool:
+	return false
 
 func populate() -> void:
 	build_boundaries()
@@ -192,8 +194,8 @@ func place_prop(texture: Texture2D, point: Vector2, radius: float) -> Sprite2D:
 
 func add_sign(id: StringName, point: Vector2, text: String, direction: int, detail: String) -> void:
 	var art := BOARD_EAST if direction == 1 else (BOARD_WEST if direction == -1 else BOARD_PLAIN)
-	var sign := place_prop(art, point, 0)
-	sign.scale = Vector2.ONE * 0.125
+	var signpost := place_prop(art, point, 0)
+	signpost.scale = Vector2.ONE * 0.125
 	barrier(point, Vector2(8, 7))
 	signs.append({"id": id, "point": point, "text": text, "direction": direction, "detail": detail, "art": art})
 
@@ -322,10 +324,10 @@ func nearest_villager() -> Villager:
 func nearest_sign(npc: Villager) -> Dictionary:
 	var best := minf(26.0, player.position.distance_to(npc.position)) if npc != null else 26.0
 	var result := {}
-	for sign in signs:
-		var distance := player.position.distance_to(sign.point)
+	for signpost in signs:
+		var distance := player.position.distance_to(signpost.point)
 		if distance < best:
-			result = sign
+			result = signpost
 			best = distance
 	return result
 
@@ -341,13 +343,13 @@ func _process(delta: float) -> void:
 			player.input_locked = dialogue.choosing
 	nearby = nearest_villager()
 	var ready_to_interact := speaker == null and reopen_delay == 0.0 and not sign_reader.visible
-	var sign := nearest_sign(nearby) if ready_to_interact else {}
-	sign_hint.visible = not sign.is_empty()
+	var signpost := nearest_sign(nearby) if ready_to_interact else {}
+	sign_hint.visible = not signpost.is_empty()
 	if sign_hint.visible:
-		sign_hint.position = (get_viewport().get_canvas_transform() * sign.point).round() - Vector2(0, 22)
+		sign_hint.position = (get_viewport().get_canvas_transform() * signpost.point).round() - Vector2(0, 22)
 	if sign_hint.visible or sign_reader.visible:
 		prompt.amount = 0.0
-	prompt.track(nearby if ready_to_interact and sign.is_empty() else null, delta)
+	prompt.track(nearby if ready_to_interact and signpost.is_empty() else null, delta)
 
 func _input(event: InputEvent) -> void:
 	if transitioning:
@@ -397,14 +399,14 @@ func _input(event: InputEvent) -> void:
 	if reopen_delay > 0.0:
 		return
 	var npc := nearest_villager()
-	var sign := nearest_sign(npc)
-	if not sign.is_empty():
+	var signpost := nearest_sign(npc)
+	if not signpost.is_empty():
 		controls_card.hide()
 		help_hint.hide()
 		sign_hint.hide()
 		prompt.hide()
 		player.input_locked = true
-		sign_reader.read_sign(sign)
+		sign_reader.read_sign(signpost)
 		return
 	speaker = npc
 	if speaker == null:
