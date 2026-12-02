@@ -5,5 +5,8 @@
 - Announcement — 2026-12-02 at 08:00, per owner-provided official transcription.
 - Official requirement — „Grinčas supustė sniegą ant kelių. Užduotis: sukurti zonas, kuriose veikėjas juda dvigubai lėčiau.“
 - Plan — place readable, reusable deep-snow zones across the trail toward the enchanted forest, with a clear bypass where space permits.
-- Status — planned for local v0.0.6. Verification and commit reference pending.
+- Actual implementation — four reusable contour-based snowdrifts in Labanoro girios pakraštys. The same stepped rows draw each drift and test the player's foot position. Equivalent drifts apply one 0.5 multiplier to movement and walking animation. The route has passable shoulders. No snowfall sound was added.
+- Live verification — 13 physics ticks moved 16.467 px on normal terrain and 8.233 px on snow for both cardinal and diagonal input. Velocity was 76 versus 38 px/s. Two overlapping drifts still yielded 38 px/s. Repeated changes between clear ground and snow restored the modifier. Returning to the crossing restored factor 1 and released the transition lock.
+- Status — implemented and verified locally for v0.0.6. The dedicated commit is listed in the session notes.
+- Scope — slowdown is sampled at the feet at the start of each physics tick. No persistent save or shard reward.
 - Publication — pending owner authorization for the registered public repository.

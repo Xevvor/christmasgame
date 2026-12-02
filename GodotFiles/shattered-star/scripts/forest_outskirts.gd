@@ -3,6 +3,7 @@ extends "res://scripts/winter_crossing.gd"
 const TRAIL := [Vector2(0, 207), Vector2(92, 207), Vector2(175, 177),
 	Vector2(252, 205), Vector2(330, 247), Vector2(411, 227),
 	Vector2(480, 179), Vector2(560, 146), Vector2(640, 131)]
+const DeepSnow := preload("res://scripts/deep_snow.gd")
 
 func _init() -> void:
 	area_title = "Labanoro girios pakraštys"
@@ -49,7 +50,18 @@ func populate() -> void:
 	place_prop(SIGN, Vector2(553, 170), 4)
 	for point in [Vector2(584,127),Vector2(585,139),Vector2(586,151),Vector2(595,129),Vector2(594,147)]:
 		place_prop(STUMP, point, 4)
+	add_drift(Vector2(143, 191), Vector2i(32, 18))
+	add_drift(Vector2(272, 217), Vector2i(34, 20))
+	add_drift(Vector2(298, 230), Vector2i(27, 16))
+	add_drift(Vector2(469, 189), Vector2i(39, 19))
 	build_player()
+
+func add_drift(point: Vector2, dimensions: Vector2i) -> void:
+	var patch := DeepSnow.new()
+	patch.position = point
+	patch.radius = dimensions
+	add_child(patch)
+	snowdrifts.append(patch)
 
 func trail_height(x: float) -> float:
 	for index in range(1, TRAIL.size()):

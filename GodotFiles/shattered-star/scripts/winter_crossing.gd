@@ -46,10 +46,12 @@ var entrances := {&"start": Vector2(194, 205), &"east": Vector2(604, 207)}
 var exit_rect := Rect2(620, 189, 20, 39)
 var destination := "res://forest_outskirts.tscn"
 var destination_entrance := &"west"
+var snowdrifts: Array[Node2D] = []
 
 func _ready() -> void:
 	ground.z_index = -2
 	populate()
+	player.snowdrifts = snowdrifts
 	var snowfall := Snow.new()
 	snowfall.name = "Snowfall"
 	snowfall.z_index = 1
