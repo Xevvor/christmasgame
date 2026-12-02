@@ -12,7 +12,8 @@ var blink_in := 2.4
 var blink_time := 0.0
 var double_blink := false
 var focus := false
-var breath := 0.0
+var emphasis := 0.0
+var spoken := false
 var random := RandomNumberGenerator.new()
 
 func start(art: Texture2D) -> void:
@@ -23,12 +24,13 @@ func start(art: Texture2D) -> void:
 	blink_time = 0.0
 	double_blink = false
 	focus = false
-	breath = 0.0
 	visible = sheet != null
 	queue_redraw()
 
 func express(expression: StringName) -> void:
 	mood = maxi(0, EXPRESSIONS.find(expression))
+	spoken = false
+	emphasis = 0.0
 	rest()
 
 func speak(glyph: String) -> void:
@@ -38,6 +40,10 @@ func speak(glyph: String) -> void:
 		return
 	if letter.to_lower() == letter.to_upper() and not letter.is_valid_int():
 		return
+	if not spoken:
+		spoken = true
+		if mood == 0:
+			emphasis = 0.19
 	if letter in ["m", "b", "p"]:
 		mouth = 0
 	elif letter in ["o", "u", "ū", "ų", "w", "q"]:
@@ -56,12 +62,13 @@ func speak(glyph: String) -> void:
 func rest() -> void:
 	mouth = 0
 	mouth_time = 0.0
+	emphasis = 0.0
 	queue_redraw()
 
 func animate(delta: float) -> void:
 	if not visible:
 		return
-	breath = fmod(breath + delta, 4.2)
+	emphasis = maxf(0.0, emphasis - delta)
 	if mouth_time > 0.0:
 		mouth_time -= delta
 		if mouth_time <= 0.0:
@@ -77,44 +84,29 @@ func animate(delta: float) -> void:
 				blink_in = random.randf_range(2.6, 5.2)
 			else:
 				focus = random.randf() < 0.27
-				double_blink = random.randf() < 0.17
+				double_blink = random.randf() < 0.09
 				blink_in = 0.16 if double_blink else random.randf_range(2.6, 5.2)
 	queue_redraw()
 
 func _draw() -> void:
 	if sheet == null:
 		return
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(0, 7), Vector2(7, 0), Vector2(48, 0), Vector2(56, 8),
-		Vector2(56, 48), Vector2(50, 56), Vector2(6, 56), Vector2(0, 50)
-	]), Color("#382831"))
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(2, 8), Vector2(8, 2), Vector2(47, 2), Vector2(54, 9),
-		Vector2(54, 48), Vector2(49, 54), Vector2(7, 54), Vector2(2, 49)
-	]), Color("#895138"))
+	draw_rect(Rect2(1, 3, 54, 51), Color("#34242d"))
+	draw_rect(Rect2(4, 1, 49, 55), Color("#34242d"))
+	draw_rect(Rect2(3, 3, 51, 51), Color("#774935"))
+	draw_rect(Rect2(5, 3, 46, 1), Color("#b37e54"))
+	draw_rect(Rect2(2, 9, 2, 20), Color("#553431"))
+	draw_rect(Rect2(12, 53, 26, 1), Color("#9b6548"))
 	draw_rect(ART_RECT, Color("#876a70"))
 	draw_rect(Rect2(7, 7, 42, 42), Color("#a0807d"))
-	draw_rect(Rect2(45, 10, 1, 5), Color("#d7ad82"))
-	draw_rect(Rect2(43, 12, 5, 1), Color("#d7ad82"))
 	draw_rect(Rect2(10, 21, 2, 2), Color("#c59a83"))
-	var upper := ART_RECT
-	var head_shift := -0.75 if breath > 3.75 else 0.0
-	# Keep the coat fixed at the lower end of the frame as the head lifts.
-	var coat_row := 51 if head_shift < 0.0 else 52
-	draw_texture_rect_region(sheet,
-		Rect2(ART_RECT.position + Vector2(0, coat_row * 0.75), Vector2(48, (64 - coat_row) * 0.75)),
-		Rect2(0, coat_row, 64, 64 - coat_row))
-	upper.size.y = 39
-	upper.position.y += head_shift
-	draw_texture_rect_region(sheet, upper, Rect2(0, 0, 64, 52))
-	var face := Rect2(ART_RECT.position + Vector2(0, head_shift), ART_RECT.size)
+	draw_cel(ART_RECT, Vector2.ZERO)
 	var eye_col := 2 if blink_time > 0.0 else (3 if focus else 1)
-	var eye_mood := 1 if mouth == 3 and mood == 0 else mood
-	draw_cel(face, Vector2(eye_col, eye_mood))
+	draw_cel(ART_RECT, Vector2(eye_col, 1 if emphasis > 0.0 else mood))
 	var mouth_cel := Vector2(4, mood)
 	if mouth > 0:
 		mouth_cel = Vector2(5 + (mouth - 1) % 2, floori((mouth - 1) * 0.5))
-	draw_cel(face, mouth_cel)
+	draw_cel(ART_RECT, mouth_cel)
 	draw_rect(Rect2(8, 2, 37, 1), Color("#cd965f"))
 	draw_rect(Rect2(8, 52, 39, 2), Color("#633a30"))
 	draw_rect(Rect2(2, 12, 2, 3), Color("#e6bc76"))

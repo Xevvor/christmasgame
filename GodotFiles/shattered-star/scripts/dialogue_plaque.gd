@@ -43,12 +43,15 @@ func _ready() -> void:
 	z_index = 8
 	add_child(plaque)
 	plaque.draw.connect(draw_frame)
-	typeface = ThemeDB.fallback_font
+	var pixel_font := NAME_FONT.duplicate() as FontFile
+	pixel_font.antialiasing = TextServer.FONT_ANTIALIASING_NONE
+	pixel_font.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_DISABLED
+	typeface = pixel_font
 	configure_label(title, NAME_FONT, NAME_SIZE, Color("#ffe4a0"))
 	title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	configure_label(body, typeface, BODY_SIZE, Color("#3d2932"))
 	body.scale = Vector2(0.5, 0.5)
-	body.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	body.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	body.visible_characters_behavior = TextServer.VC_CHARS_AFTER_SHAPING
 	body.add_theme_constant_override("line_spacing", LINE_HEIGHT * 2 - roundi(typeface.get_height(BODY_SIZE)))
 	portrait.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -216,45 +219,31 @@ func draw_frame() -> void:
 	var wood := Color("#7d4733")
 	var gold := Color("#e8b975")
 	var parchment := Color("#f9e9c7")
-	# The long edges and end-grain caps share a tapered, hand-cut silhouette.
-	plaque.draw_rect(Rect2(4, y + 13, w - 4, h - y - 11), Color("#30203865"))
-	plaque.draw_colored_polygon(PackedVector2Array([
-		Vector2(0, y + 15), Vector2(5, y + 9), Vector2(w - 8, y + 9),
-		Vector2(w - 3, y + 11), Vector2(w, y + 17), Vector2(w, h - 7),
-		Vector2(w - 6, h), Vector2(5, h), Vector2(0, h - 6)
-	]), ink)
-	plaque.draw_colored_polygon(PackedVector2Array([
-		Vector2(2, y + 16), Vector2(6, y + 11), Vector2(w - 8, y + 11),
-		Vector2(w - 2, y + 17), Vector2(w - 2, h - 7), Vector2(w - 7, h - 2),
-		Vector2(6, h - 2), Vector2(2, h - 6)
-	]), wood)
-	plaque.draw_rect(Rect2(7, y + 11, w - 15, 1), Color("#c89058"))
-	plaque.draw_rect(Rect2(6, y + 14, w - 12, h - y - 19), Color("#c39165"))
-	plaque.draw_colored_polygon(PackedVector2Array([
-		Vector2(6, y + 15), Vector2(w - 12, y + 15), Vector2(w - 6, y + 20),
-		Vector2(w - 6, h - 8), Vector2(w - 8, h - 6), Vector2(10, h - 6),
-		Vector2(6, h - 10)
-	]), parchment)
-	plaque.draw_colored_polygon(PackedVector2Array([
-		Vector2(w - 12, y + 15), Vector2(w - 12, y + 20), Vector2(w - 6, y + 20)
-	]), Color("#e6cca1"))
-	plaque.draw_rect(Rect2(10, h - 7, w - 20, 1), Color("#e9d2a7"))
-	for i in range(19, int(w) - 13, 23):
-		plaque.draw_rect(Rect2(i, h - 9 - i % 2, 2, 1), Color("#f0dbb6"))
-	for i in range(13, int(w) - 13, 19):
+	# Pixel strips share a top-left light source and a worn lower edge.
+	plaque.draw_rect(Rect2(3, y + 12, w - 1, h - y - 10), Color("#30203865"))
+	plaque.draw_rect(Rect2(1, y + 11, w - 2, h - y - 12), ink)
+	plaque.draw_rect(Rect2(4, y + 9, w - 8, h - y - 9), ink)
+	plaque.draw_rect(Rect2(3, y + 12, w - 6, h - y - 14), wood)
+	plaque.draw_rect(Rect2(6, y + 10, w - 13, 1), Color("#ad744c"))
+	plaque.draw_rect(Rect2(5, y + 14, w - 10, h - y - 19), Color("#c99e71"))
+	plaque.draw_rect(Rect2(6, y + 15, w - 12, h - y - 21), parchment)
+	plaque.draw_rect(Rect2(7, h - 7, w - 15, 1), Color("#e9d2a7"))
+	plaque.draw_rect(Rect2(w - 12, y + 15, 6, 1), Color("#e4c69c"))
+	plaque.draw_rect(Rect2(w - 9, y + 16, 3, 1), Color("#e4c69c"))
+	for i in range(13, int(w) - 13, 23):
 		plaque.draw_rect(Rect2(i, h - 4 + (i % 2), 5, 1), Color("#a96e48"))
-	plaque.draw_rect(Rect2(3, y + 17, 1, 5), gold)
-	plaque.draw_rect(Rect2(w - 4, h - 13, 1, 4), gold)
+	plaque.draw_rect(Rect2(3, y + 17, 1, 3), gold)
 	var tab := tab_width
-	plaque.draw_colored_polygon(PackedVector2Array([
-		Vector2(6, y + 13), Vector2(6, y + 4), Vector2(10, y),
-		Vector2(tab + 3, y), Vector2(tab + 7, y + 5), Vector2(tab + 4, y + 13)
-	]), ink)
-	plaque.draw_rect(Rect2(9, y + 2, tab - 3, 10), Color("#8b5138"))
-	plaque.draw_rect(Rect2(11, y + 2, tab - 8, 1), Color("#bb8052"))
-	draw_star(Vector2(tab - 1, y + 7), gold)
+	plaque.draw_rect(Rect2(7, y + 2, tab - 1, 11), ink)
+	plaque.draw_rect(Rect2(9, y, tab - 5, 13), ink)
+	plaque.draw_rect(Rect2(9, y + 2, tab - 4, 9), Color("#8b5138"))
+	plaque.draw_rect(Rect2(11, y + 1, tab - 9, 1), Color("#bb8052"))
+	draw_star(Vector2(tab - 1, y + 6), gold)
 	if not closing and revealed == body.text.length():
-		draw_star(Vector2(w - 12, h - 9 - floorf(fmod(pulse * 3.0, 2.0))), Color("#92572f"))
+		var marker := Vector2(w - 11, h - 10 + sin(pulse * TAU / 1.4) * 0.75)
+		for i in range(4):
+			plaque.draw_rect(Rect2(marker + Vector2(i, mini(i, 3 - i)), Vector2(1, 1)), Color("#794626"))
+		plaque.draw_rect(Rect2(marker + Vector2(1, 2), Vector2(2, 1)), Color("#794626"))
 	if portrait.visible:
 		plaque.draw_rect(Rect2(w - 2, h - 20, 7, 5), ink)
 		plaque.draw_rect(Rect2(w - 1, h - 19, 6, 2), Color("#b17b50"))
@@ -267,8 +256,6 @@ func draw_frame() -> void:
 	plaque.draw_rect(Rect2(pointer, h + 5, 1, 1), ink)
 
 func draw_star(point: Vector2, color: Color) -> void:
-	plaque.draw_colored_polygon(PackedVector2Array([
-		point + Vector2(0, -3), point + Vector2(1, -1), point + Vector2(3, 0),
-		point + Vector2(1, 1), point + Vector2(0, 3), point + Vector2(-1, 1),
-		point + Vector2(-3, 0), point + Vector2(-1, -1)
-	]), color)
+	plaque.draw_rect(Rect2(point - Vector2(0, 3), Vector2(1, 7)), color)
+	plaque.draw_rect(Rect2(point - Vector2(3, 0), Vector2(7, 1)), color)
+	plaque.draw_rect(Rect2(point - Vector2.ONE, Vector2(3, 3)), color)
