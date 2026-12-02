@@ -9,6 +9,11 @@ const DialoguePlaque := preload("res://scripts/dialogue_plaque.gd")
 const ConversationMarker := preload("res://scripts/conversation_marker.gd")
 const Text := preload("res://scripts/winter_text.gd")
 const Typography := preload("res://scripts/ui_type.gd")
+const SignReader := preload("res://scripts/sign_reader.gd")
+const Keycap := preload("res://scripts/interaction_keycap.gd")
+const BOARD_EAST := preload("res://art/cartoon/signs/east.png")
+const BOARD_WEST := preload("res://art/cartoon/signs/west.png")
+const BOARD_PLAIN := preload("res://art/cartoon/signs/plain.png")
 const PLAYER_DIAGONALS := preload("res://art/cartoon/traveler-diagonal.png")
 const ELIN_DIAGONALS := preload("res://art/cartoon/elin-diagonal.png")
 const MIKA_DIAGONALS := preload("res://art/cartoon/mika-diagonal.png")
@@ -20,7 +25,6 @@ const SHRUB := preload("res://art/cartoon/shrub.png")
 const ROCK := preload("res://art/cartoon/rock.png")
 const LANTERN := preload("res://art/cartoon/lantern.png")
 const STUMP := preload("res://art/cartoon/stump.png")
-const SIGN := preload("res://art/cartoon/sign.png")
 const DRIFT := preload("res://art/cartoon/snowdrift.png")
 const Snow := preload("res://scripts/crossing_snow.gd")
 const GroundDetail := preload("res://scripts/crossing_ground_detail.gd")
@@ -42,11 +46,9 @@ var controls_card: PanelContainer
 var help_hint: Label
 var help_tween: Tween
 var hud := Control.new()
-var waymark_label: Label
-var waymarks := {
-	Vector2(176, 191): "Į rytus – Labanoro girios pakraštys",
-	Vector2(604, 207): "Į rytus – Labanoro girios pakraštys",
-}
+var signs: Array[Dictionary] = []
+var sign_reader := SignReader.new()
+var sign_hint := Keycap.new()
 var incoming_player: Player
 var entrance := &"start"
 var transitioning := false
@@ -56,12 +58,14 @@ var exit_rect := Rect2(620, 189, 20, 39)
 var destination := "res://forest_outskirts.tscn"
 var destination_entrance := &"west"
 var snowdrifts: Array[Node2D] = []
+var woodland_air := false
 
 func _ready() -> void:
 	ground.z_index = -2
 	populate()
 	player.snowdrifts = snowdrifts
 	var snowfall := Snow.new()
+	snowfall.woodland = woodland_air
 	snowfall.name = "Snowfall"
 	snowfall.z_index = 1
 	add_child(snowfall)
@@ -108,8 +112,8 @@ func populate() -> void:
 	for point in [Vector2(137, 243), Vector2(174, 258), Vector2(267, 234), Vector2(322, 225),
 		Vector2(445, 247), Vector2(495, 216), Vector2(560, 218), Vector2(368, 280)]:
 		place_prop(DRIFT, point, 0)
-	place_prop(SIGN, Vector2(176, 191), 4)
-	place_prop(SIGN, Vector2(604, 186), 4)
+	add_sign(&"crossroads", Vector2(176, 191), "Labanoro girios pakraštys", 1, "Į rytus pro žibintus")
+	add_sign(&"east_exit", Vector2(604, 186), "Labanoro girios pakraštys", 1, "Toliau – girios takai")
 	var elin := add_villager("Elin", ELIN_ART, ELIN_DIAGONALS, Vector2(216, 184), 0.92,
 		Text.ELIN.start.lines)
 	var mika := add_villager("Mika", MIKA_ART, MIKA_DIAGONALS, Vector2(342, 183), 1.08,
@@ -167,7 +171,7 @@ func add_villager(person: String, art: Texture2D, diagonals: Texture2D, point: V
 	villagers.append(npc)
 	return npc
 
-func place_prop(texture: Texture2D, point: Vector2, radius: float) -> void:
+func place_prop(texture: Texture2D, point: Vector2, radius: float) -> Sprite2D:
 	var prop := Sprite2D.new()
 	prop.texture = texture
 	prop.position = point
@@ -184,6 +188,14 @@ func place_prop(texture: Texture2D, point: Vector2, radius: float) -> void:
 		hitbox.shape = shape
 		body.add_child(hitbox)
 		prop.add_child(body)
+	return prop
+
+func add_sign(id: StringName, point: Vector2, text: String, direction: int, detail: String) -> void:
+	var art := BOARD_EAST if direction == 1 else (BOARD_WEST if direction == -1 else BOARD_PLAIN)
+	var sign := place_prop(art, point, 0)
+	sign.scale = Vector2.ONE * 0.125
+	barrier(point, Vector2(8, 7))
+	signs.append({"id": id, "point": point, "text": text, "direction": direction, "detail": detail, "art": art})
 
 func add_ground_detail(parent: Node2D, extent: int, lantern := false) -> void:
 	var detail := GroundDetail.new()
@@ -229,11 +241,12 @@ func build_interface() -> void:
 		show_area_title()
 
 	add_child(prompt)
-	waymark_label = label("", 10)
-	waymark_label.add_theme_color_override("font_outline_color", Color("#25264d"))
-	waymark_label.add_theme_constant_override("outline_size", 4)
-	hud.add_child(waymark_label)
-	waymark_label.hide()
+	hud.add_child(sign_hint)
+	sign_hint.hide()
+	hud.add_child(sign_reader)
+	sign_reader.closed.connect(func():
+		player.input_locked = false
+		help_hint.show())
 
 	dialogue = DialoguePlaque.new()
 	dialogue.name = "DialoguePlaque"
@@ -276,17 +289,19 @@ func panel_style() -> StyleBoxFlat:
 	style.content_margin_bottom = 4
 	return style
 
-func show_controls() -> void:
+func show_controls(automatic := true) -> void:
 	if help_tween != null:
 		help_tween.kill()
 	help_hint.hide()
 	controls_card.show()
 	controls_card.modulate.a = 1.0
+	if not automatic:
+		return
 	help_tween = create_tween()
 	help_tween.tween_interval(6.0)
 	help_tween.tween_property(controls_card, "modulate:a", 0.0, 0.45)
 	help_tween.tween_callback(controls_card.hide)
-	help_tween.tween_callback(func(): help_hint.visible = speaker == null)
+	help_tween.tween_callback(func(): help_hint.visible = speaker == null and not sign_reader.visible)
 
 func nearest_villager() -> Villager:
 	var result: Villager
@@ -304,6 +319,16 @@ func nearest_villager() -> Villager:
 			return nearby
 	return result
 
+func nearest_sign(npc: Villager) -> Dictionary:
+	var best := minf(26.0, player.position.distance_to(npc.position)) if npc != null else 26.0
+	var result := {}
+	for sign in signs:
+		var distance := player.position.distance_to(sign.point)
+		if distance < best:
+			result = sign
+			best = distance
+	return result
+
 func _process(delta: float) -> void:
 	if transitioning:
 		return
@@ -315,24 +340,35 @@ func _process(delta: float) -> void:
 			speaker.face_listener(player.global_position)
 			player.input_locked = dialogue.choosing
 	nearby = nearest_villager()
-	prompt.track(nearby if speaker == null and reopen_delay == 0.0 else null, delta)
-	waymark_label.hide()
-	if speaker == null and nearby == null:
-		for point in waymarks:
-			if player.position.distance_to(point) < 27.0:
-				waymark_label.text = waymarks[point]
-				waymark_label.position = Vector2(roundf((384.0 - waymark_label.get_minimum_size().x) * 0.5), 188)
-				waymark_label.show()
-				break
+	var ready_to_interact := speaker == null and reopen_delay == 0.0 and not sign_reader.visible
+	var sign := nearest_sign(nearby) if ready_to_interact else {}
+	sign_hint.visible = not sign.is_empty()
+	if sign_hint.visible:
+		sign_hint.position = (get_viewport().get_canvas_transform() * sign.point).round() - Vector2(0, 22)
+	if sign_hint.visible or sign_reader.visible:
+		prompt.amount = 0.0
+	prompt.track(nearby if ready_to_interact and sign.is_empty() else null, delta)
 
 func _input(event: InputEvent) -> void:
 	if transitioning:
 		return
-	if speaker == null and event is InputEventKey and event.physical_keycode == KEY_F1 and event.pressed and not event.echo:
-		show_controls()
 	if event.is_action_pressed("fullscreen") and not event.is_echo():
 		var full := DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED if full else DisplayServer.WINDOW_MODE_FULLSCREEN)
+		return
+	if sign_reader.visible:
+		if not event.is_echo() and (event.is_action_pressed("interact") or event.is_action_pressed("ui_cancel")):
+			sign_reader.close()
+		return
+	if speaker == null and event is InputEventKey and event.physical_keycode == KEY_F1 and event.pressed and not event.echo:
+		if controls_card.visible:
+			if help_tween != null:
+				help_tween.kill()
+			controls_card.hide()
+			help_hint.show()
+		else:
+			show_controls(false)
+		return
 	if speaker != null and event.is_action_pressed("ui_cancel"):
 		end_dialogue()
 		return
@@ -360,7 +396,17 @@ func _input(event: InputEvent) -> void:
 		return
 	if reopen_delay > 0.0:
 		return
-	speaker = nearest_villager()
+	var npc := nearest_villager()
+	var sign := nearest_sign(npc)
+	if not sign.is_empty():
+		controls_card.hide()
+		help_hint.hide()
+		sign_hint.hide()
+		prompt.hide()
+		player.input_locked = true
+		sign_reader.read_sign(sign)
+		return
+	speaker = npc
 	if speaker == null:
 		return
 	speaker.begin_dialogue(player.global_position)
@@ -402,6 +448,8 @@ func prepare_departure() -> void:
 	if speaker != null:
 		end_dialogue()
 	dialogue.hide()
+	sign_reader.reset()
+	sign_hint.hide()
 	prompt.hide()
 	player.input_locked = true
 	player.velocity = Vector2.ZERO

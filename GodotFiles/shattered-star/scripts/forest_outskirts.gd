@@ -19,12 +19,6 @@ func _init() -> void:
 	exit_rect = Rect2(0, 189, 19, 38)
 	destination = "res://winter_crossing.tscn"
 	destination_entrance = &"east"
-	waymarks = {
-		Vector2(71, 186): "Į vakarus – Žiemos kryžkelė",
-		Vector2(128, 180): "Šiauriniu taku galima apeiti pusnis",
-		Vector2(382, 207): "Senoji eglė",
-		Vector2(554, 159): "Į užburtą eglių mišką – taką užtvėrė išvirtę medžiai",
-	}
 
 func populate() -> void:
 	build_boundaries()
@@ -59,9 +53,10 @@ func populate() -> void:
 		add_ground_detail(tree, 8)
 		world.add_child(tree)
 	place_prop(LANTERN, Vector2(49, 228), 4)
-	place_prop(SIGN, Vector2(71, 186), 4)
-	place_prop(SIGN, Vector2(127, 174), 4)
-	place_prop(SIGN, Vector2(554, 159), 4)
+	add_sign(&"return", Vector2(71, 186), "Žiemos kryžkelė", -1, "Atgal palei miško pakraštį")
+	add_sign(&"bypass", Vector2(127, 174), "Šiaurinis takas", 1, "Į šiaurės rytus, aplink pusnis")
+	add_sign(&"old_spruce", Vector2(382, 207), "Senoji eglė", 0, "Čia vėl susitinka abu takai")
+	add_sign(&"timber", Vector2(554, 159), "Užburtas eglių miškas", 1, "Taką užtvėrė išvirtę medžiai")
 	place_prop(OLD_SPRUCE, Vector2(398, 169), 13)
 	for point in [Vector2(108,235),Vector2(231,260),Vector2(288,270),Vector2(473,226),Vector2(584,126),Vector2(604,148)]:
 		place_prop(LOG, point, 0)

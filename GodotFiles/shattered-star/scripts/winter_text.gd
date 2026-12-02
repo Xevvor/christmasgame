@@ -2,7 +2,7 @@ extends RefCounted
 
 const CONTROLS := [
 	"WASD / rodyklės – judėti",
-	"E / tarpas – kalbėti, tęsti   Esc – baigti pokalbį",
+	"E / tarpas – kalbėti, skaityti, tęsti   Esc – užverti",
 	"Rodyklės / W ir S – rinktis   F11 – visas ekranas",
 ]
 const MIKA_LINES := [
