@@ -1,0 +1,87 @@
+"""Build native-pixel woodland ground and snow masks from the forest layout."""
+from pathlib import Path
+import math
+import random
+import re
+from PIL import Image, ImageDraw
+
+root = Path(__file__).resolve().parents[2] / "GodotFiles/shattered-star"
+out = root / "art/cartoon/forest"
+source = (root / "scripts/forest_outskirts.gd").read_text(encoding="utf-8-sig")
+
+def points(group):
+    return [tuple(map(int, pair)) for pair in re.findall(r"Vector2\((\d+)\s*,\s*(\d+)\)",group)]
+
+main = points(source.split("const MAIN :=")[1].split("const BYPASS")[0])
+upper = points(source.split("const BYPASS :=")[1].split("const DeepSnow")[0])
+woods = points(source.split("var woods :=")[1].split("for i in")[0])
+size = (640,384)
+floor = Image.new("RGB",size,"#6b819a")
+d = ImageDraw.Draw(floor)
+rng = random.Random(155)
+for x,y in woods:
+    width = rng.randrange(17,30)
+    depth = rng.randrange(10,18)
+    d.ellipse((x-width-4,y-depth-2,x+width+4,y+depth+2),fill="#60758f")
+    d.polygon([(x-width,y),(x-width+6,y-depth),(x+9,y-depth-2),(x+width,y-4),
+               (x+width-7,y+depth),(x-7,y+depth+2)],fill="#536983")
+    d.ellipse((x-width+3,y-depth+4,x+width-4,y+depth-4),fill="#51647c")
+
+def trail(path,width,body):
+    d.line(path,fill="#8299af",width=width+7,joint="curve")
+    d.line(path,fill=body,width=width,joint="curve")
+    for x,y in path:
+        r=width//2
+        d.ellipse((x-r,y-r,x+r,y+r),fill=body)
+
+trail(main,22,"#91a7bb")
+trail(upper,13,"#8a9eb2")
+d.polygon([(352,201),(363,185),(378,177),(411,172),(433,180),(443,190),
+           (451,210),(430,224),(394,227),(374,220),(357,214)],fill="#90a5b8")
+d.polygon([(368,198),(380,190),(406,185),(429,190),(439,202),(433,212),
+           (409,217),(381,212),(371,207)],fill="#9aafbd")
+for _ in range(4300):
+    x=rng.randrange(2,637); y=rng.randrange(2,382)
+    color=floor.getpixel((x,y))
+    shade=rng.choice((-7,-4,4,8))
+    new=tuple(c+shade for c in color)
+    d.line((x,y,x+rng.choice((0,0,1,2)),y),fill=new)
+for _ in range(230):
+    x=rng.randrange(4,635); y=rng.randrange(7,378)
+    if floor.getpixel((x,y))[0] < 118:
+        d.line([(x-2,y+1),(x,y),(x+1,y),(x+2,y-1)],fill="#607487")
+for _ in range(74):
+    x=rng.randrange(4,633); y=rng.randrange(7,375)
+    if floor.getpixel((x,y))[0] > 137:
+        d.line([(x,y),(x+3,y),(x+4,y+1)],fill="#8196a9")
+floor.save(out / "woodland-floor.png")
+
+# Irregular sheets open outward into the adjacent snow. Alpha stays binary.
+banks = {
+    "inlet": (92,55),
+    "bank": (109,64),
+    "sweep": (94,55),
+}
+for index,(name,(w,h)) in enumerate(banks.items()):
+    art=Image.new("RGBA",(w,h))
+    draw=ImageDraw.Draw(art)
+    def shape(colors, points):
+        draw.polygon([(round(x*(w-1)),round(y*(h-1))) for x,y in points],fill=colors)
+    crowns = [
+        [(0.01,.70),(.03,.46),(.16,.29),(.24,.25),(.32,.08),(.44,.06),(.56,.19),(.70,.17),(.84,.34),(.92,.44),(.99,.52),(.97,.72),(.84,.82),(.72,.79),(.62,.95),(.45,.88),(.30,.97),(.17,.81),(.06,.85)],
+        [(0.01,.65),(.08,.47),(.20,.43),(.28,.29),(.41,.34),(.53,.12),(.63,.04),(.73,.15),(.85,.18),(.94,.33),(.99,.56),(.92,.77),(.82,.73),(.73,.88),(.64,.83),(.49,.96),(.36,.88),(.23,.94),(.13,.74)],
+        [(0.01,.50),(.08,.34),(.16,.31),(.28,.12),(.41,.05),(.58,.12),(.70,.07),(.90,.23),(.99,.47),(.94,.58),(.96,.75),(.83,.88),(.65,.86),(.59,.96),(.42,.85),(.26,.94),(.14,.81),(.04,.75)],
+    ]
+    contour=crowns[index]
+    shape("#819ab7",contour)
+    shape("#98afc7",[(.03+.94*x,.04+.85*y) for x,y in contour])
+    shape("#aec3d9",[(.06+.88*x,.05+.70*y) for x,y in contour])
+    for y in range(5,h-3):
+        for x in range(3,w-3):
+            r,g,b,a=art.getpixel((x,y))
+            if a and (x*7+y*13+index)%23==0:
+                draw.point((x,y),fill=(r-7,g-7,b-4,255))
+    for ox,oy in ((.30,.38),(.62,.53),(.47,.68)):
+        x=round(w*ox); y=round(h*oy)
+        draw.line([(x-7,y+2),(x-3,y),(x+5,y),(x+9,y-2)],fill="#d2dfeb",width=1)
+    art.save(out / ("terrain-drift-"+name+".png"))

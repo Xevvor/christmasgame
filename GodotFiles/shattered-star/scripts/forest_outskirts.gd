@@ -9,12 +9,14 @@ const DeepSnow := preload("res://scripts/deep_snow.gd")
 const OLD_SPRUCE := preload("res://art/cartoon/forest/old-spruce.png")
 const LOG := preload("res://art/cartoon/forest/fallen-log.png")
 const STONE := preload("res://art/cartoon/forest/root-stone.png")
-const BANK := preload("res://art/cartoon/forest/drift-bank.png")
-const RIDGE := preload("res://art/cartoon/forest/drift-ridge.png")
-const HOLLOW := preload("res://art/cartoon/forest/drift-hollow.png")
+const FLOOR := preload("res://art/cartoon/forest/woodland-floor.png")
+const BANK := preload("res://art/cartoon/forest/terrain-drift-bank.png")
+const RIDGE := preload("res://art/cartoon/forest/terrain-drift-sweep.png")
+const HOLLOW := preload("res://art/cartoon/forest/terrain-drift-inlet.png")
 
 func _init() -> void:
 	area_title = "Labanoro girios pakraštys"
+	woodland_air = true
 	entrances = {&"west": Vector2(34, 207), &"start": Vector2(34, 207)}
 	exit_rect = Rect2(0, 189, 19, 38)
 	destination = "res://winter_crossing.tscn"
@@ -22,6 +24,13 @@ func _init() -> void:
 
 func populate() -> void:
 	build_boundaries()
+	ground.hide()
+	var floor_sprite := Sprite2D.new()
+	floor_sprite.texture = FLOOR
+	floor_sprite.centered = false
+	floor_sprite.z_index = -2
+	add_child(floor_sprite)
+	world.modulate = Color("#b7cee2")
 	for y in range(24):
 		for x in range(40):
 			var cell := Vector2i(x, y)
@@ -58,7 +67,8 @@ func populate() -> void:
 	add_sign(&"old_spruce", Vector2(382, 207), "Senoji eglė", 0, "Čia vėl susitinka abu takai")
 	add_sign(&"timber", Vector2(554, 159), "Užburtas eglių miškas", 1, "Taką užtvėrė išvirtę medžiai")
 	place_prop(OLD_SPRUCE, Vector2(398, 169), 13)
-	for point in [Vector2(108,235),Vector2(231,260),Vector2(288,270),Vector2(473,226),Vector2(584,126),Vector2(604,148)]:
+	place_prop(LANTERN, Vector2(423, 188), 4)
+	for point in [Vector2(108,235),Vector2(288,285),Vector2(584,126),Vector2(604,148)]:
 		place_prop(LOG, point, 0)
 		barrier(point + Vector2(0,-6), Vector2(39, 9))
 	for point in [Vector2(159,222),Vector2(176,164),Vector2(263,200),Vector2(354,246),Vector2(375,170),Vector2(423,179),Vector2(438,168),Vector2(522,155),Vector2(567,148)]:
@@ -66,10 +76,10 @@ func populate() -> void:
 	for point in [Vector2(27,240),Vector2(99,171),Vector2(170,268),Vector2(206,161),Vector2(321,270),Vector2(488,167),Vector2(551,102)]:
 		place_prop(SHRUB, point, 0)
 	barrier(Vector2(598, 133), Vector2(44, 32))
-	add_drift(Vector2(163, 211), HOLLOW)
-	add_drift(Vector2(223, 239), BANK)
-	add_drift(Vector2(266, 247), RIDGE)
-	add_drift(Vector2(469, 204), HOLLOW)
+	add_drift(Vector2(161, 220), HOLLOW)
+	add_drift(Vector2(219, 268), BANK)
+	add_drift(Vector2(276, 275), RIDGE)
+	add_drift(Vector2(481, 222), HOLLOW)
 	build_player()
 
 func add_drift(point: Vector2, art: Texture2D) -> void:
