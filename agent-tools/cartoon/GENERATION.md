@@ -1,6 +1,6 @@
 # Built-in image generation inputs
 
-## v0.0.6 forest refinement
+## v0.0.6 forest refinemen
 
 [prepare-forest.py](prepare-forest.py) creates original AI-assisted, hand-authored pixel polygons for the ancient spruce, fallen log, root stone and three snowdrift textures. Drift alpha masks drive the existing half-speed rule. No external forest imagery or audio was added.
 
@@ -8,11 +8,11 @@
 
 The forest trail reuses the existing atlas, spruce frames, lanterns and props. AI-assisted original artwork for the snowdrifts, frame edges, chevron and interaction bubble is drawn in Godot from hand-placed color strips. The current 64×64 portrait source cels were reused.
 
-## v0.0.5 portrait refinement
+## v0.0.5 portrait refinemen
 
-[prepare-portraits.py](prepare-portraits.py) uses AI-assisted hand-authored pixel polygons and clusters, referencing the approved Elin and Mika sprite palettes and features. No external portrait images were used. Each 448×192 atlas has 64×64 cells. The first cell is the character base. Columns 1–3 hold open, blink and side-focus eye-and-brow layers for each mood. Column 4 holds a resting mouth per mood. Columns 5–6 contain the five shared speaking shapes. The frame artwork is drawn by the game. The approved locally synthesized wooden syllable is copied byte-for-byte into the runtime assets. 
+[prepare-portraits.py](prepare-portraits.py) uses AI-assisted hand-authored pixel polygons and clusters, referencing the approved Elin and Mika sprite palettes and features. No external portrait images were used. Each 448×192 atlas has 64×64 cells. The first cell is the character base. Columns 1–3 hold open, blink and side-focus eye-and-brow layers for each mood. Column 4 holds a resting mouth per mood. Columns 5–6 contain the five shared speaking shapes. The frame artwork is drawn by the game. The approved locally synthesized wooden syllable is copied byte-for-byte into the runtime assets.
 
-## v0.0.5 dialogue and diagonal art
+## v0.0.5 dialogue and diagonal ar
 
 The new diagonal sheets use AI-assisted pixel work in [prepare-diagonals.py](prepare-diagonals.py). The script uses the approved cardinal cels as the base for three-quarter head clusters, coat planes, and alternating boot highlights. The cardinal images and source generations remain separate. The plaque is drawn in Godot at the game pixel scale. The downloaded voice sample is filtered and enveloped by [prepare-dialogue-chirp.py](prepare-dialogue-chirp.py). Its source and the font license are recorded in [third-party asset credits](../../THIRD_PARTY_ASSETS.md).
 
