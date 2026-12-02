@@ -1,6 +1,16 @@
-# Vaizdų generavimo užklausos
+# Built-in image generation inputs
 
-v0.0.4 naudoja patvirtintus veikėjų ir aplinkos vaizdus. Viešos šaltinių kopijos yra aplanke `source/`. Pirmiausia sukurtas `style-study.png`, peržiūrėtas tikruoju dydžiu ir pateiktas kaip stiliaus pavyzdys keturioms tolesnėms užklausoms. Toliau užklausos pateiktos originalo kalba.
+## v0.0.5 portrait refinement
+
+[prepare-portraits.py](prepare-portraits.py) uses AI-assisted hand-authored pixel polygons and clusters, referencing the approved Elin and Mika sprite palettes and features. No external portrait images were used. Each 448×192 atlas has 64×64 cells. The first cell is the character base. Columns 1–3 hold open, blink and side-focus eye-and-brow layers for each mood. Column 4 holds a resting mouth per mood. Columns 5–6 contain the five shared speaking shapes. The frame artwork is drawn by the game. The approved locally synthesized wooden syllable is copied byte-for-byte into the runtime assets. 
+
+## v0.0.5 dialogue and diagonal art
+
+The new diagonal sheets use AI-assisted pixel work in [prepare-diagonals.py](prepare-diagonals.py). The script uses the approved cardinal cels as the base for three-quarter head clusters, coat planes, and alternating boot highlights. The cardinal images and source generations remain separate. The plaque is drawn in Godot at the game pixel scale. The downloaded voice sample is filtered and enveloped by [prepare-dialogue-chirp.py](prepare-dialogue-chirp.py). Its source and the font license are recorded in [third-party asset credits](../../THIRD_PARTY_ASSETS.md).
+
+## v0.0.4 and original inputs
+
+v0.0.4 retains the approved cartoon character and environment assets. No images were generated for this maintenance release. All five originals are in `source/`. `style-study.png` was generated first and inspected at 1×. It was then attached as the style reference for the four remaining generations. All requests enabled transparent backgrounds.
 
 ## style-study.png
 

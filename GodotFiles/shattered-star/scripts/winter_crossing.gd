@@ -3,6 +3,10 @@ extends Node2D
 const Player := preload("res://scripts/player.gd")
 const Villager := preload("res://scripts/villager.gd")
 const WindTree := preload("res://scripts/wind_tree.gd")
+const DialoguePlaque := preload("res://scripts/dialogue_plaque.gd")
+const PLAYER_DIAGONALS := preload("res://art/cartoon/traveler-diagonal.png")
+const ELIN_DIAGONALS := preload("res://art/cartoon/elin-diagonal.png")
+const MIKA_DIAGONALS := preload("res://art/cartoon/mika-diagonal.png")
 const PLAYER_ART := preload("res://art/cartoon/traveler.png")
 const ELIN_ART := preload("res://art/cartoon/elin.png")
 const MIKA_ART := preload("res://art/cartoon/mika.png")
@@ -16,6 +20,8 @@ const DRIFT := preload("res://art/cartoon/snowdrift.png")
 const Snow := preload("res://scripts/crossing_snow.gd")
 const GroundDetail := preload("res://scripts/crossing_ground_detail.gd")
 const MAP_SIZE := Vector2i(640, 384)
+const TALK_DISTANCE := 30.0
+const LEAVE_DISTANCE := 46.0
 
 @onready var ground: TileMapLayer = $Ground
 @onready var world: Node2D = $World
@@ -24,11 +30,9 @@ var player: Player
 var villagers: Array[Villager] = []
 var nearby: Villager
 var speaker: Villager
-var line_index := 0
+var reopen_delay := 0.0
 var prompt: Label
-var dialogue: PanelContainer
-var title_label: Label
-var dialogue_text: Label
+var dialogue: DialoguePlaque
 var controls_card: PanelContainer
 var help_hint: Label
 var help_tween: Tween
@@ -87,32 +91,37 @@ func populate() -> void:
 		Vector2(445, 247), Vector2(495, 216), Vector2(560, 218), Vector2(368, 280)]:
 		place_prop(DRIFT, point, 0)
 	place_prop(SIGN, Vector2(176, 191), 4)
-	add_villager("Elin", ELIN_ART, Vector2(216, 184),
+	var elin := add_villager("Elin", ELIN_ART, ELIN_DIAGONALS, Vector2(216, 184), 0.92,
 		["Welcome to Winter Crossing. You picked a quiet morning.", "Follow the lanterns. They keep the old road visible after a snowfall."])
-	var mika := add_villager("Mika", MIKA_ART, Vector2(342, 183),
+	var mika := add_villager("Mika", MIKA_ART, MIKA_DIAGONALS, Vector2(342, 183), 1.08,
 		["I'm checking the lanterns before the next flurry.", "The spruce by the bend always catches the first snow."])
 	mika.route = [Vector2(374, 177), Vector2(405, 178), Vector2(401, 212), Vector2(350, 211), Vector2(342, 183)]
+	elin.portrait = preload("res://art/dialogue/elin-portrait.png")
+	elin.expressions = [&"happy", &"neutral"]
+	mika.portrait = preload("res://art/dialogue/mika-portrait.png")
+	mika.expressions = [&"neutral", &"concerned"]
 	player = Player.new()
 	player.name = "Player"
 	player.position = Vector2(194, 205)
-	player.dress(PLAYER_ART, 11.0)
+	player.dress(PLAYER_ART, PLAYER_DIAGONALS, 11.0)
 	add_ground_detail(player, 5)
 	world.add_child(player)
 	var camera := Camera2D.new()
 	camera.name = "FollowCamera"
+	camera.limit_left = 0
+	camera.limit_top = 0
 	camera.limit_right = MAP_SIZE.x
 	camera.limit_bottom = MAP_SIZE.y
 	player.add_child(camera)
 
-func add_villager(person: String, art: Texture2D, point: Vector2, lines: Array[String]) -> Villager:
+func add_villager(person: String, art: Texture2D, diagonals: Texture2D, point: Vector2, pitch: float, lines: Array[String]) -> Villager:
 	var npc := Villager.new()
 	npc.name = person
 	npc.position = point
-	camera.limit_left = 0
-	camera.limit_top = 0
 	npc.display_name = person
 	npc.lines = lines
-	npc.dress(art)
+	npc.voice_pitch = pitch
+	npc.dress(art, diagonals)
 	add_ground_detail(npc, 5)
 	world.add_child(npc)
 	villagers.append(npc)
@@ -178,28 +187,11 @@ func build_interface() -> void:
 	prompt.hide()
 	interface.add_child(prompt)
 
-	dialogue = PanelContainer.new()
-	dialogue.name = "Dialogue"
-	interface.add_child(dialogue)
-	dialogue.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
-	dialogue.offset_left = 18
-	dialogue.offset_right = -18
-	dialogue.offset_top = -76
-	dialogue.offset_bottom = -10
-	dialogue.add_theme_stylebox_override("panel", panel_style())
-	var content := VBoxContainer.new()
-	content.add_theme_constant_override("separation", 2)
-	dialogue.add_child(content)
-
-	title_label = label("", 13, Color("#ffd365"))
-	content.add_child(title_label)
-	dialogue_text = label("", 11)
-	dialogue_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	content.add_child(dialogue_text)
-	var footer := label("E / Space  Continue    •    Esc  Close", 9, Color("#b8c2ec"))
-	footer.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	content.add_child(footer)
-	dialogue.hide()
+	dialogue = DialoguePlaque.new()
+	dialogue.name = "DialoguePlaque"
+	dialogue.world_view = get_viewport()
+	var overlay: Node = get_viewport().get_meta(&"dialogue_overlay", self)
+	overlay.add_child(dialogue)
 
 func label(value: String, size: int, color := Color("#fff0d6")) -> Label:
 	var item := Label.new()
@@ -234,21 +226,29 @@ func show_controls() -> void:
 	help_tween.tween_interval(6.0)
 	help_tween.tween_property(controls_card, "modulate:a", 0.0, 0.45)
 	help_tween.tween_callback(controls_card.hide)
-	help_tween.tween_callback(func(): help_hint.visible = not dialogue.visible)
+	help_tween.tween_callback(func(): help_hint.visible = speaker == null)
 
 func nearest_villager() -> Villager:
 	var result: Villager
-	var distance := 30.0
+	var distance := TALK_DISTANCE
 	for npc in villagers:
+		if npc.lines.is_empty():
+			continue
 		var candidate := npc.position.distance_to(player.position)
 		if candidate < distance:
 			distance = candidate
 			result = npc
 	return result
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	reopen_delay = maxf(0.0, reopen_delay - delta)
+	if speaker != null:
+		if player.global_position.distance_to(speaker.global_position) > LEAVE_DISTANCE:
+			end_dialogue()
+		else:
+			speaker.face_listener(player.global_position)
 	nearby = nearest_villager()
-	prompt.visible = nearby != null and speaker == null
+	prompt.visible = nearby != null and speaker == null and reopen_delay == 0.0
 	if prompt.visible:
 		prompt.text = "[E] " + nearby.display_name
 		var point := get_viewport().get_canvas_transform() * nearby.global_position
@@ -257,36 +257,36 @@ func _process(_delta: float) -> void:
 		prompt.position = (point + Vector2(-width / 2.0, -46)).round()
 
 func _input(event: InputEvent) -> void:
-	if event is InputEventKey and event.physical_keycode == KEY_F1 and event.pressed and not event.echo:
+	if speaker == null and event is InputEventKey and event.physical_keycode == KEY_F1 and event.pressed and not event.echo:
 		show_controls()
 	if event.is_action_pressed("fullscreen") and not event.is_echo():
 		var full := DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED if full else DisplayServer.WINDOW_MODE_FULLSCREEN)
 	if speaker != null and event.is_action_pressed("ui_cancel"):
 		end_dialogue()
+		return
 	if not event.is_action_pressed("interact") or event.is_echo():
 		return
 	if speaker != null:
-		line_index += 1
-		if line_index == speaker.lines.size():
+		if not dialogue.advance():
 			end_dialogue()
-		else:
-			dialogue_text.text = speaker.lines[line_index]
-	else:
-		speaker = nearest_villager()
-		if speaker == null:
-			return
-		speaker.begin_dialogue(player.position)
-		player.in_dialogue = true
-		line_index = 0
-		title_label.text = speaker.display_name
-		dialogue_text.text = speaker.lines[0]
-		help_hint.hide()
-		dialogue.show()
+		return
+	if reopen_delay > 0.0:
+		return
+	speaker = nearest_villager()
+	if speaker == null:
+		return
+	speaker.begin_dialogue(player.global_position)
+	player.face_speaker(speaker.global_position)
+	dialogue.begin(speaker, speaker.display_name, speaker.lines, speaker.voice_pitch,
+		speaker.portrait, speaker.expressions)
+	controls_card.hide()
+	prompt.hide()
+	help_hint.hide()
 
 func end_dialogue() -> void:
 	speaker.end_dialogue()
 	speaker = null
-	player.in_dialogue = false
-	dialogue.hide()
+	reopen_delay = 0.18
+	dialogue.dismiss()
 	help_hint.visible = not controls_card.visible

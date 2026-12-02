@@ -1,3 +1,7 @@
+# Naujausia pažanga
+
+v0.0.5 papildyta aštuonių krypčių judesiais, virš veikėjo rodoma pokalbių lentele, animuotais portretais ir pokalbio garsu.
+
 # Kūrimo eiga ir patikros
 
 ## v0.0.4 būklė

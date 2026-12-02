@@ -1,22 +1,37 @@
-# Pakeitimų istorija
+# Changelog
 
-## v0.0.4 – pirmas viešas konkurso pristatymas
+## v0.0.5
 
-- Snaigės krinta pasaulio erdvėje ir juda nepriklausomai nuo kameros.
-- Devyni smulkūs aplinkos objektai perkelti nuo tako ant sniego. Žibintų ir kelio ženklo vietos išlaikytos.
-- Patvirtinta animacinė pikselių grafikos kryptis. Viešam pristatymui parengta lietuviška dokumentacija ir trys viso ekrano vaizdai. Žaidimo versija liko v0.0.4.
+- Refined the dialogue plaque into a compact correspondence frame with a carved name tab and crisper display-resolution text.
+- Added animated 64×64 portraits for Elin and Mika, with six reveal-driven mouth poses, blinks and line-specific expressions.
+- Replaced the dialogue chirp with the approved locally synthesized wooden syllable.
+- Replaced the fixed dialogue panel with animated wood-and-parchment plaques anchored to the speaker.
+- Added paginated text reveal, punctuation pauses, a continue star, and quiet character-specific dialogue chirps.
+- Kept movement available during conversations. Villagers face the player, then return to their prior duties when the player dismisses the plaque or walks away.
+- Added four hand-drawn diagonal views with idle and walk cycles for the Traveler, Elin, and Mika.
+- Retained the local Winter Crossing alignment correction and camera bounds on all four sides.
 
-## v0.0.3
+## v0.0.4
 
-- Perpieštos stovėjimo ir ėjimo pozos. Šoninis siluetas tiesesnis, žingsniai išraiškingesni, šalikų judesys santūresnis.
-- Penki žibintai išdėstyti pakaitomis abipus tako. Sustiprinta tik vietinė šviesa ant žemės.
+- Adopted the approved cartoon pixel-art direction.
+- Anchored snowfall in world space with viewport-bounded drawing.
+- Moved nine decorations away from the dirt trail and preserved the road lamps and sign.
 
-## v0.0.2
+## v0.0.3 experimental
 
-- Sutvarkyti susidūrimai su patruliuojančiu Mika, kliūties apėjimas ir judėjimo atnaujinimas po pokalbio.
-- Sukurti trys skirtingi animaciniai veikėjai, atnaujintas takas, miško grupės ir dekoracijos.
-- Pridėta kadrinė medžių animacija, nauja dialogų sąsaja ir išnykstanti valdymo atmintinė.
+- Redrew coats, boots, and scarves around the existing character faces and hats. Side profiles sit upright.
+- Added three-pose breathing and scarf idles. Six-frame walks use alternating support feet, keep their phase on turns, and run at different cadences for the Traveler and villagers.
+- Alternated all five road lamps and centered a slightly warmer, crisp light pool under each bulb.
+
+## v0.0.2 experimental
+
+- Added reliable yielding, blocked recovery, dialogue pauses, and steady directional facing.
+- Rebuilt character art with distinct silhouettes and six-frame walks.
+- Redesigned the trail, terrain transitions, forest stands, and decorations in a cartoon winter palette.
+- Replaced whole-tree rotation with individually timed anchored frames.
+- Added contact shadows, warm lantern accents, sparse snowfall, and a redesigned dialogue and controls UI.
+- Added source art, reproducible preparation, validation images, and version restoration instructions.
 
 ## v0.0.1
 
-- Pirmas žaidžiamas **Winter Crossing** prototipas su judėjimu, dviem veikėjais, dialogais ir žiemiška aplinka.
+- Preserved the original playable Winter Crossing prototype, source art, preparation scripts, and Godot MCP add-on.

@@ -1,14 +1,17 @@
 extends "res://scripts/winter_actor.gd"
 
 @export var speed := 76.0
-var in_dialogue := false
 
 func _physics_process(_delta: float) -> void:
 	var direction := Input.get_vector("move_left", "move_right", "move_up", "move_down")
-	velocity = Vector2.ZERO if in_dialogue else direction * speed
+	velocity = direction * speed
 	move_and_slide()
-	var moving := get_position_delta().length_squared() > 0.025
-	if not in_dialogue:
-		update_facing(direction)
-	animate(direction if moving else Vector2.ZERO)
+	var motion := get_position_delta()
+	animate(motion if motion.length_squared() > 0.025 else Vector2.ZERO)
+
+func face_speaker(point: Vector2) -> void:
+	if not Input.get_vector("move_left", "move_right", "move_up", "move_down").is_zero_approx():
+		return
+	update_facing(global_position.direction_to(point))
+	animate(Vector2.ZERO)
 
