@@ -365,9 +365,11 @@ func draw_choices() -> void:
 	for index in range(choice_labels.size()):
 		if choices[index].get("importance") == &"story":
 			var center := Vector2(18, choice_labels[index].position.y + 6)
-			for row in range(5):
-				var half_width := [0, 1, 3, 1, 1][row] as int
-				choice_panel.draw_rect(Rect2(center + Vector2(-half_width - 1, row - 3), Vector2(2 * half_width + 3, 2)), Color("#92602f"))
-			for row in range(5):
-				var half_width := [0, 1, 3, 1, 1][row] as int
-				choice_panel.draw_rect(Rect2(center + Vector2(-half_width, row - 2), Vector2(2 * half_width + 1, 1)), Color("#e6bc62"))
+			var motif := ["....#....", "...#+#...", "...#+#...", "###+++###",
+				".#+++++#.", "..#+++#..", "..#+#+#..", "..##.##.."]
+			for y in range(motif.size()):
+				for x in range(motif[y].length()):
+					var pixel: String = motif[y][x]
+					if pixel != ".":
+						choice_panel.draw_rect(Rect2(center + Vector2(x - 4, y - 4), Vector2.ONE),
+							Color("#eac477") if pixel == "+" else Color("#92602f"))
