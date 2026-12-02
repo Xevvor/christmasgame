@@ -3,7 +3,7 @@ from pathlib import Path
 import math
 import random
 import re
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 root = Path(__file__).resolve().parents[2] / "GodotFiles/shattered-star"
 out = root / "art/cartoon/forest"
@@ -34,12 +34,33 @@ def trail(path,width,body):
         r=width//2
         d.ellipse((x-r,y-r,x+r,y+r),fill=body)
 
+underlay = floor.copy()
 trail(main,22,"#91a7bb")
 trail(upper,13,"#8a9eb2")
-d.polygon([(352,201),(363,185),(378,177),(411,172),(433,180),(443,190),
-           (451,210),(430,224),(394,227),(374,220),(357,214)],fill="#90a5b8")
-d.polygon([(368,198),(380,190),(406,185),(429,190),(439,202),(433,212),
-           (409,217),(381,212),(371,207)],fill="#9aafbd")
+
+# Locally join the two packed trails and the treads around the spruce into
+# one continuous snow surface. Retain the existing routes outside this patch.
+union = Image.new("L", size)
+edge = ImageDraw.Draw(union)
+for path, width in ((main, 22), (upper, 13)):
+    edge.line(path, fill=255, width=width, joint="curve")
+    for x, y in path:
+        radius = width // 2
+        edge.ellipse((x-radius, y-radius, x+radius, y+radius), fill=255)
+edge.polygon([(341,218),(346,208),(356,202),(361,195),(370,193),(380,184),
+              (390,184),(398,180),(410,184),(421,181),(431,187),(439,187),
+              (449,197),(452,210),(436,214),(430,220),(417,218),(399,226),
+              (384,224),(375,229),(360,225),(351,226)], fill=255)
+soft = union.filter(ImageFilter.GaussianBlur(2.1))
+inner = soft.point(lambda p: 255 if p >= 145 else 0)
+lip = soft.point(lambda p: 255 if p >= 55 else 0)
+compacted = underlay.copy()
+compacted.paste("#8197ac", mask=lip)
+compacted.paste("#91a7bb", mask=inner)
+patch = Image.new("L", size)
+ImageDraw.Draw(patch).rectangle((316, 153, 483, 252), fill=255)
+floor.paste(compacted, mask=patch.filter(ImageFilter.GaussianBlur(7)))
+d = ImageDraw.Draw(floor)
 for _ in range(4300):
     x=rng.randrange(2,637); y=rng.randrange(2,382)
     color=floor.getpixel((x,y))
