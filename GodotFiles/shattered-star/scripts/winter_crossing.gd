@@ -107,6 +107,7 @@ func populate() -> void:
 		Vector2(445, 247), Vector2(495, 216), Vector2(560, 218), Vector2(368, 280)]:
 		place_prop(DRIFT, point, 0)
 	place_prop(SIGN, Vector2(176, 191), 4)
+	place_prop(SIGN, Vector2(604, 186), 4)
 	var elin := add_villager("Elin", ELIN_ART, ELIN_DIAGONALS, Vector2(216, 184), 0.92,
 		Text.ELIN.start.lines)
 	var mika := add_villager("Mika", MIKA_ART, MIKA_DIAGONALS, Vector2(342, 183), 1.08,
@@ -214,7 +215,11 @@ func build_interface() -> void:
 	controls.add_child(label(area_title, 11, Color("#ffd365")))
 	for line in Text.CONTROLS:
 		controls.add_child(label(line, 9))
-	show_controls()
+	if entrance == &"start":
+		show_controls()
+	else:
+		controls_card.hide()
+		show_area_title()
 
 	add_child(prompt)
 	waymark_label = label("", 10)
@@ -235,6 +240,17 @@ func label(value: String, size: int, color := Color("#fff0d6")) -> Label:
 	item.add_theme_font_size_override("font_size", size)
 	item.add_theme_color_override("font_color", color)
 	return item
+
+func show_area_title() -> void:
+	var title := label(area_title, 12, Color("#ffe4a0"))
+	title.position = Vector2(9, 8)
+	title.add_theme_color_override("font_outline_color", Color("#25264d"))
+	title.add_theme_constant_override("outline_size", 5)
+	interface.add_child(title)
+	var tween := create_tween()
+	tween.tween_interval(2.2)
+	tween.tween_property(title, "modulate:a", 0.0, 0.4)
+	tween.tween_callback(title.queue_free)
 
 func panel_style() -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()

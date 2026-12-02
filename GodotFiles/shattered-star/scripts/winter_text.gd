@@ -37,7 +37,7 @@ const ELIN := {
 	},
 	"shards": {
 		"lines": ["Žemėlapis rodo užšalusius ežerus, užburtą eglių mišką ir ledo tiltus. Vienas kelias veda net į Grinčo olą Lediniame kalne.",
-			"Raštelio apačioje Grinčas liepė paklausti apie tai, kas nutiko prieš penkiasdešimt metų. Kalėdų Senelis tik nusuko akis."],
+			"Raštelio apačioje Grinčas liepė paklausti Kalėdų Senelio, ką šis padarė prieš penkiasdešimt metų. Senelis tik nusuko akis."],
 		"moods": [&"neutral", &"concerned"], "choices": FOLLOW_UP,
 	},
 }
