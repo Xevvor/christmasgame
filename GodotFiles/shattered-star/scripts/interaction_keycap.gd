@@ -10,7 +10,10 @@ func _ready() -> void:
 	legend.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	legend.add_theme_color_override("font_color", Color("#4b302e"))
 	extent = maxf(14.0, ceilf(legend.get_minimum_size().x) + 6.0)
-	legend.position = Vector2(-extent * 0.5, -7)
+	var font := Typography.raster()
+	# Center the cap-height ink on the light face, above the darker lower bevel.
+	var optical_top := roundf((2.25 - font.get_ascent(8)) * 2.0) * 0.5
+	legend.position = Vector2(-extent * 0.5, optical_top)
 	legend.size.x = extent
 	add_child(legend)
 

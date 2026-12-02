@@ -58,6 +58,7 @@ func _ready() -> void:
 	plaque.draw.connect(draw_frame)
 	typeface = Typography.raster(0.5)
 	configure_label(title, Typography.raster(), NAME_SIZE, Color("#ffe4a0"))
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	configure_label(body, typeface, BODY_SIZE, Color("#3d2932"))
 	body.scale = Vector2(0.5, 0.5)
@@ -132,19 +133,22 @@ func show_page() -> void:
 	var message := pages[page_index]
 	var rows := message.split("\n")
 	var name_width := NAME_FONT.get_string_size(title.text, HORIZONTAL_ALIGNMENT_LEFT, -1, NAME_SIZE).x
-	tab_width = clampf(ceilf(name_width) + 18.0, 40.0, 106.0)
+	tab_width = clampf(ceilf(name_width) + 23.0, 40.0, 106.0)
 	text_width = tab_width + 10.0
 	if not choices.is_empty():
 		text_width = maxf(text_width, 166.0)
 	for row in rows:
 		var width := typeface.get_string_size(row, HORIZONTAL_ALIGNMENT_LEFT, -1, BODY_SIZE).x * 0.5
-		text_width = maxf(text_width, ceilf(width) + PADDING * 2 + continuation.extent + 3.0)
+		text_width = maxf(text_width, ceilf(width) + PADDING * 2 + continuation.extent + 7.0)
 	var frame_height := 24 + rows.size() * LINE_HEIGHT
 	var portrait_width := PORTRAIT_WIDTH + PORTRAIT_GAP if portrait.visible else 0
 	extent = Vector2(text_width + portrait_width, maxi(PORTRAIT_WIDTH if portrait.visible else 0, frame_height))
 	box_top = extent.y - frame_height
-	title.position = Vector2(PADDING + 4, box_top + 1)
-	title.size.x = tab_width - 15
+	# The crest owns the right end of the tab. Balance the name within the
+	# remaining wood and center the cap-height ink against the crest.
+	var name_top := roundf((9.6 - Typography.raster().get_ascent(NAME_SIZE)) * 2.0) * 0.5
+	title.position = Vector2(11, box_top + name_top)
+	title.size.x = tab_width - 17.0
 	body.position = Vector2(PADDING, box_top + 15)
 	portrait.express(page_expressions[page_index])
 	body.text = message
@@ -250,8 +254,8 @@ func place_plaque() -> void:
 		choice_panel.modulate.a = choice_fade
 		pointer = minf(pointer, text_width - 8.0)
 	continuation.visible = not closing and not choosing and revealed == body.text.length()
-	continuation.position = Vector2(text_width - 5.0 - continuation.extent * 0.5,
-		extent.y - 11.0 + sin(pulse * TAU / 1.55) * 0.65)
+	continuation.position = Vector2(text_width - 9.0 - continuation.extent * 0.5,
+		extent.y - 15.0 + sin(pulse * TAU / 1.55) * 0.65)
 	continuation.modulate.a = clampf(pulse * 10.0, 0.0, 1.0)
 	plaque.queue_redraw()
 
