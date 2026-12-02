@@ -106,3 +106,16 @@ for index,(name,(w,h)) in enumerate(banks.items()):
         x=round(w*ox); y=round(h*oy)
         draw.line([(x-7,y+2),(x-3,y),(x+5,y),(x+9,y-2)],fill="#d2dfeb",width=1)
     art.save(out / ("terrain-drift-"+name+".png"))
+
+# Small wind lip pulled off the north trail's downhill shoulder.
+north = Image.new("RGBA", (40, 26))
+d = ImageDraw.Draw(north)
+d.polygon([(1,16),(4,12),(9,11),(13,6),(19,5),(23,3),(29,5),(32,8),
+           (37,10),(39,15),(35,18),(33,22),(25,23),(19,25),(12,23),
+           (8,25),(4,21)], fill="#819ab7")
+d.polygon([(3,15),(7,12),(12,11),(15,7),(20,6),(24,4),(29,6),(32,9),
+           (36,11),(37,14),(33,16),(28,15),(24,18),(18,18),(11,20),
+           (7,18)], fill="#aec3d9")
+d.line([(10,13),(15,11),(21,10),(26,8),(31,9)], fill="#d2dfeb")
+d.line([(18,17),(23,15),(28,15),(32,13)], fill="#98afc7")
+north.save(out / "terrain-drift-north.png")

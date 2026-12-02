@@ -13,6 +13,7 @@ const FLOOR := preload("res://art/cartoon/forest/woodland-floor.png")
 const BANK := preload("res://art/cartoon/forest/terrain-drift-bank.png")
 const RIDGE := preload("res://art/cartoon/forest/terrain-drift-sweep.png")
 const HOLLOW := preload("res://art/cartoon/forest/terrain-drift-inlet.png")
+const NORTH_LIP := preload("res://art/cartoon/forest/terrain-drift-north.png")
 
 func _init() -> void:
 	area_title = "Labanoro girios pakraštys"
@@ -65,7 +66,7 @@ func populate() -> void:
 		world.add_child(tree)
 	place_prop(LANTERN, Vector2(47, 223), 4)
 	add_sign(&"return", Vector2(70, 190), "Žiemos kryžkelė", -1, "Atgal palei miško pakraštį")
-	add_sign(&"bypass", Vector2(145, 183), "Šiaurinis takas", 1, "Į šiaurės rytus, aplink pusnis")
+	add_sign(&"bypass", Vector2(145, 183), "Šiaurinis takas", 1, "Į šiaurės rytus – mažiau pusnių")
 	add_sign(&"old_spruce", Vector2(374, 184), "Senoji eglė", 0, "Čia vėl susitinka abu takai")
 	add_sign(&"timber", Vector2(548, 153), "Užburtas eglių miškas", 1, "Taką užtvėrė išvirtę medžiai")
 	place_prop(OLD_SPRUCE, Vector2(398, 169), 13)
@@ -82,6 +83,7 @@ func populate() -> void:
 	add_drift(Vector2(219, 268), BANK)
 	add_drift(Vector2(276, 275), RIDGE)
 	add_drift(Vector2(481, 222), HOLLOW)
+	add_drift(Vector2(214, 149), NORTH_LIP)
 	build_player()
 
 func add_drift(point: Vector2, art: Texture2D) -> void:
