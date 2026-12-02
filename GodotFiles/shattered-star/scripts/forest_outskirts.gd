@@ -42,6 +42,8 @@ func populate() -> void:
 		tree.name = "Spruce%d" % i
 		tree.position = woods[i]
 		tree.phase = i * 0.77
+		if tree.position == Vector2(408, 158):
+			tree.scale = Vector2.ONE * 1.23
 		tree.plant(PINES[1])
 		add_ground_detail(tree, 8)
 		world.add_child(tree)
@@ -53,8 +55,9 @@ func populate() -> void:
 		place_prop(ROCK, point, 4)
 	place_prop(SIGN, Vector2(75, 181), 4)
 	place_prop(SIGN, Vector2(553, 170), 4)
-	for point in [Vector2(584,127),Vector2(585,139),Vector2(586,151),Vector2(595,129),Vector2(594,147)]:
+	for point in [Vector2(584,121),Vector2(585,130),Vector2(586,140),Vector2(587,150),Vector2(588,160)]:
 		place_prop(STUMP, point, 4)
+	barrier(Vector2(586, 140), Vector2(12, 42))
 	add_drift(Vector2(143, 191), Vector2i(32, 18))
 	add_drift(Vector2(272, 217), Vector2i(34, 20))
 	add_drift(Vector2(298, 230), Vector2i(27, 16))
