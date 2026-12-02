@@ -1,54 +1,40 @@
-# Shattered Star
+# Shattered Star · Sudužusi žvaigždė
 
-**v0.0.4 · Žaidžiamas prototipas · Godot 4.7.2**
+**v0.0.6** – kalėdinio nuotykių žaidimo pradžia, kuriama konkursui „TECHIN Kalėdų vibe coding 2026“.
 
-*Shattered Star* – jaukus kalėdinės paslapties nuotykis. Pirmoji žaidžiama vietovė, **Winter Crossing**, yra apsnigtas miško takas, kurį žymi žibintai. Keliautojas gali tyrinėti aplinką ir pasikalbėti su žibintų prižiūrėtoju Elin bei taku patruliuojančiu Mika.
-
-Šioje versijoje galima išbandyti judėjimą, aplinką ir pokalbius. Žaidimo sąsaja ir dialogai šiuo metu yra anglų kalba.
-
-![Apsnigtas Winter Crossing takas ir Elin prie žibinto](screenshots/winter-crossing.png)
+Grinčas sudaužė Kelrodę žvaigždę į dvylika šukių. Be jos Kalėdų Senelio elniai neras kelio į žmonių namus. Pasikalbėk su Ele ir Miku Žiemos kryžkelėje, tada keliauk į rytus, link Labanoro girios pakraščio. Girioje rinkis trumpesnį pietinį taką per pusnis arba ilgesnį šiaurinį taką, kuriame pusnių mažiau.
 
 ## Kaip paleisti
 
-1. Nuklonuokite šią saugyklą arba atsisiųskite jos turinį naudodami **Code → Download ZIP**.
-2. Su **Godot 4.7.2** importuokite [GodotFiles/shattered-star/project.godot](GodotFiles/shattered-star/project.godot). Palaukite, kol variklis importuos išteklius.
-3. Paspauskite **F5**. Norint išbandyti viso ekrano režimą, žaidimą reikia paleisti atskirame lange, išjungus redaktoriaus įterptąjį žaidimo rodinį.
+1. Atverk `GodotFiles/shattered-star/project.godot` su **Godot 4.7**.
+2. Paleisk projektą klavišu **F5**. Norint žaisti visu ekranu, žaidimas turi veikti atskirame lange. Prireikus išjunk įterptąjį žaidimo vaizdą Godot redaktoriuje.
 
-| Valdymas | Veiksmas |
+| Klavišai | Veiksmas |
 | --- | --- |
 | WASD arba rodyklės | Judėti |
-| E arba tarpas | Kalbėti arba tęsti dialogą |
-| Esc | Uždaryti dialogą |
-| F1 | Parodyti valdymo atmintinę |
-| F11 | Perjungti viso ekrano režimą |
+| E arba tarpo klavišas | Kalbėti, tęsti, patvirtinti atsakymą arba perskaityti nuorodą |
+| ↑ ir ↓ arba W ir S | Pasirinkti atsakymą iš sąrašo |
+| Esc | Baigti pokalbį arba užverti nuorodą |
+| F1 | Atverti arba užverti valdymo kortelę |
+| F11 | Įjungti arba išjungti viso ekrano režimą |
 
-## Ką jau galima išbandyti
-
-- Keturkryptį judėjimą, stovėjimo ir ėjimo animacijas bei susidūrimus ties veikėjų kojomis.
-- Pokalbius su dviem veikėjais. Mika sustoja, kai takas užstotas, ir pratęsia maršrutą, kai kelias atsilaisvina.
-- Pasaulio erdvėje krintantį sniegą, skirtingu ritmu siūbuojančias egles ir šiltus žibintų šviesos plotus.
-- Rankomis sudėliotą taką su 16×16 pikselių reljefo plytelėmis. Žaidimas piešiamas 384×216 raiška ir didinamas sveikuoju masteliu, kad pikseliai išliktų ryškūs.
+Keliu į vakarus iš girios pakraščio galima grįžti į kryžkelę. Kelias į užburtą eglių mišką dar užverstas. Dabartinėje versijoje veikia pradinė kelionės atkarpa, o dvylikos šukių rinkimas ir istorijos pabaiga dar kuriami.
 
 ## Žaidimo vaizdai
 
-Vaizdai užfiksuoti iš v0.0.4 žaidimo, paleisto visu ekranu. Vidinis kadras padidintas penkis kartus, išlaikant pikselių kontūrus.
+![Pokalbis su Ele Žiemos kryžkelėje](screenshots/v006-kryzkele.png)
 
-![Keliautojas eina žibintų apšviestu taku pro Mika](screenshots/lantern-trail.png)
+![Senoji eglė Labanoro girios pakraštyje](screenshots/v006-giria.png)
 
-![Pokalbis su Elin apsnigtoje miško perėjoje](screenshots/elin-dialogue.png)
+![Įrėžta medinė nuoroda](screenshots/v006-nuoroda.png)
 
-## Saugyklos struktūra ir dokumentacija
+## Dokumentacija
 
-| Vieta | Paskirtis |
-| --- | --- |
-| [GodotFiles/shattered-star](GodotFiles/shattered-star) | Paleidžiamas Godot projektas, scenos, GDScript kodas ir žaidimo ištekliai |
-| [agent-tools](agent-tools) | Atrinkti vaizdų šaltiniai, paruošimo scenarijai ir užklausos |
-| [screenshots](screenshots) | Konkurso pristatymo vaizdai |
-| [GAME_DESIGN.md](GAME_DESIGN.md) | Žaidimo sumanymas ir scenos architektūra |
-| [ART_DIRECTION.md](ART_DIRECTION.md) | Vizualiniai sprendimai ir išteklių paruošimas |
-| [DEVELOPMENT_PROGRESS.md](DEVELOPMENT_PROGRESS.md) | Kūrimo eiga, patikros ir viešinimo tvarka |
-| [CHANGELOG.md](CHANGELOG.md) | Versijų pakeitimai |
+- [Konkurso taisyklės ir oficiali istorija](COMPETITION_RULES.md)
+- [Grinčo trukdžių sąrašas](GRINCO_CHALLENGES.md)
+- [Vietovių pavadinimai ir terminai](LOCALIZATION.md)
+- [Žaidimo dizainas](GAME_DESIGN.md) · [Pakeitimų žurnalas](CHANGELOG.md) · [Patikros](DEVELOPMENT_PROGRESS.md)
+- [Išteklių licencijos](THIRD_PARTY_ASSETS.md) · [Kūrimo ir skelbimo tvarka](PUBLICATION_WORKFLOW.md)
+- [Garso ištekliai](AUDIO_ASSETS.md)
 
-## Dirbtinio intelekto naudojimas
-
-Kuriant žaidimą naudoti DI įrankiai vaizdų koncepcijoms, kodo rengimui ir bandymams. Kūrėjas nustatė kryptį, atrinko rezultatus, peržiūrėjo pakeitimus ir patvirtino dabartinį stilių po kelių žaidžiamų iteracijų. Pirminės užklausos ir išteklių paruošimo eiga dokumentuoti [GENERATION.md](agent-tools/cartoon/GENERATION.md). Godot AI redaktoriaus papildinys pateikiamas pagal [MIT licenciją](GodotFiles/shattered-star/addons/godot_ai/LICENSE). Jo ryšio su DI klientu žaidimui paleisti nereikia.
+Ankstesnės versijos pasiekiamos pagal Git žymas nuo `v0.0.1` iki `v0.0.4`, jei jos yra jūsų kopijoje. Godot AI priedas licencijuotas pagal MIT. Žaisti galima be priedo ryšio. Kuriant žaidimą ir meno išteklius naudoti DI įrankiai.

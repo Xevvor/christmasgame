@@ -1,7 +1,7 @@
-[gd_scene format=4]
+[gd_scene format=4 uid="uid://cu8nth16gef8g"]
 
-[ext_resource type="Script" path="res://scripts/winter_crossing.gd" id="1"]
-[ext_resource type="TileSet" path="res://art/cartoon/terrain.tres" id="2_jhl00"]
+[ext_resource type="Script" uid="uid://dorr1p3icdy3u" path="res://scripts/winter_crossing.gd" id="1"]
+[ext_resource type="TileSet" uid="uid://2l12xcnsvqu0" path="res://art/cartoon/terrain.tres" id="2_jhl00"]
 
 [node name="WinterCrossing" type="Node2D" unique_id=1045311816]
 texture_filter = 1

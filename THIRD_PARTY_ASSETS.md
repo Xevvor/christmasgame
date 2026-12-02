@@ -1,0 +1,11 @@
+# Išteklių licencijos
+
+| Išteklius | Autorius ir šaltinis | Licencija ir naudojimas |
+| --- | --- | --- |
+| IBM Plex Sans | IBM Corp. · [Šaltinis](https://github.com/IBM/plex) | [SIL OFL 1.1](GodotFiles/shattered-star/art/dialogue/IBM-Plex-Sans-OFL.txt). Pokalbių ir sąsajos šriftas. |
+| Pixelify Sans | The Pixelify Sans Project Authors · [Šaltinis](https://github.com/google/fonts/tree/main/ofl/pixelifysans) | [SIL OFL 1.1](GodotFiles/shattered-star/art/dialogue/PixelifySans-OFL.txt). Ankstesnės sąsajos šriftas. |
+| Open Sans SemiBold | The Open Sans Project Authors | SIL OFL 1.1. Atsarginis Godot šriftas, įtrauktas į variklį. |
+| Talk 1.wav | Deva (@Shades) · [8-Bit Sound Effect Pack (Vol. 001)](https://opengameart.org/content/8-bit-sound-effect-pack-vol-001) | [CC0 1.0 Universal](GodotFiles/shattered-star/art/dialogue/CC0-1.0.txt). Ankstesnis 76 ms pokalbio mėginys `chirp.wav`. |
+| Godot AI priedas | Priedo autoriai · [Licencijos tekstas](GodotFiles/shattered-star/addons/godot_ai/LICENSE) | MIT. Pagalbinė kūrimo programinė įranga. |
+
+Dabartiniai pokalbio ir lentelės pakėlimo garsai sukurti šiam projektui vietinės sintezės būdu. [Garso ištekliai](AUDIO_ASSETS.md)

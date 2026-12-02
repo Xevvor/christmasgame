@@ -1,26 +1,7 @@
-# Kūrimo eiga ir patikros
+# Kūrimo ir patikrų istorija
 
-## v0.0.4 būklė
+- **v0.0.6.** Dvi susietos vietovės, lietuviški pokalbiai su pasirinkimais, šešios perskaitomos nuorodos ir „Klampios pusnys“. Patikrintos abi girios trasos, nuorodų sąveika, pokalbio pasirinkimai, F1 kortelė ir grįžimas su tuo pačiu veikėju. Pusnyse išmatuota 38 tšk./s, įprastame paviršiuje 76 tšk./s. Žaidimas paleistas iš švariai importuotos kopijos.
+- **v0.0.5.** Pokalbių lentelės virš veikėjų, animuoti portretai, pokalbio garsas ir aštuonių krypčių judesiai.
+- **v0.0.4 ir ankstesnės versijos.** Žiemos kryžkelės prototipas, veikėjų judėjimas, sniegas, žibintai ir pirmieji pokalbiai.
 
-Pirmoji vieša versija pateikia žaidžiamą **Winter Crossing** sceną: valdomą keliautoją, du pokalbių partnerius, patruliavimą, žibintų apšviestą taką ir sniegą, kuris krinta nepriklausomai nuo kameros.
-
-- Judant į visas keturias puses stebėta viena snaigė šalia nekintančio kelio ženklo. Kamera sekė žaidėją, o snaigė toliau krito pasaulio koordinatėmis.
-- Patikrinti 28 dekoracijų nepermatomi kontūrai ir dešimt akmenų bei kelmų susidūrimo formų. Po pataisymo nė viena netinkama dekoracija nepateko ant tako.
-- Išbandytas judėjimas, keturkryptės animacijos, abu dialogai, susidūrimai ir Mika patrulio atsinaujinimas. Veikė medžių animacijos ir perjungimas tarp lango ir viso ekrano.
-- Trumpame `Compatibility` bandyme su „Intel UHD 630“ stebėta 144 kadrų per sekundę sparta. Tai konkrečios sistemos ir trumpo bandymo rezultatas. Didžiausia galima sparta nematuota.
-- Pristatymo [vaizdai](screenshots) užfiksuoti žaidžiant v0.0.4 visu ekranu.
-
-## Kelias iki šios versijos
-
-1. **v0.0.1** sukūrė pagrindinę vietovę, judėjimą ir dialogus.
-2. **v0.0.2** išbandė savitą animacinę grafiką ir sutvarkė patrulio elgesį susidūrus su žaidėju.
-3. **v0.0.3** patobulino žingsnius, šalikus, stovėjimo animacijas ir žibintų išdėstymą.
-4. **v0.0.4** įtvirtino pasirinktą stilių, sutvarkė sniegą ir nutiesė švarų taką.
-
-## Viešinimo tvarka
-
-Vieša istorija parengta atskiroje kopijoje. Iš jos pašalinta vietinės darbo aplinkos informacija ir pertekliniai vidinių patikrų failai. Išlaikyta pakeitimų chronologija, datos ir autoriai. Iš viešų šaltinių vaizdų kopijų pašalinti papildomi kilmės metaduomenys. Pikselių duomenys išlaikyti, o DI naudojimo aplinkybės ir užklausos dokumentuotos. Ankstyvieji pakeitimai įrašyti projekto vardu, o vėlesni – kūrėjo GitHub tapatybe. Dėl privatumo viešos ir neviešos istorijos identifikatoriai vietomis skiriasi.
-
-Kitiems viešiems leidimams rekomenduojama tęsti iš šios saugyklos istorijos, perkelti tik peržiūrėtus pakeitimus ir iš naujo patikrinti visą viešinamą turinį. Ankstesnė nevieša istorija turi likti atskira.
-
-Žaidimo tekstas šiuo metu anglų kalba. Viešo pristatymo dokumentacija pateikta lietuviškai.
+Žaidimą kuria vienas konkurso dalyvis. DI įrankiai naudoti kuriant ir tikrinant kodą bei rengiant išteklius.

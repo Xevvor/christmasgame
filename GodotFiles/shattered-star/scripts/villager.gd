@@ -8,7 +8,11 @@ const RETRY_DELAY := 0.18
 const REROUTE_DELAY := 1.2
 
 var display_name := ""
+var voice_pitch := 1.0
 var lines: Array[String] = []
+var portrait: Texture2D
+var expressions: Array[StringName] = []
+var branches: Dictionary = {}
 var route: Array[Vector2] = []
 var state := State.IDLE
 var next_stop := 0
@@ -63,8 +67,12 @@ func stop(next_state: State, delay: float) -> void:
 	animate(velocity)
 
 func begin_dialogue(point: Vector2) -> void:
-	update_facing(position.direction_to(point))
 	stop(State.TALKING, 0.0)
+	face_listener(point)
+
+func face_listener(point: Vector2) -> void:
+	update_facing(global_position.direction_to(point))
+	animate(Vector2.ZERO)
 
 func end_dialogue() -> void:
 	blocked_time = 0.0

@@ -1,22 +1,30 @@
-# Pakeitimų istorija
+# Pakeitimų žurnalas
 
-## v0.0.4 – pirmas viešas konkurso pristatymas
+## v0.0.6
 
-- Snaigės krinta pasaulio erdvėje ir juda nepriklausomai nuo kameros.
-- Devyni smulkūs aplinkos objektai perkelti nuo tako ant sniego. Žibintų ir kelio ženklo vietos išlaikytos.
-- Patvirtinta animacinė pikselių grafikos kryptis. Viešam pristatymui parengta lietuviška dokumentacija ir trys viso ekrano vaizdai. Žaidimo versija liko v0.0.4.
+- Lietuviška istorijos pradžia ir Elės pokalbis su atsakymų pasirinkimais. Su Miku galima pasikalbėti Žiemos kryžkelėje.
+- Atvertas Labanoro girios pakraštys. Į kryžkelę galima grįžti tuo pačiu keliu. Girioje takai susitinka prie Senosios eglės, o kelias tolyn užverstas.
+- Įgyvendintas pirmasis Grinčo trukdis „Klampios pusnys“. Pusnyse veikėjas juda perpus lėčiau.
+- Pridėtos šešios perskaitomos medinės nuorodos su įrėžtais užrašais ir originaliu garso efektu.
+- Pagerintas lietuviškų užrašų įskaitomumas. Pokalbio tęsinį žymi sąveikos klavišas, o F1 atveria ir užveria valdymo kortelę.
 
-## v0.0.3
+## v0.0.5
 
-- Perpieštos stovėjimo ir ėjimo pozos. Šoninis siluetas tiesesnis, žingsniai išraiškingesni, šalikų judesys santūresnis.
-- Penki žibintai išdėstyti pakaitomis abipus tako. Sustiprinta tik vietinė šviesa ant žemės.
+- Pridėti aštuonių krypčių judesiai, virš veikėjo rodoma pokalbių lentelė, animuoti portretai ir originalus pokalbio garsas.
+- Pataisytas kryžkelės reljefo lygiavimas ir kameros ribos.
 
-## v0.0.2
+## v0.0.4
 
-- Sutvarkyti susidūrimai su patruliuojančiu Mika, kliūties apėjimas ir judėjimo atnaujinimas po pokalbio.
-- Sukurti trys skirtingi animaciniai veikėjai, atnaujintas takas, miško grupės ir dekoracijos.
-- Pridėta kadrinė medžių animacija, nauja dialogų sąsaja ir išnykstanti valdymo atmintinė.
+- Patvirtinta žiemos piešinių stilistika. Sniegas susietas su pasaulio koordinatėmis, o tako dekoracijos patrauktos nuo kelio.
+
+## v0.0.3 · bandomoji versija
+
+- Atnaujintos veikėjų ėjimo bei stovėjimo animacijos ir žibintų šviesa.
+
+## v0.0.2 · bandomoji versija
+
+- Pagerintas veikėjų susidūrimas ir pasisukimas kalbantis. Perpiešti veikėjai, takas ir medžiai, pridėtas sniegas bei valdymo kortelė.
 
 ## v0.0.1
 
-- Pirmas žaidžiamas **Winter Crossing** prototipas su judėjimu, dviem veikėjais, dialogais ir žiemiška aplinka.
+- Pirmasis žaidžiamas Žiemos kryžkelės prototipas.

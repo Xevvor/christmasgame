@@ -1,23 +1,11 @@
-# Žaidimo sumanymas
+# Žaidimo sandara
 
-*Shattered Star* – kalėdinės paslapties nuotykis iš viršaus. Šis prototipas skirtas išbandyti, kaip jaučiasi kelionė per apsnigtą mišką ir kaip veikėjai reaguoja į žaidėją. **Winter Crossing** yra viena kompaktiška vietovė su vingiuotu taku, žibintais ir dviem pašnekovais.
+Kelrodė žvaigždė sudaužyta į dvylika šukių. Elė ir Mikas pristato kelionę, kuri prasideda Žiemos kryžkelėje. Žaidėjas gali pasikalbėti su veikėjais, perskaityti nuorodas ir pereiti į Labanoro girios pakraštį.
 
-## Veikėjai ir sąveika
+- `crossing_display.tscn` rodo 384×216 pasaulį ir valdo perėjimą tarp vietovių. Pereinant išsaugomas tas pats žaidėjo veikėjas.
+- `winter_crossing.gd` valdo kryžkelę ir artimiausio sąveikos objekto pasirinkimą. Pokalbių šakos įrašytos `winter_text.gd`.
+- `dialogue_plaque.gd` rodo prie kalbančio veikėjo pririštą lentelę, portretą ir atsakymus. Auksinė žvaigždė žymi pagrindinę istorijos temą.
+- `sign_reader.gd` rodo nuorodos stambų planą, kol veikėjas nevaikšto. Uždarius lentelę judėjimas atkuriamas.
+- `forest_outskirts.gd` aprašo šiaurinį ir pietinį takus, susitinkančius prie Senosios eglės. Pusnies matomas kontūras lemia sulėtėjimo zoną. Persidengusios zonos poveikio nesumuoja.
 
-- **Traveler** – valdomas keliautojas. Juda iš karto, o įstrižai jo greitis išlieka toks pat. Sustojęs veikėjas išlaiko paskutinę judėjimo kryptį.
-- **Elin** prižiūri perėją ir kalbasi stovėdamas vienoje vietoje.
-- **Mika** eina trumpu maršrutu. Patikrina, ar kitas žingsnis laisvas, palaukia kliūties arba renkasi laisvą maršruto tašką. Pokalbio metu atsisuka į žaidėją, sustoja ir po pokalbio tęsia kelią.
-
-## Scenos architektūra
-
-| Dalis | Paskirtis |
-| --- | --- |
-| `winter_crossing.tscn` | Redaguojamas `TileMapLayer`, pagal Y koordinatę rikiuojamas pasaulis ir sąsajos sluoksnis |
-| `winter_crossing.gd` | Veikėjų ir rekvizitų išdėstymas, kamera, sąveika ir dialogų rodymas |
-| `winter_actor.gd`, `player.gd`, `villager.gd` | Animacijos, judėjimas, kojų susidūrimo formos ir patruliavimo būsenos |
-| `wind_tree.gd` | Kadrinė lajos animacija su nejudančiu kamienu |
-| `crossing_ground_detail.gd`, `crossing_snow.gd` | Kontaktiniai šešėliai, žibintų šviesa ir pasaulio erdvėje krintantis sniegas |
-
-Kamera seka keliautoją žemėlapio ribose. Medžiai, veikėjai ir tinkami rekvizitai rikiuojami pagal jų sąlyčio su žeme taškus. Sniego lauko koordinatės nepriklauso nuo kameros. Kiekvienam kadrui apskaičiuojamos tik arti matomos srities esančios snaigės.
-
-v0.0.4 apima vieną vietovę ir du trumpus pokalbius. Sąsaja ir dialogai anglų kalba. Žaidimo garsas dar nepridėtas.
+Kiekviena vietovė turi savitą paletę, erdvių išdėstymą ir paskirtį. Atvira kryžkelė pristato veikėjus, o melsvoje girioje tenka rinktis tarp dviejų takų. Kelias už girios ir tolesnės istorijos dalys dar kuriami.
