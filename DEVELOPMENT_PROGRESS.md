@@ -1,5 +1,9 @@
 # Naujausia pažanga
 
+v0.0.6 pridėtas Labanoro girios pakraštys, lietuviški pokalbiai su pasirinkimais ir trukdis „Klampios pusnys“. Patikrinta, kad veikėjas juda 76 tšk./s įprastu paviršiumi ir 38 tšk./s pusnyje, taip pat įstrižai.
+
+# Naujausia pažanga
+
 v0.0.5 papildyta aštuonių krypčių judesiais, virš veikėjo rodoma pokalbių lentele, animuotais portretais ir pokalbio garsu.
 
 # Kūrimo eiga ir patikros

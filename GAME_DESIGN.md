@@ -1,6 +1,6 @@
 # Winter Crossing
 
-Shattered Star is an original low-resolution winter adventure and Christmas mystery. This slice explores the feel of walking through a lantern-lit trail and meeting two people. The Traveler is playable, Elin tends the crossing, and Mika patrols the nearby trail.
+Shattered Star is a winter adventure based on the TECHIN story Pavogta žvaigždė. Grinčas shattered the Kelrodė žvaigždė into twelve shards. The Traveler must restore the reindeer's guide by Kūčių vidurnaktis. Elin and Mika introduce the journey from Žiemos kryžkelė toward the enchanted forest. The story is in its opening chapter.
 
 ## Scene architecture
 
@@ -12,4 +12,7 @@ Shattered Star is an original low-resolution winter adventure and Christmas myst
 - `villager.gd` manages idle, walking, blocked, and talking states. While talking, villagers update their facing toward the player with no translation. Mika resumes his 25 px/s patrol after dialogue and yields when an obstruction is detected. Elin has no route.
 - The player follows Godot's normal slide collision. Patrollers sweep each planned step before attempting motion, then retry after a pause or try an unobstructed route waypoint. Actor collision circles sit at the feet.
 - `wind_tree.gd` selects anchored canopy frames. Rendering and collisions share world ground-contact points. The player has a bounded follow camera.
+- `crossing_display.gd` swaps area scenes under a 380 ms fade using a destination scene and named entrance. It reparents the existing player and clears conversations, locks and area-local modifiers. Area NPCs and environmental props are rebuilt on entry. There is no save system.
+- `forest_outskirts.gd` builds an anchored 40×24 tile map with winding lantern trail, old spruce and cairn, windblown drifts and a blocked eastern continuation. Only defined exit rectangles trigger travel. Snowdrift contours share their rows with the slowdown query, and overlapping rows never stack.
+- Elin's optional line and choice data live in `winter_text.gd`. Choices can reference a branch, end a conversation, or use a callable condition or event. Movement locks only during the choice list or a transition. The nearby conversation bubble follows the closest valid NPC and holds its target through a four-pixel tie margin.
 - `crossing_ground_detail.gd` draws flat contact shadows and lantern warmth. `crossing_snow.gd` draws a sparse world-space snow field. It computes only flakes near the viewport. The lamps and sign are intentional roadside fixtures, and small decorative props sit on snow.

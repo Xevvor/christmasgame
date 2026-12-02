@@ -1,5 +1,9 @@
 # Built-in image generation inputs
 
+## v0.0.6 trail and interface
+
+The forest trail reuses the existing atlas, spruce frames, lanterns and props. AI-assisted original artwork for the snowdrifts, frame edges, chevron and interaction bubble is drawn in Godot from hand-placed color strips. The current 64×64 portrait source cels were reused.
+
 ## v0.0.5 portrait refinement
 
 [prepare-portraits.py](prepare-portraits.py) uses AI-assisted hand-authored pixel polygons and clusters, referencing the approved Elin and Mika sprite palettes and features. No external portrait images were used. Each 448×192 atlas has 64×64 cells. The first cell is the character base. Columns 1–3 hold open, blink and side-focus eye-and-brow layers for each mood. Column 4 holds a resting mouth per mood. Columns 5–6 contain the five shared speaking shapes. The frame artwork is drawn by the game. The approved locally synthesized wooden syllable is copied byte-for-byte into the runtime assets. 

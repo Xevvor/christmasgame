@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.0.6
+
+- Added the Lithuanian opening of the twelve-shard quest and playable Labanoro girios pakraštys.
+- Connected the two areas in both directions with a short fade and persistent player instance.
+- Implemented Klampios pusnys with non-stacking half-speed snowdrifts and slower strides.
+- Added conversation bubbles, Elin's branching topics, and Lithuanian wayfinding.
+- Redrew dialogue frames on a pixel grid, switched body text to half-scale Pixelify Sans, and replaced the continuation star with a chevron. Portrait bodies remain stationary, with a limited opening eyebrow gesture.
+
 ## v0.0.5
 
 - Refined the dialogue plaque into a compact correspondence frame with a carved name tab and crisper display-resolution text.
