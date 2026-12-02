@@ -6,6 +6,7 @@ const Player := preload("res://scripts/player.gd")
 const Villager := preload("res://scripts/villager.gd")
 const WindTree := preload("res://scripts/wind_tree.gd")
 const DialoguePlaque := preload("res://scripts/dialogue_plaque.gd")
+const ConversationMarker := preload("res://scripts/conversation_marker.gd")
 const PLAYER_DIAGONALS := preload("res://art/cartoon/traveler-diagonal.png")
 const ELIN_DIAGONALS := preload("res://art/cartoon/elin-diagonal.png")
 const MIKA_DIAGONALS := preload("res://art/cartoon/mika-diagonal.png")
@@ -33,7 +34,7 @@ var villagers: Array[Villager] = []
 var nearby: Villager
 var speaker: Villager
 var reopen_delay := 0.0
-var prompt: Label
+var prompt := ConversationMarker.new()
 var dialogue: DialoguePlaque
 var controls_card: PanelContainer
 var help_hint: Label
@@ -208,11 +209,7 @@ func build_interface() -> void:
 	controls.add_child(label("Esc  Close dialogue     F11  Fullscreen", 9))
 	show_controls()
 
-	prompt = label("", 10, Color("#fff0d6"))
-	prompt.add_theme_color_override("font_outline_color", Color("#25264d"))
-	prompt.add_theme_constant_override("outline_size", 4)
-	prompt.hide()
-	interface.add_child(prompt)
+	add_child(prompt)
 
 	dialogue = DialoguePlaque.new()
 	dialogue.name = "DialoguePlaque"
@@ -265,6 +262,10 @@ func nearest_villager() -> Villager:
 		if candidate < distance:
 			distance = candidate
 			result = npc
+	if is_instance_valid(nearby) and result != null and not nearby.lines.is_empty():
+		var current := nearby.position.distance_to(player.position)
+		if current < TALK_DISTANCE and current <= distance + 4.0:
+			return nearby
 	return result
 
 func _process(delta: float) -> void:
@@ -277,13 +278,7 @@ func _process(delta: float) -> void:
 		else:
 			speaker.face_listener(player.global_position)
 	nearby = nearest_villager()
-	prompt.visible = nearby != null and speaker == null and reopen_delay == 0.0
-	if prompt.visible:
-		prompt.text = "[E] " + nearby.display_name
-		var point := get_viewport().get_canvas_transform() * nearby.global_position
-		var width := prompt.get_theme_font("font").get_string_size(prompt.text,
-			HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x
-		prompt.position = (point + Vector2(-width / 2.0, -46)).round()
+	prompt.track(nearby if speaker == null and reopen_delay == 0.0 else null, delta)
 
 func _input(event: InputEvent) -> void:
 	if transitioning:
