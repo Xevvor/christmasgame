@@ -2,6 +2,7 @@ extends Node2D
 
 const Typography := preload("res://scripts/ui_type.gd")
 const NAME_FONT := Typography.FONT
+const Keycap := preload("res://scripts/interaction_keycap.gd")
 const Portrait := preload("res://scripts/dialogue_portrait.gd")
 const CHIRP := preload("res://art/dialogue/wooden-syllable.wav")
 const BODY_SIZE := 21
@@ -48,22 +49,25 @@ var pitch := 1.0
 var open_amount := 0.0
 var closing := false
 var pulse := 0.0
+var continuation := Keycap.new()
 var voice_random := RandomNumberGenerator.new()
 
 func _ready() -> void:
 	z_index = 8
 	add_child(plaque)
 	plaque.draw.connect(draw_frame)
-	typeface = NAME_FONT
-	configure_label(title, NAME_FONT, NAME_SIZE, Color("#ffe4a0"))
+	typeface = Typography.raster(0.5)
+	configure_label(title, Typography.raster(), NAME_SIZE, Color("#ffe4a0"))
 	title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	configure_label(body, typeface, BODY_SIZE, Color("#3d2932"))
 	body.scale = Vector2(0.5, 0.5)
-	body.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	body.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	body.visible_characters_behavior = TextServer.VC_CHARS_AFTER_SHAPING
 	body.add_theme_constant_override("line_spacing", LINE_HEIGHT * 2 - roundi(typeface.get_height(BODY_SIZE)))
 	portrait.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	plaque.add_child(portrait)
+	plaque.add_child(continuation)
+	continuation.hide()
 	plaque.add_child(choice_panel)
 	choice_panel.draw.connect(draw_choices)
 	choice_panel.hide()
@@ -134,7 +138,7 @@ func show_page() -> void:
 		text_width = maxf(text_width, 166.0)
 	for row in rows:
 		var width := typeface.get_string_size(row, HORIZONTAL_ALIGNMENT_LEFT, -1, BODY_SIZE).x * 0.5
-		text_width = maxf(text_width, ceilf(width) + PADDING * 2 + 5.0)
+		text_width = maxf(text_width, ceilf(width) + PADDING * 2 + continuation.extent + 3.0)
 	var frame_height := 24 + rows.size() * LINE_HEIGHT
 	var portrait_width := PORTRAIT_WIDTH + PORTRAIT_GAP if portrait.visible else 0
 	extent = Vector2(text_width + portrait_width, maxi(PORTRAIT_WIDTH if portrait.visible else 0, frame_height))
@@ -149,6 +153,7 @@ func show_page() -> void:
 	voiced_letters = 0
 	next_letter = 0.11
 	pulse = 0.0
+	continuation.hide()
 
 func advance() -> bool:
 	if revealed < body.text.length():
@@ -244,6 +249,10 @@ func place_plaque() -> void:
 		choice_panel.position.y = extent.y + 4.0
 		choice_panel.modulate.a = choice_fade
 		pointer = minf(pointer, text_width - 8.0)
+	continuation.visible = not closing and not choosing and revealed == body.text.length()
+	continuation.position = Vector2(text_width - 5.0 - continuation.extent * 0.5,
+		extent.y - 11.0 + sin(pulse * TAU / 1.55) * 0.65)
+	continuation.modulate.a = clampf(pulse * 10.0, 0.0, 1.0)
 	plaque.queue_redraw()
 
 func fit_choices(origin: Vector2, footprint: Vector2, foot: Vector2, camera: Transform2D, view: Rect2) -> Vector2:
@@ -298,10 +307,6 @@ func draw_frame() -> void:
 	plaque.draw_rect(Rect2(9, y + 2, tab - 4, 9), Color("#8b5138"))
 	plaque.draw_rect(Rect2(11, y + 1, tab - 9, 1), Color("#bb8052"))
 	draw_star(Vector2(tab - 1, y + 6), gold)
-	if not closing and not choosing and revealed == body.text.length():
-		var marker := Vector2(w - 10, h - 11 + sin(pulse * TAU / 1.4) * 0.8)
-		for row in range(4):
-			plaque.draw_rect(Rect2(marker + Vector2(row - 3, row), Vector2(7 - row * 2, 1)), Color("#71452f"))
 	if portrait.visible:
 		plaque.draw_rect(Rect2(w - 2, h - 20, 7, 5), ink)
 		plaque.draw_rect(Rect2(w - 1, h - 19, 6, 2), Color("#b17b50"))
@@ -337,7 +342,7 @@ func show_choices() -> void:
 		item.add_theme_font_override("font", typeface)
 		item.add_theme_font_size_override("font_size", BODY_SIZE)
 		item.add_theme_color_override("font_color", Color("#402932"))
-		item.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		item.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		item.scale = Vector2(0.5, 0.5)
 		item.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		item.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
