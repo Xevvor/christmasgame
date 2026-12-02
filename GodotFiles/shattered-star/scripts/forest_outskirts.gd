@@ -1,9 +1,17 @@
 extends "res://scripts/winter_crossing.gd"
 
-const TRAIL := [Vector2(0, 207), Vector2(92, 207), Vector2(175, 177),
-	Vector2(252, 205), Vector2(330, 247), Vector2(411, 227),
-	Vector2(480, 179), Vector2(560, 146), Vector2(640, 131)]
+const MAIN := [Vector2(0,207), Vector2(76,207), Vector2(128,192), Vector2(203,238),
+	Vector2(270,251), Vector2(329,232), Vector2(384,205), Vector2(426,192),
+	Vector2(464,211), Vector2(507,188), Vector2(545,137), Vector2(631,125)]
+const BYPASS := [Vector2(118,193), Vector2(151,158), Vector2(195,135), Vector2(239,145),
+	Vector2(278,173), Vector2(317,193), Vector2(363,213)]
 const DeepSnow := preload("res://scripts/deep_snow.gd")
+const OLD_SPRUCE := preload("res://art/cartoon/forest/old-spruce.png")
+const LOG := preload("res://art/cartoon/forest/fallen-log.png")
+const STONE := preload("res://art/cartoon/forest/root-stone.png")
+const BANK := preload("res://art/cartoon/forest/drift-bank.png")
+const RIDGE := preload("res://art/cartoon/forest/drift-ridge.png")
+const HOLLOW := preload("res://art/cartoon/forest/drift-hollow.png")
 
 func _init() -> void:
 	area_title = "Labanoro girios pakraštys"
@@ -12,9 +20,10 @@ func _init() -> void:
 	destination = "res://winter_crossing.tscn"
 	destination_entrance = &"east"
 	waymarks = {
-		Vector2(75, 181): "Į vakarus – Žiemos kryžkelė",
-		Vector2(422, 187): "Senoji eglė · laikykis tako pakraščio",
-		Vector2(553, 170): "Į užburtą eglių mišką – takas užverstas",
+		Vector2(71, 186): "Į vakarus – Žiemos kryžkelė",
+		Vector2(128, 180): "Šiauriniu taku galima apeiti pusnis",
+		Vector2(382, 207): "Senoji eglė",
+		Vector2(554, 159): "Į užburtą eglių mišką – taką užtvėrė išvirtę medžiai",
 	}
 
 func populate() -> void:
@@ -25,56 +34,63 @@ func populate() -> void:
 			var mask := 0
 			for corner in range(4):
 				var sample := Vector2(cell + Vector2i(corner % 2, corner >> 1)) * 16
-				if absf(sample.y - trail_height(sample.x)) < 22.0:
+				if is_trail(sample):
 					mask |= 1 << corner
 			ground.set_cell(cell, 0, Vector2i(mask, posmod(hash(cell), 4)))
 	var woods := [
-		Vector2(31,144),Vector2(63,148),Vector2(90,133),Vector2(49,104),Vector2(104,102),
-		Vector2(133,118),Vector2(170,116),Vector2(209,112),Vector2(242,130),Vector2(273,119),
-		Vector2(300,160),Vector2(330,146),Vector2(351,173),Vector2(382,142),Vector2(408,158),
-		Vector2(439,134),Vector2(478,126),Vector2(513,93),Vector2(552,86),Vector2(605,82),
-		Vector2(41,271),Vector2(64,294),Vector2(104,281),Vector2(136,244),Vector2(165,250),
-		Vector2(191,271),Vector2(226,297),Vector2(260,326),Vector2(295,313),Vector2(326,330),
-		Vector2(360,315),Vector2(391,289),Vector2(437,280),Vector2(456,254),Vector2(504,253),
-		Vector2(538,221),Vector2(565,235),Vector2(593,201),Vector2(609,227)]
+		Vector2(18,98),Vector2(38,113),Vector2(62,99),Vector2(73,122),Vector2(101,90),Vector2(109,120),
+		Vector2(134,94),Vector2(154,109),Vector2(168,72),Vector2(199,87),Vector2(218,76),Vector2(234,99),
+		Vector2(260,97),Vector2(285,115),Vector2(299,101),Vector2(318,132),Vector2(332,119),Vector2(352,143),
+		Vector2(379,113),Vector2(414,105),Vector2(434,131),Vector2(455,142),Vector2(477,122),Vector2(500,97),
+		Vector2(522,85),Vector2(546,73),Vector2(571,87),Vector2(599,74),Vector2(624,95),
+		Vector2(18,273),Vector2(45,253),Vector2(61,282),Vector2(78,313),Vector2(104,264),Vector2(117,287),
+		Vector2(130,256),Vector2(149,299),Vector2(172,287),Vector2(183,314),Vector2(204,292),Vector2(223,315),
+		Vector2(250,300),Vector2(270,326),Vector2(289,306),Vector2(309,328),Vector2(332,290),Vector2(355,304),
+		Vector2(379,273),Vector2(398,301),Vector2(412,262),Vector2(438,267),Vector2(455,293),Vector2(479,253),
+		Vector2(502,269),Vector2(524,230),Vector2(552,242),Vector2(570,211),Vector2(601,227),Vector2(620,201),
+		Vector2(196,187),Vector2(222,198),Vector2(247,192),Vector2(275,219),Vector2(314,164)]
 	for i in range(woods.size()):
 		var tree := WindTree.new()
 		tree.name = "Spruce%d" % i
 		tree.position = woods[i]
 		tree.phase = i * 0.77
-		if tree.position == Vector2(408, 158):
-			tree.scale = Vector2.ONE * 1.23
-		tree.plant(PINES[1])
+		tree.scale = Vector2.ONE * (0.78 if i % 5 == 0 else 1.0)
+		tree.plant(PINES[0 if i % 4 == 0 else 1])
 		add_ground_detail(tree, 8)
 		world.add_child(tree)
-	for point in [Vector2(69,233),Vector2(152,157),Vector2(250,238),Vector2(392,199),Vector2(481,209),Vector2(550,115)]:
-		place_prop(LANTERN, point, 4)
-	for point in [Vector2(117,238),Vector2(209,157),Vector2(279,185),Vector2(326,285),Vector2(404,261),Vector2(508,112),Vector2(590,172)]:
+	place_prop(LANTERN, Vector2(49, 228), 4)
+	place_prop(SIGN, Vector2(71, 186), 4)
+	place_prop(SIGN, Vector2(127, 174), 4)
+	place_prop(SIGN, Vector2(554, 159), 4)
+	place_prop(OLD_SPRUCE, Vector2(398, 169), 13)
+	for point in [Vector2(108,235),Vector2(231,260),Vector2(288,270),Vector2(473,226),Vector2(584,126),Vector2(604,148)]:
+		place_prop(LOG, point, 0)
+		barrier(point + Vector2(0,-6), Vector2(39, 9))
+	for point in [Vector2(159,222),Vector2(176,164),Vector2(263,200),Vector2(354,246),Vector2(375,170),Vector2(423,179),Vector2(438,168),Vector2(522,155),Vector2(567,148)]:
+		place_prop(STONE, point, 5)
+	for point in [Vector2(27,240),Vector2(99,171),Vector2(170,268),Vector2(206,161),Vector2(321,270),Vector2(488,167),Vector2(551,102)]:
 		place_prop(SHRUB, point, 0)
-	for point in [Vector2(415,194),Vector2(422,187),Vector2(428,194),Vector2(433,198)]:
-		place_prop(ROCK, point, 4)
-	place_prop(SIGN, Vector2(75, 181), 4)
-	place_prop(SIGN, Vector2(553, 170), 4)
-	for point in [Vector2(584,121),Vector2(585,130),Vector2(586,140),Vector2(587,150),Vector2(588,160)]:
-		place_prop(STUMP, point, 4)
-	barrier(Vector2(586, 140), Vector2(12, 42))
-	add_drift(Vector2(143, 191), Vector2i(32, 18))
-	add_drift(Vector2(272, 217), Vector2i(34, 20))
-	add_drift(Vector2(298, 230), Vector2i(27, 16))
-	add_drift(Vector2(469, 189), Vector2i(39, 19))
+	barrier(Vector2(598, 133), Vector2(44, 32))
+	add_drift(Vector2(163, 211), HOLLOW)
+	add_drift(Vector2(223, 239), BANK)
+	add_drift(Vector2(266, 247), RIDGE)
+	add_drift(Vector2(469, 204), HOLLOW)
 	build_player()
 
-func add_drift(point: Vector2, dimensions: Vector2i) -> void:
+func add_drift(point: Vector2, art: Texture2D) -> void:
 	var patch := DeepSnow.new()
 	patch.position = point
-	patch.radius = dimensions
+	patch.artwork = art
 	add_child(patch)
 	snowdrifts.append(patch)
 
-func trail_height(x: float) -> float:
-	for index in range(1, TRAIL.size()):
-		var start: Vector2 = TRAIL[index - 1]
-		var finish: Vector2 = TRAIL[index]
-		if x <= finish.x:
-			return lerpf(start.y, finish.y, inverse_lerp(start.x, finish.x, x))
-	return TRAIL[-1].y
+func is_trail(point: Vector2) -> bool:
+	var clearing := (point - Vector2(399, 203)) / Vector2(55, 37)
+	return clearing.length_squared() < 1.0 or near_path(point, MAIN, 16.0) or near_path(point, BYPASS, 11.0)
+
+func near_path(point: Vector2, path: Array, width: float) -> bool:
+	for i in range(1, path.size()):
+		var edge := Geometry2D.get_closest_point_to_segment(point, path[i - 1], path[i])
+		if point.distance_squared_to(edge) < width * width:
+			return true
+	return false
