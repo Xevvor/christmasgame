@@ -1,5 +1,7 @@
 extends Node2D
 
+signal travel_requested(destination: String, entrance: StringName)
+
 const Player := preload("res://scripts/player.gd")
 const Villager := preload("res://scripts/villager.gd")
 const WindTree := preload("res://scripts/wind_tree.gd")
@@ -36,6 +38,14 @@ var dialogue: DialoguePlaque
 var controls_card: PanelContainer
 var help_hint: Label
 var help_tween: Tween
+var incoming_player: Player
+var entrance := &"start"
+var transitioning := false
+var area_title := "Žiemos kryžkelė"
+var entrances := {&"start": Vector2(194, 205), &"east": Vector2(604, 207)}
+var exit_rect := Rect2(620, 189, 20, 39)
+var destination := "res://forest_outskirts.tscn"
+var destination_entrance := &"west"
 
 func _ready() -> void:
 	ground.z_index = -2
@@ -47,10 +57,7 @@ func _ready() -> void:
 	build_interface()
 
 func populate() -> void:
-	barrier(Vector2(-4, 192), Vector2(16, 384))
-	barrier(Vector2(644, 192), Vector2(16, 384))
-	barrier(Vector2(320, -4), Vector2(640, 16))
-	barrier(Vector2(320, 388), Vector2(640, 16))
+	build_boundaries()
 	var trees := [
 		Vector2(24, 136), Vector2(47, 118), Vector2(70, 127), Vector2(82, 105),
 		Vector2(100, 134), Vector2(79, 156), Vector2(119, 111), Vector2(42, 94),
@@ -100,9 +107,27 @@ func populate() -> void:
 	elin.expressions = [&"happy", &"neutral"]
 	mika.portrait = preload("res://art/dialogue/mika-portrait.png")
 	mika.expressions = [&"neutral", &"concerned"]
+	build_player()
+
+func build_boundaries() -> void:
+	barrier(Vector2(-4, 192), Vector2(16, 384))
+	barrier(Vector2(644, 192), Vector2(16, 384))
+	barrier(Vector2(320, -4), Vector2(640, 16))
+	barrier(Vector2(320, 388), Vector2(640, 16))
+
+func build_player() -> void:
+	if incoming_player != null:
+		player = incoming_player
+		player.reparent(world, false)
+		player.position = entrances[entrance]
+		player.velocity = Vector2.ZERO
+		player.update_facing(Vector2.LEFT if entrance == &"east" else Vector2.RIGHT)
+		player.animate(Vector2.ZERO)
+		player.get_node("FollowCamera").force_update_scroll()
+		return
 	player = Player.new()
 	player.name = "Player"
-	player.position = Vector2(194, 205)
+	player.position = entrances[entrance]
 	player.dress(PLAYER_ART, PLAYER_DIAGONALS, 11.0)
 	add_ground_detail(player, 5)
 	world.add_child(player)
@@ -176,7 +201,7 @@ func build_interface() -> void:
 	var controls := VBoxContainer.new()
 	controls.add_theme_constant_override("separation", 2)
 	controls_card.add_child(controls)
-	controls.add_child(label("WINTER CROSSING", 11, Color("#ffd365")))
+	controls.add_child(label(area_title, 11, Color("#ffd365")))
 	controls.add_child(label("WASD / arrows  Move     E / Space  Talk", 9))
 	controls.add_child(label("Esc  Close dialogue     F11  Fullscreen", 9))
 	show_controls()
@@ -241,6 +266,8 @@ func nearest_villager() -> Villager:
 	return result
 
 func _process(delta: float) -> void:
+	if transitioning:
+		return
 	reopen_delay = maxf(0.0, reopen_delay - delta)
 	if speaker != null:
 		if player.global_position.distance_to(speaker.global_position) > LEAVE_DISTANCE:
@@ -257,6 +284,8 @@ func _process(delta: float) -> void:
 		prompt.position = (point + Vector2(-width / 2.0, -46)).round()
 
 func _input(event: InputEvent) -> void:
+	if transitioning:
+		return
 	if speaker == null and event is InputEventKey and event.physical_keycode == KEY_F1 and event.pressed and not event.echo:
 		show_controls()
 	if event.is_action_pressed("fullscreen") and not event.is_echo():
@@ -290,3 +319,20 @@ func end_dialogue() -> void:
 	reopen_delay = 0.18
 	dialogue.dismiss()
 	help_hint.visible = not controls_card.visible
+
+func _physics_process(_delta: float) -> void:
+	if not transitioning and not destination.is_empty() and exit_rect.has_point(player.position):
+		travel_requested.emit(destination, destination_entrance)
+
+func prepare_departure() -> void:
+	transitioning = true
+	if speaker != null:
+		end_dialogue()
+	dialogue.hide()
+	prompt.hide()
+	player.input_locked = true
+	player.velocity = Vector2.ZERO
+
+func _exit_tree() -> void:
+	if is_instance_valid(dialogue) and dialogue.get_parent() != self:
+		dialogue.queue_free()
