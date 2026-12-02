@@ -252,9 +252,13 @@ func fit_choices(origin: Vector2, footprint: Vector2, foot: Vector2, camera: Tra
 		people.append(camera * listener.global_position)
 	var best := origin
 	var best_cost := INF
-	for candidate in [origin, Vector2(foot.x - text_width - 17, origin.y),
+	var candidates := [origin, Vector2(foot.x - text_width - 17, origin.y),
 			Vector2(foot.x + 17, origin.y), Vector2(view.position.x + 3, origin.y),
-			Vector2(view.end.x - footprint.x - 3, origin.y)]:
+			Vector2(view.end.x - footprint.x - 3, origin.y)]
+	for person in people:
+		candidates.append(Vector2(person.x - footprint.x - 11.0, origin.y))
+		candidates.append(Vector2(person.x - text_width - 11.0, origin.y))
+	for candidate in candidates:
 		var point: Vector2 = candidate.clamp(view.position + Vector2(3, 3), view.end - footprint - Vector2(3, 11)).round()
 		var cost := point.distance_to(origin) * 0.25
 		for person in people:
