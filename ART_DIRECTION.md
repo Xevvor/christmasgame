@@ -31,3 +31,11 @@ Rūta vilki melsvą paltą, slyvų atspalvio kepurę ir koralų spalvos šaliką
 Dangaus žurnalo apvadą sudaro nevienodas audinio kraštas, žvaigždynų gijos ir žalvario ornamentai. Dvylikos šukių lūžiai išpiešti atskirai ir turi tamsią bei auksinę būsenas. Pranešimo juostelė kartoja žurnalo spalvas. Pasaulio šukės piešinį papildo švelni aureolė ir aukštyn kylančios nevienodos kibirkštys.
 
 Piešinius atkuria `prepare-town.py`, `prepare-ruta.py` ir `prepare-celestial-art.py`. Jie naudoja „Pillow“ ir peržiūros mastelio nekeičia. Žr. [atkūrimo pastabas](agent-tools/cartoon/GENERATION.md).
+
+## Pastatų orientacija ir stogai
+
+Išorinius pavyzdžius nagrinėjame dėl konstrukcijos, perspektyvos ir aplinkos komponavimo. Žibintų miestelio pastatų planai, fasadai, stogai ir detalės kuriami savarankiškai pagal žaidimo paletę, vaizdo kampą ir pikselių mastelį. Šiaurėje matyti į aikštę atsukti fasadai. Pietuose matyti namų galinės sienos, o takai siekia šiaurinę jų pusę.
+
+Stogo skardų arba lentelių eilės ir sniego kraštas projektuojami į tą pačią plokštumą. Kaminai ir karnizai padeda perskaityti šlaito kryptį. Trobelė turi nedidelį vainiką, dviaukštis namas – matomą sijų konstrukciją, salė – stogo antstatą ir įėjimo stogelį su girlianda, dirbtuvės – žemą priestatą ir malkų kiemą. Šešėliai ant sniego derinami prie pamatų, o kliūtys tvirtinamos prie pastatų pagrindo.
+
+Šventinės eglės trijų sekundžių ciklas turi dvylika pozų su skirtinga šakų judėjimo faze. Sniegas ir žaisliukai juda kartu su šakomis. Kamieno pagrindas išlieka stabilus. Slyvų spalvos žurnalas ir radinio juostelė naudoja sendinto žalvario kraštus ir šviesų pergamento atspalvį.

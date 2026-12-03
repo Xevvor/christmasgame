@@ -1,6 +1,6 @@
 # Shattered Star · Sudužusi žvaigždė
 
-**v0.0.10** – kalėdinio nuotykių žaidimo pradžia, kuriama konkursui „TECHIN Kalėdų vibe coding 2026“.
+**v0.0.11** – kalėdinio nuotykių žaidimo pradžia, kuriama konkursui „TECHIN Kalėdų vibe coding 2026“.
 
 Grinčas sudaužė Kelrodę žvaigždę į dvylika šukių. Pradėk Žibintų miestelyje: išklausyk Rūtos pasakojimą aikštėje, pasirink „Priimti šukę“ ir keliauk į rytus per Žiemos kryžkelę link Labanoro girios pakraščio.
 

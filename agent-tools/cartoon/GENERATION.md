@@ -24,3 +24,14 @@ godot --headless --path GodotFiles/shattered-star --import
 
 Skriptai atkuria originalias PNG celes iš pikselių paletių ir kontūrų aprašų. Žurnalo šukių celės 88 × 96, keturi stulpeliai. Eilės 0–2 skirtos šešėliams, eilės 3–5 – auksui. Numeruojama iš kairės į dešinę. Celių tvarka siejama su šukių tapatybėmis. DI naudotas programavimui, piešinių rengimui ir patikroms.
 
+## Miestelio architektūra ir paletės
+
+Paleiskite `python agent-tools/cartoon/prepare-town-buildings.py`, kad atkurtumėte abiejų trobelės krypčių, dviaukščio namo, salės ir dirbtuvių PNG. `prepare-town.py` atkuria žemę, tvoras, žibintų šviesą ir dvylikos pozų eglę. Dangaus žurnalo slyvų paletę atkuria `prepare-celestial-art.py`. Pasirenkama `--winter-study <vietinis-katalogas>` išveda tik mėlynos paletės palyginimo rėmelį ir juostelę į pasirinktą katalogą. Žaidime naudojama viena patvirtinta paletė.
+
+Su „Godot“ galima patikrinti dialogo matmenis ir skyrybą iš saugyklos šaknies:
+
+```powershell
+godot --headless --path GodotFiles/shattered-star --script "$PWD/agent-tools/cartoon/check-dialogue.gd"
+```
+
+DI padėjo rengti originalius pikselinius piešinius, programinį kodą ir patikras. Architektūros pavyzdžiai naudoti tik analizei.

@@ -1,3 +1,10 @@
+## v0.0.11 · Aplinkos ir dialogo patikra
+
+- „Godot 4.7.2“ miestelio, kryžkelės ir girios eiga patikrinta 1920 × 1080 viso ekrano režimu ir 768 × 432 lange. Peržiūrėti šiauriniai fasadai, pietinės galinės sienos, užstojimas prie stogo ir slyvų bei mėlynos spalvų palyginimas abiejose aplinkose.
+- Patikrinta eglės dvylika pozų. Kinta visų lajos aukščių kontūrai. Kamieno atramos pikseliai išlieka tie patys, o kiekviena poza turi vientisą siluetą.
+- Patikrinti visų kalbančių veikėjų sakinių matmenys. Patikrintos santrumpos, lietuviškos kabutės, daugtaškiai bei pastraipų lūžiai. Žaidime atverti Rūtos, Elės ir Miko pokalbiai, išbandyti pirmos šukės patvirtinimas, atšaukimas ir abi šukės.
+- Patikrinti Tab, Esc, F1, medinės nuorodos, „Klampios pusnys“ ir žurnalo 0/12, 1/12, 2/12, ne eilės tvarka surinkta ir užbaigta 12/12 būsenos. DI naudotas originaliems aplinkos piešiniams, kodo rengimui ir patikroms. Garso kokybė klausantis nevertinta.
+
 ## v0.0.10 · Miestelio, pasakojimo ir šukių patikra
 
 - Su „Godot 4.7.2“ išbandytas paleidimas Žibintų miestelyje, 1920 × 1080 viso ekrano vaizdas ir 768 × 432 langas. Patikrinti priėjimai prie trobelės, jos sienų kliūtis, rytinis kelias, grįžimas ir žaidimo eigos išlaikymas. Žibintų, stogų ir tvorų išdėstymas peržiūrėtas žaidimo vaizde.

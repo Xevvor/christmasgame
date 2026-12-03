@@ -25,3 +25,9 @@ Miestelis ir Rūta yra originalūs „Shattered Star“ papildymai. Prie miestel
 Oficialioje istorijoje Kelrodė žvaigždė užgęsta gruodžio 23-iosios naktį virš Senelio dirbtuvių, o elniai netenka kelrodžio. Grinčo žemėlapis ir raštelis nustato dvylikos šukių tikslą iki Kūčių vidurnakčio. Laikmatis žaidime nenaudojamas. Penkiasdešimties metų senumo mįslė ir Grinčo motyvai lieka atviri. Aikštės eglės viršūnėje yra paprastas papuošalas.
 
 Žvaigždės žurnalo atlase kiekviena celė atitinka pastovų šukės numerį (0–11). Trys eilės rodo trūkstamas šukes, tolesnės trys – auksines. Žaidime šiuo metu gaunamos 0 (Rūtos dovana) ir 1 (už Senosios eglės). Kiti numeriai rezervuoti būsimam turiniui.
+
+## Dialogo puslapiai
+
+Sakiniai grupuojami pagal „Godot TextParagraph“ apskaičiuotas eilutes. Į vieną puslapį telpa iki trijų eilučių. Puslapiai paveldi pradinės pastraipos portreto išraišką. Kai visas kitas sakinys netelpa, jis perkeliamas į kitą puslapį. Aiškūs pastraipų lūžiai išlaikomi. Santrumpos ir minčių tęsiniai po daugtaškio atpažįstami prieš matuojant eilutes. Per ilgas sakinys sukelia perspėjimą ir padalijamas į skaitomas eilutes, kad visas tekstas liktų pasiekiamas. Kuriant dialogą, tokį sakinį reikia perrašyti į kelis natūralius sakinius.
+
+Rūtos dovaną tebeįjungia tik paskutinis pasirinkimas. Elės paaiškinimas apie raštelį išlaiko atvirą klausimą, ką Kalėdų Senelis padarė prieš penkiasdešimt metų.

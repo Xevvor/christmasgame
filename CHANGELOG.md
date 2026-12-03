@@ -1,5 +1,12 @@
 # Pakeitimų žurnalas
 
+## v0.0.11 · Miestelio stogai, žiemos vėjas ir dialogai
+
+- Miestelio pastatai perpiešti pagal jų paskirtį ir orientaciją. Pietinių pastatų įėjimai yra aikštės pusėje. Stogų sniegas seka šlaitus, o pamatų šešėliai ir takai susieja pastatus su aplinka.
+- Šventinės eglės dvylika pozų judina lają nuo viršaus iki apatinių šakų. Kamienas ir kliūtis išlieka vietoje.
+- Dialogo puslapiai talpina pilnus sakinius pagal pamatuotą eilučių plotį. Rūtos dovana ir dialogų pasirinkimai veikia kaip anksčiau.
+- Tab žurnalas ir radinio juostelė priderinti prie šiltų slyvų, žalvario ir pergamento atspalvių.
+
 ## v0.0.10 · Miestelio apdaila ir dangaus žurnalas
 
 - Žibintų miestelyje perpiešti keturi pastatų tipai su šoniniais fasadais, stogų sniego sluoksniais ir šešėliais. Aikštę su prieigomis jungia vingiuoti takai, tvoros žymi sklypus, žibintai nukreipti į gatvę, o šventinės eglės laja lengvai juda.
