@@ -47,7 +47,7 @@ func _input(event: InputEvent) -> void:
 		journal_previous_lock = area.player.input_locked
 		area.journal_open = true
 		area.player.input_locked = true
-		journal.show()
+		journal.open()
 		get_viewport().set_input_as_handled()
 
 
