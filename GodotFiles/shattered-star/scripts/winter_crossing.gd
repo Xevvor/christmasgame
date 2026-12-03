@@ -235,7 +235,7 @@ func build_interface() -> void:
 
 	controls_card = PanelContainer.new()
 	controls_card.name = "Controls"
-	controls_card.position = Vector2(8, 24)
+	controls_card.position = Vector2(8, 26)
 	controls_card.add_theme_stylebox_override("panel", panel_style())
 	hud.add_child(controls_card)
 	var controls := VBoxContainer.new()
@@ -264,7 +264,7 @@ func build_interface() -> void:
 	var overlay: Node = get_viewport().get_meta(&"dialogue_overlay", self)
 	overlay.add_child(dialogue)
 	if overlay != self:
-		dialogue.top_margin = 21.0
+		dialogue.top_margin = 25.0
 
 func label(value: String, size: int, color := Color("#fff0d6")) -> Label:
 	var item := Label.new()

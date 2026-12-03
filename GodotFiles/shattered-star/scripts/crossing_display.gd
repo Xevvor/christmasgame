@@ -1,10 +1,10 @@
 extends Node
 
-const AreaPlaque := preload("res://scripts/area_plaque.gd")
+const AreaScroll := preload("res://scripts/area_scroll.gd")
 
 @onready var viewport: SubViewport = $WorldDisplay/WorldViewport
 @onready var area: Node2D = $WorldDisplay/WorldViewport/WinterCrossing
-var plaque := AreaPlaque.new()
+var scroll := AreaScroll.new()
 var fade := ColorRect.new()
 var changing := false
 
@@ -18,10 +18,10 @@ func _ready() -> void:
 	fade.modulate.a = 0.0
 	fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	$WorldFade.add_child(fade)
-	plaque.name = "AreaPlaque"
-	plaque.position = Vector2((384 - AreaPlaque.WIDTH) / 2.0, 3)
-	$DialogueOverlay.add_child(plaque)
-	plaque.caption.text = area.area_title
+	scroll.name = "AreaScroll"
+	scroll.position = Vector2(192, 3)
+	$DialogueOverlay.add_child(scroll)
+	scroll.set_area_title(area.area_title)
 
 func travel(destination: String, entrance: StringName) -> void:
 	if changing:
@@ -33,7 +33,7 @@ func travel(destination: String, entrance: StringName) -> void:
 	area.prepare_departure()
 	var departure := create_tween().set_parallel()
 	departure.tween_property(fade, "modulate:a", 1.0, 0.18)
-	departure.tween_property(plaque.caption, "modulate:a", 0.0, 0.15)
+	departure.tween_property(scroll, "openness", 0.0, 0.17).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	await departure.finished
 	var old := area
 	area = scene.instantiate()
@@ -43,10 +43,10 @@ func travel(destination: String, entrance: StringName) -> void:
 	viewport.add_child(area)
 	area.travel_requested.connect(travel)
 	old.queue_free()
-	plaque.caption.text = area.area_title
+	scroll.set_area_title(area.area_title)
 	var arrival := create_tween().set_parallel()
 	arrival.tween_property(fade, "modulate:a", 0.0, 0.20)
-	arrival.tween_property(plaque.caption, "modulate:a", 1.0, 0.18)
+	arrival.tween_property(scroll, "openness", 1.0, 0.19).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	await arrival.finished
 	area.transitioning = false
 	area.player.input_locked = false
