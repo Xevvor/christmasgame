@@ -19,6 +19,7 @@ const CLOSE_TIME := 0.12
 var anchor: Node2D
 var listener: Node2D
 var world_view: Viewport
+var top_margin := 3.0
 var plaque := Node2D.new()
 var portrait := Portrait.new()
 var title := Label.new()
@@ -240,7 +241,7 @@ func place_plaque() -> void:
 	var foot := camera_transform * anchor.global_position
 	var footprint := extent + Vector2(0, choice_height + 4.0 if choice_panel.visible else 0.0)
 	var desired := foot - Vector2(footprint.x * 0.5, footprint.y + 37.0 - 4.0 * (1.0 - lift))
-	var top_left := desired.clamp(view.position + Vector2(3, 3), view.end - footprint - Vector2(3, 11)).round()
+	var top_left := desired.clamp(view.position + Vector2(3, top_margin), view.end - footprint - Vector2(3, 11)).round()
 	if choice_panel.visible:
 		top_left = fit_choices(top_left, footprint, foot, camera_transform, view)
 		speaker_side = 1 if foot.x >= top_left.x + text_width * 0.5 else -1
@@ -272,7 +273,7 @@ func fit_choices(origin: Vector2, footprint: Vector2, foot: Vector2, camera: Tra
 		candidates.append(Vector2(person.x - footprint.x - 11.0, origin.y))
 		candidates.append(Vector2(person.x - text_width - 11.0, origin.y))
 	for candidate in candidates:
-		var point: Vector2 = candidate.clamp(view.position + Vector2(3, 3), view.end - footprint - Vector2(3, 11)).round()
+		var point: Vector2 = candidate.clamp(view.position + Vector2(3, top_margin), view.end - footprint - Vector2(3, 11)).round()
 		var cost := point.distance_to(origin) * 0.25
 		for person in people:
 			var actor_rect := Rect2(person + Vector2(-9, -31), Vector2(18, 33))

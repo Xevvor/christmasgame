@@ -227,20 +227,19 @@ func build_interface() -> void:
 
 	controls_card = PanelContainer.new()
 	controls_card.name = "Controls"
-	controls_card.position = Vector2(8, 8)
+	controls_card.position = Vector2(8, 24)
 	controls_card.add_theme_stylebox_override("panel", panel_style())
 	hud.add_child(controls_card)
 	var controls := VBoxContainer.new()
 	controls.add_theme_constant_override("separation", 2)
 	controls_card.add_child(controls)
-	controls.add_child(label(area_title, 11, Color("#ffd365")))
+	controls.add_child(label("Valdymas", 11, Color("#ffd365")))
 	for line in Text.CONTROLS:
 		controls.add_child(label(line, 9))
 	if entrance == &"start":
 		show_controls()
 	else:
 		controls_card.hide()
-		show_area_title()
 
 	add_child(prompt)
 	hud.add_child(sign_hint)
@@ -256,6 +255,8 @@ func build_interface() -> void:
 	dialogue.listener = player
 	var overlay: Node = get_viewport().get_meta(&"dialogue_overlay", self)
 	overlay.add_child(dialogue)
+	if overlay != self:
+		dialogue.top_margin = 21.0
 
 func label(value: String, size: int, color := Color("#fff0d6")) -> Label:
 	var item := Label.new()
@@ -263,17 +264,6 @@ func label(value: String, size: int, color := Color("#fff0d6")) -> Label:
 	Typography.apply(item, size)
 	item.add_theme_color_override("font_color", color)
 	return item
-
-func show_area_title() -> void:
-	var title := label(area_title, 12, Color("#ffe4a0"))
-	title.position = Vector2(9, 8)
-	title.add_theme_color_override("font_outline_color", Color("#25264d"))
-	title.add_theme_constant_override("outline_size", 5)
-	hud.add_child(title)
-	var tween := create_tween()
-	tween.tween_interval(2.2)
-	tween.tween_property(title, "modulate:a", 0.0, 0.4)
-	tween.tween_callback(title.queue_free)
 
 func panel_style() -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
@@ -453,6 +443,7 @@ func prepare_departure() -> void:
 	sign_reader.reset()
 	sign_hint.hide()
 	prompt.hide()
+	hud.hide()
 	player.input_locked = true
 	player.velocity = Vector2.ZERO
 

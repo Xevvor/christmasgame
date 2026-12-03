@@ -18,5 +18,8 @@ snap_2d_transforms_to_pixel = true
 
 [node name="WinterCrossing" parent="WorldDisplay/WorldViewport" instance=ExtResource("2")]
 
+[node name="WorldFade" type="CanvasLayer" parent="."]
+layer = 4
+
 [node name="DialogueOverlay" type="CanvasLayer" parent="."]
 layer = 5
