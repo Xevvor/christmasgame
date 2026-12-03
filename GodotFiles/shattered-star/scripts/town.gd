@@ -5,11 +5,12 @@ const WORKSHOP := preload("res://art/cartoon/town/workshop.png")
 const CABIN := preload("res://art/cartoon/town/cabin.png")
 const LODGE := preload("res://art/cartoon/town/lodge.png")
 const FESTIVE_SPRUCE := preload("res://art/cartoon/town/festive-spruce.png")
+const FIREWOOD := preload("res://art/cartoon/forest/fallen-log.png")
 const FENCE := preload("res://art/cartoon/town/fence.png")
 
 func _init() -> void:
 	area_title = "Žibintų miestelis"
-	entrances = {&"start": Vector2(231, 220), &"east": Vector2(604, 207)}
+	entrances = {&"start": Vector2(231, 184), &"east": Vector2(604, 207)}
 	exit_rect = Rect2(620, 189, 20, 39)
 	destination = "res://winter_crossing.tscn"
 	destination_entrance = &"west"
@@ -22,12 +23,14 @@ func populate() -> void:
 	floor_sprite.z_index = -2
 	add_child(floor_sprite)
 
-	cabin(WORKSHOP, Vector2(244, 139))
-	cabin(CABIN, Vector2(115, 149))
-	cabin(LODGE, Vector2(359, 149))
+	cabin(WORKSHOP, Vector2(244, 171))
+	cabin(CABIN, Vector2(115, 174))
+	cabin(LODGE, Vector2(359, 174))
 	cabin(CABIN, Vector2(254, 311))
 	cabin(LODGE, Vector2(383, 305))
 	place_prop(FESTIVE_SPRUCE, Vector2(274, 210), 11)
+	var wood := place_prop(FIREWOOD, Vector2(286, 286), 0)
+	wood.scale = Vector2(0.55, 0.55)
 	for point in [Vector2(70, 164), Vector2(153, 162), Vector2(408, 159), Vector2(324, 302)]:
 		place_prop(FENCE, point, 0)
 		barrier(point, Vector2(43, 5))
@@ -50,7 +53,7 @@ func populate() -> void:
 			Vector2(406, 242), Vector2(550, 213), Vector2(590, 181)]:
 		place_prop(SHRUB, point, 0)
 
-	var mentor := add_villager("Rūta", ELIN_ART, ELIN_DIAGONALS, Vector2(228, 194), 0.86,
+	var mentor := add_villager("Rūta", ELIN_ART, ELIN_DIAGONALS, Vector2(225, 203), 0.86,
 		["Grinčas sudaužė Kelrodę žvaigždę į dvylika šukių. Be jos Kalėdų Senelio elniai pasiklys.",
 		"Surask visas šukes iki Kūčių vidurnakčio. Apšviestas kelias į rytus veda į Žiemos kryžkelę."])
 	mentor.branches = {

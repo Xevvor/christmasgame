@@ -106,8 +106,8 @@ func uses_woodland_air() -> bool:
 	return false
 
 func populate() -> void:
-	entrances[&"west"] = Vector2(31, 166)
-	secondary_exits.append({"rect": Rect2(0, 149, 18, 38), "scene": "res://town.tscn", "entrance": &"east"})
+	entrances[&"west"] = Vector2(31, 176)
+	secondary_exits.append({"rect": Rect2(0, 155, 18, 38), "scene": "res://town.tscn", "entrance": &"east"})
 	build_boundaries()
 	var trees := [
 		Vector2(24, 136), Vector2(47, 118), Vector2(70, 127), Vector2(82, 105),
