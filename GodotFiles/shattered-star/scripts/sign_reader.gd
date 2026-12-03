@@ -12,8 +12,6 @@ var shade := ColorRect.new()
 var board := Sprite2D.new()
 var title := Label.new()
 var detail := Label.new()
-var title_lip := Label.new()
-var detail_lip := Label.new()
 var hint := Label.new()
 var voice := AudioStreamPlayer.new()
 var animation: Tween
@@ -28,11 +26,16 @@ func _ready() -> void:
 	board.centered = false
 	board.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	add_child(board)
-	setup_label(title_lip, 12, 24.5, Color("#ddb182"))
-	setup_label(detail_lip, 9, 40.5, Color("#cc9c70"))
-	setup_label(title, 12, 24.0, Color("#291918"))
-	setup_label(detail, 9, 40.0, Color("#311d19"))
+	setup_label(title, 14, 24.0, Color("#281714"))
+	setup_label(detail, 10, 40.0, Color("#351f19"))
 	setup_label(hint, 9, 101.0, Color("#fff0cc"))
+	var carving := FontVariation.new()
+	carving.base_font = Typography.raster()
+	carving.variation_opentype = {TextServer.name_to_tag("wght"): 650}
+	title.add_theme_font_override("font", carving)
+	title.add_theme_color_override("font_shadow_color", Color("#d8a97485"))
+	title.add_theme_constant_override("shadow_offset_x", 0)
+	title.add_theme_constant_override("shadow_offset_y", 1)
 	hint.text = "%s / Esc – užverti" % Keycap.binding()
 	hint.add_theme_color_override("font_outline_color", Color("#56352e"))
 	hint.add_theme_constant_override("outline_size", 2)
@@ -43,8 +46,8 @@ func _ready() -> void:
 
 func setup_label(label: Label, pixels: int, y: float, color: Color) -> void:
 	Typography.apply(label, pixels)
-	label.position = Vector2(22, y)
-	label.size.x = 158
+	label.position = Vector2(30, y)
+	label.size.x = 146
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	label.add_theme_color_override("font_color", color)
@@ -56,13 +59,14 @@ func read_sign(signpost: Dictionary) -> void:
 	board.texture = signpost.art
 	title.text = signpost.text
 	detail.text = signpost.detail
-	title_lip.text = title.text
-	detail_lip.text = detail.text
-	var shift := 8 if signpost.direction == -1 else (-5 if signpost.direction == 1 else 0)
-	title.position.x = 22 + shift
-	detail.position.x = 22 + shift
-	title_lip.position.x = title.position.x + 0.5
-	detail_lip.position.x = detail.position.x + 0.5
+	var shift := 5 if signpost.direction == -1 else (-5 if signpost.direction == 1 else 3)
+	var face := title.get_theme_font("font")
+	var pixels := 14
+	while pixels > 11 and face.get_string_size(title.text, HORIZONTAL_ALIGNMENT_LEFT, -1, pixels).x > 146:
+		pixels -= 1
+	title.add_theme_font_size_override("font_size", pixels)
+	title.position.x = 30 + shift
+	detail.position.x = 30 + shift
 	show()
 	voice.play()
 	animation = create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
