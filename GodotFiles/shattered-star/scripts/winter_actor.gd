@@ -3,6 +3,7 @@ extends CharacterBody2D
 const DIRECTIONS := ["down", "right", "up", "left", "down_right", "up_right", "up_left", "down_left"]
 const ANGLE_ROWS := [1, 4, 0, 7, 3, 6, 2, 5]
 const FRAME_SIZE := Vector2i(24, 32)
+const WALK_BEATS := [0.95, 1.15, 0.90, 0.95, 1.15, 0.90]
 var facing := 0
 var sprite: AnimatedSprite2D
 
@@ -19,7 +20,11 @@ func dress(sheet: Texture2D, diagonals: Texture2D, walk_fps := 7.5) -> void:
 				frame.atlas = sheet if row < 4 else diagonals
 				frame.region = Rect2i(Vector2i(column, row % 4) * FRAME_SIZE, FRAME_SIZE)
 				frame.filter_clip = true
-				var duration := 5.0 if column == 0 else 1.0
+				var duration := 1.0
+				if walking:
+					duration = WALK_BEATS[column - 3]
+				elif column == 0:
+					duration = 5.0
 				frames.add_frame(animation, frame, duration)
 	sprite = AnimatedSprite2D.new()
 	sprite.sprite_frames = frames
