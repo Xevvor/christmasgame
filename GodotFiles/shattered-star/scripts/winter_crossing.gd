@@ -207,7 +207,7 @@ func add_villager(person: String, art: Texture2D, diagonals: Texture2D, point: V
 	villagers.append(npc)
 	return npc
 
-func place_prop(texture: Texture2D, point: Vector2, radius: float) -> Sprite2D:
+func place_prop(texture: Texture2D, point: Vector2, radius: float, light_pool := true) -> Sprite2D:
 	var prop := Sprite2D.new()
 	prop.texture = texture
 	prop.position = point
@@ -216,7 +216,7 @@ func place_prop(texture: Texture2D, point: Vector2, radius: float) -> Sprite2D:
 	prop.offset = Vector2(-anchor_x, -texture.get_height() + 2)
 	world.add_child(prop)
 	if radius > 0.0:
-		add_ground_detail(prop, 4, texture == LANTERN)
+		add_ground_detail(prop, 4, light_pool and texture == LANTERN)
 		var body := StaticBody2D.new()
 		var hitbox := CollisionShape2D.new()
 		var shape := CircleShape2D.new()

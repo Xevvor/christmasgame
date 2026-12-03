@@ -5,8 +5,15 @@ const WORKSHOP := preload("res://art/cartoon/town/workshop.png")
 const CABIN := preload("res://art/cartoon/town/cabin.png")
 const LODGE := preload("res://art/cartoon/town/lodge.png")
 const FESTIVE_SPRUCE := preload("res://art/cartoon/town/festive-spruce.png")
+const HALL := preload("res://art/cartoon/town/hall.png")
+const FENCE_RETURN := preload("res://art/cartoon/town/fence-return.png")
+const LANTERN_POOL := preload("res://art/cartoon/town/lantern-pool.png")
+const BUILDING_SHADOW := preload("res://art/cartoon/town/building-shadow.png")
 const FIREWOOD := preload("res://art/cartoon/forest/fallen-log.png")
 const FENCE := preload("res://art/cartoon/town/fence.png")
+
+var festive_tree: Sprite2D
+var tree_time := 0.0
 
 func _init() -> void:
 	area_title = "Žibintų miestelis"
@@ -23,20 +30,31 @@ func populate() -> void:
 	floor_sprite.z_index = -2
 	add_child(floor_sprite)
 
-	cabin(WORKSHOP, Vector2(244, 171))
-	cabin(CABIN, Vector2(115, 174))
-	cabin(LODGE, Vector2(359, 174))
-	cabin(CABIN, Vector2(254, 311))
-	cabin(LODGE, Vector2(383, 305))
-	place_prop(FESTIVE_SPRUCE, Vector2(274, 210), 11)
-	var wood := place_prop(FIREWOOD, Vector2(286, 286), 0)
+	cabin(HALL, Vector2(244, 171), Vector2(86, 34))
+	cabin(CABIN, Vector2(115, 174), Vector2(50, 26))
+	cabin(LODGE, Vector2(359, 174), Vector2(70, 27))
+	cabin(CABIN, Vector2(254, 311), Vector2(50, 26))
+	cabin(WORKSHOP, Vector2(383, 305), Vector2(72, 26))
+	festive_tree = place_prop(FESTIVE_SPRUCE, Vector2(274, 210), 11)
+	festive_tree.hframes = 3
+	festive_tree.frame = 1
+	festive_tree.offset.x = -33
+	var wood := place_prop(FIREWOOD, Vector2(435, 305), 0)
 	wood.scale = Vector2(0.55, 0.55)
-	for point in [Vector2(70, 164), Vector2(153, 162), Vector2(408, 159), Vector2(324, 302)]:
-		place_prop(FENCE, point, 0)
-		barrier(point, Vector2(43, 5))
-	for point in [Vector2(189, 181), Vector2(304, 178), Vector2(150, 231), Vector2(321, 240),
-			Vector2(436, 189), Vector2(498, 226), Vector2(557, 190), Vector2(608, 226)]:
-		place_prop(LANTERN, point, 4)
+
+	# Back and side of the cottage garden and the workshop's wood yard.
+	fence(FENCE, Vector2(70, 163))
+	fence(FENCE_RETURN, Vector2(33, 158))
+	fence(FENCE, Vector2(441, 305))
+	fence(FENCE_RETURN, Vector2(476, 306))
+	town_lantern(Vector2(185, 183), false)
+	town_lantern(Vector2(312, 183), true)
+	town_lantern(Vector2(151, 236), false)
+	town_lantern(Vector2(324, 244), true)
+	town_lantern(Vector2(418, 183), false)
+	town_lantern(Vector2(519, 235), true)
+	town_lantern(Vector2(578, 187), false)
+	town_lantern(Vector2(610, 227), true)
 	for point in [Vector2(67, 117), Vector2(80, 153), Vector2(147, 108), Vector2(175, 130),
 			Vector2(312, 124), Vector2(399, 110), Vector2(428, 144), Vector2(456, 158),
 			Vector2(496, 137), Vector2(527, 161), Vector2(575, 135), Vector2(617, 142),
@@ -49,8 +67,8 @@ func populate() -> void:
 		tree.plant(PINES[int(point.x) % 2])
 		add_ground_detail(tree, 8)
 		world.add_child(tree)
-	for point in [Vector2(110, 178), Vector2(169, 148), Vector2(309, 279),
-			Vector2(406, 242), Vector2(550, 213), Vector2(590, 181)]:
+	for point in [Vector2(79, 181), Vector2(169, 148), Vector2(309, 279),
+			Vector2(416, 254), Vector2(547, 248), Vector2(592, 170)]:
 		place_prop(SHRUB, point, 0)
 
 	var mentor := add_villager("Rūta", ELIN_ART, ELIN_DIAGONALS, Vector2(225, 203), 0.86,
@@ -78,6 +96,37 @@ func give_shard(mentor: Villager) -> void:
 	if award_shard(ShardProgress.FIRST_GIFT):
 		mentor.branches["start"] = mentor.branches["gift"]
 
-func cabin(art: Texture2D, point: Vector2) -> void:
+func _process(delta: float) -> void:
+	super(delta)
+	tree_time += delta
+	festive_tree.frame = 1 + roundi(sin(tree_time * 1.1) * 0.8)
+
+func cabin(art: Texture2D, point: Vector2, footprint: Vector2) -> void:
+	var building := place_prop(art, point, 0)
+	var shadow := Sprite2D.new()
+	shadow.texture = BUILDING_SHADOW
+	shadow.scale.x = footprint.x / 47.0
+	shadow.position = Vector2(8, -2)
+	shadow.z_index = -1
+	building.add_child(shadow)
+	barrier(point + Vector2(0, -footprint.y * 0.5 - 3), footprint)
+
+func fence(art: Texture2D, point: Vector2) -> void:
 	place_prop(art, point, 0)
-	barrier(point + Vector2(0, -13), Vector2(art.get_width() - 13, 30))
+	if art == FENCE_RETURN:
+		barrier(point + Vector2(-10, -5), Vector2(23, 5))
+		barrier(point + Vector2(9, -2), Vector2(20, 6))
+	else:
+		barrier(point + Vector2(0, -5), Vector2(42, 5))
+
+func town_lantern(point: Vector2, faces_left: bool) -> void:
+	var fixture := place_prop(LANTERN, point, 4, false)
+	# Keep the collision and contact shadow at the post, mirror only the art.
+	if faces_left:
+		fixture.flip_h = true
+		fixture.offset.x = 7 - LANTERN.get_width()
+	var warmth := Sprite2D.new()
+	warmth.texture = LANTERN_POOL
+	warmth.position = Vector2(-7 if faces_left else 7, 2)
+	warmth.z_index = -1
+	fixture.add_child(warmth)
