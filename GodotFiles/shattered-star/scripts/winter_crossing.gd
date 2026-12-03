@@ -407,13 +407,13 @@ func _input(event: InputEvent) -> void:
 		if event.is_action_pressed("interact"):
 			var choice := dialogue.choices[dialogue.selected]
 			var effect: Callable = choice.get("event", Callable())
-			if effect.is_valid():
-				effect.call()
 			var branch: String = choice.get("target", "")
 			if choice.get("end", false) or not speaker.branches.has(branch):
 				end_dialogue()
 			else:
 				show_branch(branch)
+			if effect.is_valid():
+				effect.call()
 			return
 	if not event.is_action_pressed("interact") or event.is_echo():
 		return

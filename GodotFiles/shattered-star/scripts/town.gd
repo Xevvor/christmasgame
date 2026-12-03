@@ -71,30 +71,38 @@ func populate() -> void:
 			Vector2(416, 254), Vector2(547, 248), Vector2(592, 170)]:
 		place_prop(SHRUB, point, 0)
 
-	var mentor := add_villager("Rūta", ELIN_ART, ELIN_DIAGONALS, Vector2(225, 203), 0.86,
-		["Grinčas sudaužė Kelrodę žvaigždę į dvylika šukių. Be jos Kalėdų Senelio elniai pasiklys.",
-		"Surask visas šukes iki Kūčių vidurnakčio. Apšviestas kelias į rytus veda į Žiemos kryžkelę."])
+	var mentor := add_villager("Rūta", preload("res://art/cartoon/town/ruta.png"),
+		preload("res://art/cartoon/town/ruta-diagonals.png"), Vector2(225, 203), 0.94, [])
+	mentor.portrait = preload("res://art/dialogue/ruta-portrait.png")
 	mentor.branches = {
 		"start": {
-			"lines": mentor.lines,
+			"lines": [
+				"Praėjusią naktį prie eglės kažkas blykstelėjo. Ryte ten radau auksinę šukę. Palaikyk delną virš jos. Jauti, kokia šilta?",
+				"Iš Senelio dirbtuvių atnešė žinią: virš jų užgeso Kelrodė žvaigždė. Sniege liko ilgi žalių nagų pėdsakai, o aplink juos sniegas pajuodo.",
+				"Prie durų Grinčas paliko žemėlapį ir raštelį. Jis suskaldė žvaigždę į dvylika šukių ir jas išslapstė.",
+				"Žvaigždė šimtmečius rodė elniams kelią. Jei iki Kūčių vidurnakčio jos nesurinksime, jie neras kelio į namus.",
+				"Manau, ši šukė yra viena iš dvylikos. Paimk ją. Kelias į rytus nuves tave per Žiemos kryžkelę į girią.",
+			],
+			"moods": [&"concerned", &"concerned", &"neutral", &"concerned", &"happy"],
 			"choices": [
-				{"text": "Paimti šukę", "target": "gift", "importance": &"story",
+				{"text": "Priimti šukę", "end": true, "importance": &"story",
 					"event": give_shard.bind(mentor)},
 			],
 		},
-		"gift": {
-			"lines": ["Radau ją prie dirbtuvių. Paspausk Tab ir apžiūrėk žvaigždę.",
-				"Girios pakraštyje žvilgtelėk už Senosios eglės. Ten mačiau panašią šviesą."],
+		"follow_up": {
+			"lines": ["Laimingo kelio. Girios pakraštyje žvilgtelėk už Senosios eglės. Ir ten mačiau panašią šviesą."],
+			"moods": [&"happy"],
 		},
 	}
 	if shards.has_shard(ShardProgress.FIRST_GIFT):
-		mentor.branches["start"] = mentor.branches["gift"]
-	mentor.sprite.self_modulate = Color("#dce8aa")
+		mentor.branches["start"] = mentor.branches["follow_up"]
+	mentor.lines.assign(mentor.branches["start"].lines)
 	build_player()
 
 func give_shard(mentor: Villager) -> void:
 	if award_shard(ShardProgress.FIRST_GIFT):
-		mentor.branches["start"] = mentor.branches["gift"]
+		mentor.branches["start"] = mentor.branches["follow_up"]
+		mentor.lines.assign(mentor.branches["start"].lines)
 
 func _process(delta: float) -> void:
 	super(delta)
