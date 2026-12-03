@@ -81,7 +81,7 @@ func populate() -> void:
 		"start": {
 			"lines": [
 				"Praėjusią naktį prie eglės kažkas blykstelėjo. Ryte ten radau auksinę šukę. Palaikyk delną virš jos. Jauti, kokia šilta?",
-				"Iš Senelio dirbtuvių atnešė žinią: virš jų užgeso Kelrodė žvaigždė. Sniege liko ilgi žalių nagų pėdsakai, o aplink juos sniegas pajuodo.",
+				"Iš Senelio dirbtuvių atnešė žinią: virš jų užgeso Kelrodė žvaigždė. Elfai sniege rado ilgus žalių nagų pėdsakus. Aplink juos sniegas pajuodo.",
 				"Prie durų Grinčas paliko žemėlapį ir raštelį. Jis suskaldė žvaigždę į dvylika šukių ir jas išslapstė.",
 				"Žvaigždė šimtmečius rodė elniams kelią. Jei iki Kūčių vidurnakčio jos nesurinksime, jie neras kelio į namus.",
 				"Manau, ši šukė yra viena iš dvylikos. Paimk ją. Kelias į rytus nuves tave per Žiemos kryžkelę į girią.",

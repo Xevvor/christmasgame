@@ -25,6 +25,8 @@ var portrait := Portrait.new()
 var title := Label.new()
 var body := Label.new()
 var typeface: Font
+var sentence_ends := RegEx.create_from_string("[.!?…]+[“”’»\"')\\]]*(?=\\s|$)")
+var abbreviation := RegEx.create_from_string("(?:^|\\s)(?i:pvz|t\\. y|t\\. t|kt|pan|nr|pav|val|min|m|d|g|dr|prof|t)\\.$|(?:^|\\s)\\p{Lu}\\.$")
 var voice := AudioStreamPlayer.new()
 var choice_panel := Node2D.new()
 var choices: Array[Dictionary] = []
@@ -110,22 +112,81 @@ func begin(actor: Node2D, display_name: String, lines: Array[String], voice_pitc
 	place_plaque()
 	show()
 
-func paginate(line: String, expression: StringName) -> void:
+func split_sentences(paragraph: String) -> PackedStringArray:
+	var result := PackedStringArray()
+	var start := 0
+	for boundary in sentence_ends.search_all(paragraph):
+		var finish := boundary.get_end()
+		var sentence := paragraph.substr(start, finish - start).strip_edges()
+		var rest := paragraph.substr(finish).strip_edges()
+		if not rest.is_empty():
+			if abbreviation.search(sentence) != null:
+				continue
+			var mark := boundary.get_string()
+			var next := rest.left(1)
+			if (mark == "…" or mark == "...") and next != next.to_upper():
+				continue
+		if not sentence.is_empty():
+			result.append(sentence)
+		start = finish
+	var remainder := paragraph.substr(start).strip_edges()
+	if not remainder.is_empty():
+		result.append(remainder)
+	return result
+
+func wrap_text(value: String, adaptive := false) -> PackedStringArray:
 	var paragraph := TextParagraph.new()
 	paragraph.width = TEXT_WIDTH
-	paragraph.break_flags = TextServer.BREAK_MANDATORY | TextServer.BREAK_WORD_BOUND | TextServer.BREAK_ADAPTIVE
-	paragraph.add_string(line, typeface, BODY_SIZE)
-	var rows: PackedStringArray = []
+	paragraph.break_flags = TextServer.BREAK_MANDATORY | TextServer.BREAK_WORD_BOUND
+	if adaptive:
+		paragraph.break_flags |= TextServer.BREAK_ADAPTIVE
+	paragraph.add_string(value, typeface, BODY_SIZE)
+	var rows := PackedStringArray()
 	for index in range(paragraph.get_line_count()):
 		var span := paragraph.get_line_range(index)
-		rows.append(line.substr(span.x, span.y - span.x).strip_edges())
-		if rows.size() == PAGE_LINES:
-			pages.append("\n".join(rows))
-			page_expressions.append(expression)
-			rows.clear()
-	if not rows.is_empty() or line.is_empty():
-		pages.append("\n".join(rows))
-		page_expressions.append(expression)
+		rows.append(value.substr(span.x, span.y - span.x).strip_edges())
+	return rows
+
+func paginate(line: String, expression: StringName) -> void:
+	var start := pages.size()
+	var pending := ""
+	for paragraph in line.split("\n", false):
+		for sentence in split_sentences(paragraph):
+			var combined := sentence if pending.is_empty() else pending + " " + sentence
+			var rows := wrap_text(combined)
+			if fits_page(rows):
+				pending = combined
+				continue
+			if not pending.is_empty():
+				add_page(wrap_text(pending), expression)
+			rows = wrap_text(sentence)
+			if fits_page(rows):
+				pending = sentence
+			else:
+				push_warning("Dialogue sentence exceeds page size: " + sentence)
+				# Keep unexpected content readable. Authored dialogue is checked
+				# separately so this fallback is reserved for invalid content.
+				rows = wrap_text(sentence, true)
+				for index in range(0, rows.size(), PAGE_LINES):
+					add_page(rows.slice(index, index + PAGE_LINES), expression)
+				pending = ""
+		if not pending.is_empty():
+			add_page(wrap_text(pending), expression)
+			pending = ""
+	if pages.size() == start:
+		add_page(PackedStringArray([""]), expression)
+
+func fits_page(rows: PackedStringArray) -> bool:
+	if rows.size() > PAGE_LINES:
+		return false
+	for row in rows:
+		if typeface.get_string_size(row, HORIZONTAL_ALIGNMENT_LEFT, -1, BODY_SIZE).x > TEXT_WIDTH:
+			return false
+	return true
+
+func add_page(rows: PackedStringArray, expression: StringName) -> void:
+	pages.append("\n".join(rows))
+	page_expressions.append(expression)
 
 func show_page() -> void:
 	voice.stop()
