@@ -75,13 +75,26 @@ func _draw() -> void:
 	draw_roll(roll_center, -1)
 
 func draw_roll(center: int, facing: int) -> void:
-	draw_rect(Rect2(center - 4, 2, 8, 16), INK)
-	draw_rect(Rect2(center - 3, 0, 6, 20), INK)
-	draw_rect(Rect2(center - 3, 2, 6, 16), FOLD)
-	draw_rect(Rect2(center - 2, 3, 4, 13), FACE)
-	draw_rect(Rect2(center - 2, 1, 4, 2), Color("#815439"))
-	draw_rect(Rect2(center - 2, 17, 4, 2), Color("#e0bc89"))
-	# Change the visible crease in discrete texels as the curl rotates.
-	var crease := posmod(floori(span / 3.0), 3) - 1
-	draw_rect(Rect2(center + crease * facing, 5, 1, 9), LIGHT)
-	draw_rect(Rect2(center + facing, 2, 1, 2), Color("#4b302b"))
+	draw_set_transform(Vector2(center, 0), 0.0, Vector2(facing, 1))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(-5, 2), Vector2(-3, 0), Vector2(3, 0), Vector2(5, 2),
+		Vector2(4, 5), Vector2(3, 9), Vector2(4, 15), Vector2(4, 18),
+		Vector2(2, 20), Vector2(-3, 20), Vector2(-5, 18), Vector2(-4, 12),
+		Vector2(-4, 6),
+	]), INK)
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(-4, 3), Vector2(-2, 2), Vector2(3, 2), Vector2(4, 3),
+		Vector2(2, 8), Vector2(2, 12), Vector2(3, 17), Vector2(2, 19),
+		Vector2(-3, 19), Vector2(-4, 17), Vector2(-3, 12), Vector2(-3, 6),
+	]), FOLD)
+	draw_rect(Rect2(-3, 1, 6, 1), LIGHT)
+	draw_rect(Rect2(-3, 2, 6, 2), Color("#815439"))
+	draw_rect(Rect2(-1, 2, 3, 1), Color("#4b302b"))
+	draw_rect(Rect2(-2, 4, 4, 1), FACE)
+	draw_rect(Rect2(-2, 5, 3, 12), FACE)
+	draw_rect(Rect2(-2, 17, 4, 1), FACE)
+	# The highlight turns across the paper while the cylinders move.
+	var crease := posmod(floori(span / 3.0), 3) - 2
+	draw_rect(Rect2(crease, 6, 1, 10), LIGHT)
+	draw_rect(Rect2(2, 3, 1, 2), FOLD)
+	draw_set_transform(Vector2.ZERO)

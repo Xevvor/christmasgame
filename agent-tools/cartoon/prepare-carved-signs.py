@@ -48,8 +48,8 @@ def cut_title(draw, text, center, top):
         for row, pattern in enumerate(CAPITALS[letter[0]].split("/")):
             for column, cell in enumerate(pattern):
                 if cell == "1":
-                    px, py = x + 2 * column, top + 2 * row
-                    draw.rectangle((px, py, px + 1, py + 1), fill=255)
+                    px, py = x + 2 * column, top + 3 * row
+                    draw.rectangle((px, py, px + 1, py + 2), fill=255)
         middle = x + width
         for accent in letter[1:]:
             if accent == "\u030c":  # caron
@@ -58,8 +58,8 @@ def cut_title(draw, text, center, top):
             elif accent == "\u0307":  # dot
                 draw.rectangle((middle - 1, top - 5, middle, top - 4), fill=255)
             elif accent == "\u0328":  # ogonek
-                draw.line([(middle + 1, top + 13), (middle - 1, top + 16),
-                           (middle + 1, top + 16)], fill=255)
+                draw.line([(middle + 1, top + 20), (middle - 1, top + 23),
+                           (middle + 1, top + 23)], fill=255)
             else:
                 raise ValueError(f"Unmapped title accent {accent!r}")
         x += width * 2 + 2
@@ -77,7 +77,7 @@ def bake(key, direction, title, detail):
     board = master.resize((424, 186), Image.Resampling.NEAREST)
     center = {"east": 195, "west": 234, "plain": 209}[direction]
     mask = Image.new("L", board.size)
-    cut_title(ImageDraw.Draw(mask), title, center, 59)
+    cut_title(ImageDraw.Draw(mask), title, center, 57)
     if mask.getbbox()[0] < center - 145 or mask.getbbox()[2] > center + 145:
         raise ValueError(f"Title exceeds the carving face: {title}")
     engrave(board, mask, .87)
