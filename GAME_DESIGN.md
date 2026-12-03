@@ -9,3 +9,11 @@ Kelrodė žvaigždė sudaužyta į dvylika šukių. Elė ir Mikas pristato kelio
 - `forest_outskirts.gd` aprašo šiaurinį ir pietinį takus, susitinkančius prie Senosios eglės. Pusnies matomas kontūras lemia sulėtėjimo zoną. Persidengusios zonos poveikio nesumuoja.
 
 Kiekviena vietovė turi savitą paletę, erdvių išdėstymą ir paskirtį. Atvira kryžkelė pristato veikėjus, o melsvoje girioje tenka rinktis tarp dviejų takų. Kelias už girios ir tolesnės istorijos dalys dar kuriami.
+
+## v0.0.9 · Miestelis ir šukių eiga
+
+Žaidimas prasideda Žibintų miestelio aikštėje prie Rūtos. Rytinis kelias veda į Žiemos kryžkelės vakarus, o tolesnis rytinis išėjimas – į Labanoro girios pakraštį. Abiem keliais galima grįžti. Kiekviena vietovė turi savo pavadinimą, įėjimo taškus ir perėjimo zonas.
+
+`crossing_display.gd` vienai sesijai saugo `ShardProgress` ir perduoda tą pačią būseną visoms vietovėms. Dvylikos bitų kaukė turi pastovią tapatybę kiekvienai šukei ir atmeta pakartotinius surinkimus. Failų išsaugojimas dar neįdiegtas. Pirmąją šukę galima priimti Rūtos pokalbyje, antrąją paimti priėjus už Senosios eglės. Tab perjungia žvaigždės langą, Esc jį užveria, o atvertas langas pristabdo veikėjo judesį ir pokalbio įvestį.
+
+Pergamento kraštai susukami per 300 ms ir išvyniojami per 340 ms. Pasaulio blukimas ir perėjimai vyksta lygiagrečiai. Sutraukus lapą įrašomas paskutinės pasiektos vietovės pavadinimas.

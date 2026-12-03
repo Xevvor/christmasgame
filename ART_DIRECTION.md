@@ -15,3 +15,9 @@ Senoji eglė išlaiko 78 × 89 taškų drobę ir kamieno atramos tašką. Atskir
 - Teksto neturinčios `plain.png`, `east.png` ir `west.png` lentos lieka medinių nuorodų pagrindas bei pasaulio ženklai. Komanda `uv run --no-project --with pillow python agent-tools/cartoon/prepare-carved-signs.py` iš jų ir skripte saugomų užrašų sukuria šešis 424 × 186 PNG. Antraštės sudėtos iš ranka apibrėžtų pikselinių raidžių. Paaiškinimui naudojamas „IBM Plex Sans“. Šviesus įrėžos kraštas ir tamsintas dugnas išlaiko medžio rieves. Nuorodos rodomos 212 × 93 žaidimo taškų plote artimiausio kaimyno filtru.
 - Pergamento ritiniai piešiami atskirai nuo popieriaus ir užrašo. Išskleisto lapo plotis parenkamas pagal vardą. Traukiantis kraštams, jie dengia užrašą abipus centro.
 - Girioje panaudotos 28 ankstesnės eglės (du piešiniai), 23 pušys (du piešiniai), 10 beržų (du piešiniai) ir trys ąžuolai (vienas piešinys). Pušų lajos turi po šešias lengvo siūbavimo pozas su nejudančia kamieno apačia. Lapuočiai stovi ramiai. Atkurti piešinius galima komanda `uv run --no-project --with pillow python agent-tools/cartoon/prepare-woodland-species.py`.
+
+## v0.0.9 · Žibintų miestelis
+
+Miestelio sniegas šiltesnis nei kryžkelėje ir girioje. Penkis medinius pastatus su gintariniais langais jungia rausvas aikštės grindinys ir žibintais pažymėtas rytinis kelias. Aikštę žymi papuošta eglė. Miestelio grindys ir dekoracijos piešiamos gimtuoju pasaulio masteliu.
+
+Miestelio išteklius atkuria `uv run --no-project --with pillow python agent-tools/cartoon/prepare-town.py`. Pergamento galai sudėti iš dviejų atskirų ranka sužymėtų 12 × 22 pikselių piešinių. Juos atkuria `prepare-scroll-curls.py`, o šukės piešinį ir skambesį – `prepare-star-shard.py` tame pačiame aplanke.

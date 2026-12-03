@@ -1,3 +1,10 @@
+## v0.0.9 · Miestelio ir šukių patikra
+
+- „Godot 4.7.2“ patikrinti miestelio pradinis taškas, kelias į rytus, pokalbis su Rūta, abi pamokomosios šukės ir grįžimas su tuo pačiu veikėju. Visos dvylika šukių tapatybių priimamos po kartą, neleistini numeriai atmetami, o surinktų šukių kaukė atkuriama iš vieno sveikojo skaičiaus.
+- Tab lange patikrintos 0, 1 ir 2 šukių būsenos, pokalbio išsaugojimas, grįžus į girią neatsirandanti surinkta šukė, F1 kortelė ir medinės nuorodos užvėrimas. Šiaurinėse pusnyse greitis tebemažinamas perpus. Senosios eglės, medinių nuorodų ir jų garsų failai nepakito.
+- Peržiūrėta 1920 × 1080 viso ekrano režimu ir 768 × 432 lange. 60 kadrų per sekundę patikroje keturi perėjimai įvyko po 183,3 ms, o judesiai atblokuoti po 400,0 ms. Pergamentas gali baigti išsivynioti jau grąžinus judesius.
+- DI įrankiai naudoti programavimui, originalių miestelio bei pergamento piešinių rengimui, garso sintezei ir patikroms.
+
 ## v0.0.8 · Pergamento, nuorodų ir medžių patikra
 
 - Patikrintos visos šešios nuorodos, jų garso grotuvai ir užvėrimas E arba Esc. Peržiūrėti ilgi užrašai, lietuviški ženklai, E ženklo blukimas, dialogas bei F1 kortelė.

@@ -17,3 +17,5 @@ Numatytoji žaidimo kalba – lietuvių. Veikėjai vadinami Ele ir Miku. Vardini
 Peržiūrėti Elės atsakymai į visus klausimus ir trumpesnis Miko pokalbis. Žaidime patikrinta, ar lietuviški žodžiai telpa į eilutes. „IBM Plex Sans“ turi visas 18 lietuviškų raidžių, kabutes „ “, brūkšnį ir skaitmenis. Veido animacija tebėra stilizuota pagal raides, todėl netiksliai perteikia dvibalsių ir skiemenų tarimą.
 
 Nuorodos skaitomos paspaudus sąveikos klavišą. Kryžkelės lentelės rodo kelią į Labanoro girios pakraštį. Girioje pažymėti grįžimo kelias, Šiaurinis takas, Senoji eglė ir užverstas kelias į Užburtą eglių mišką.
+
+**Žibintų miestelis** – pradinė vietovė su aikšte ir dirbtuvėmis. Rūta supažindina su Kelrodės žvaigždės šukėmis. Skaičius „Surinkta“ rodo visos žvaigždės, o ne vienos vietovės pažangą.

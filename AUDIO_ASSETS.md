@@ -11,3 +11,7 @@ Abu garsus galima sugeneruoti komanda `uv run --no-project --with pillow python 
 
 - `parchment-roll.wav` (160 ms) ir `parchment-unroll.wav` (185 ms) – originalūs 44,1 kHz, 16 bitų monofoniniai PCM efektai. Šnarėjimą sudaro keli filtruoto triukšmo sluoksniai ir palaipsniui sustiprėjanti klosčių trintis. Abu efektai atkuriami vienu grotuvu, −15 dB lygiu. Atveriant žaidimą pergamentas tylus.
 - Efektuose nėra paimtų garso įrašų ir nereikia išorinio autoriaus kredito. Atkūrimas: `uv run --no-project python agent-tools/cartoon/prepare-parchment-audio.py`.
+
+## Kelrodės žvaigždės šukė (v0.0.9)
+
+`star-shard.wav` – originalus 490 ms monofoninis 44,1 kHz PCM skambesys. Trys paeiliui kylantys tonai su trumpomis stiklo obertonų uodegomis atkuriami tik sėkmingai įrašius naują šukę. Išorinių mėginių nenaudota. Atkurti galima komanda `uv run --no-project --with pillow python agent-tools/cartoon/prepare-star-shard.py`.

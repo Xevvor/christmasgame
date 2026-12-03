@@ -1,8 +1,8 @@
 # Shattered Star · Sudužusi žvaigždė
 
-**v0.0.8** – kalėdinio nuotykių žaidimo pradžia, kuriama konkursui „TECHIN Kalėdų vibe coding 2026“.
+**v0.0.9** – kalėdinio nuotykių žaidimo pradžia, kuriama konkursui „TECHIN Kalėdų vibe coding 2026“.
 
-Grinčas sudaužė Kelrodę žvaigždę į dvylika šukių. Be jos Kalėdų Senelio elniai neras kelio į žmonių namus. Pasikalbėk su Ele ir Miku Žiemos kryžkelėje, tada keliauk į rytus, link Labanoro girios pakraščio. Girioje rinkis trumpesnį pietinį taką per pusnis arba ilgesnį šiaurinį taką, kuriame pusnių mažiau.
+Grinčas sudaužė Kelrodę žvaigždę į dvylika šukių. Pradėk Žibintų miestelyje: pasikalbėk su Rūta aikštėje, priimk pirmą šukę ir keliauk į rytus per Žiemos kryžkelę link Labanoro girios pakraščio.
 
 ## Kaip paleisti
 
@@ -14,11 +14,12 @@ Grinčas sudaužė Kelrodę žvaigždę į dvylika šukių. Be jos Kalėdų Sene
 | WASD arba rodyklės | Judėti |
 | E arba tarpo klavišas | Kalbėti, tęsti, patvirtinti atsakymą arba perskaityti nuorodą |
 | ↑ ir ↓ arba W ir S | Pasirinkti atsakymą iš sąrašo |
-| Esc | Baigti pokalbį arba užverti nuorodą |
+| Esc | Baigti pokalbį, užverti nuorodą arba žvaigždės langą |
+| Tab | Atverti arba užverti Kelrodės žvaigždės pažangą |
 | F1 | Atverti arba užverti valdymo kortelę |
 | F11 | Įjungti arba išjungti viso ekrano režimą |
 
-Keliu į vakarus iš girios pakraščio galima grįžti į kryžkelę. Kelias į užburtą eglių mišką dar užverstas. Dabartinėje versijoje veikia pradinė kelionės atkarpa, o dvylikos šukių rinkimas ir istorijos pabaiga dar kuriami.
+Girioje rinkis trumpesnį pietinį taką per pusnis arba ilgesnį šiaurinį taką. Už Senosios eglės slypi antroji šukė. Vakarų keliu galima grįžti į kryžkelę ir miestelį. Šioje versijoje pasiekiamos dvi iš dvylikos šukių. Surinktos šukės išlieka keliaujant, kol žaidimas nepaleidžiamas iš naujo.
 
 ## Žaidimo vaizdai
 

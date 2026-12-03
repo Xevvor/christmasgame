@@ -1,5 +1,12 @@
 # Pakeitimų žurnalas
 
+## v0.0.9 · Žibintų miestelis ir Kelrodė žvaigždė
+
+- Kelionė prasideda Žibintų miestelyje. Apšviestas kelias jungia miestelį, Žiemos kryžkelę ir Labanoro girios pakraštį abiem kryptimis.
+- Rūta įteikia pirmąją Kelrodės žvaigždės šukę. Antrąją galima rasti už Senosios eglės. Iš viso žaidimas turi dvylika šukių vietų.
+- Tab atveria žvaigždės langą. Surinktos šukės užpildo žvaigždės dalis, o surinkimas pažymimas šviesos blyksniu ir skambesiu.
+- Pergamento kraštai perpiešti, susukimas ir išvyniojimas sulėtinti. E ženklas sulygiuotas su nuorodos lenta.
+
 ## v0.0.8 · Pergamentas ir žiemos giria
 
 - Visos šešios medinės nuorodos gavo atskirus piešinius su įrėžtomis antraštėmis ir lietuviškais paaiškinimais.
