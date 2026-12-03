@@ -1,5 +1,12 @@
 # Pakeitimų žurnalas
 
+## Vietovių ir nuorodų apdaila (v0.0.6)
+
+- Medinėse nuorodose aiškiau atskirti vietovių vardai ir paaiškinimai. „IBM Plex Sans“ raidės išlaiko lietuviškus diakritinius ženklus.
+- Senoji eglė perpiešta pagal aplinkinių eglių kontūrus, spalvas ir sniego kepures. Kamieno vieta ir kliūtis išliko.
+- Nuorodos kyla sklandžiai, be stuksenimų. Užveriant E arba Esc girdėti atskiras žemėjantis slydimo garsas.
+- Ekrano viršuje nuolat rodoma raižyta vietovės lentelė. Keičiantis vietovei užrašas trumpam prigęsta ir pakeičiamas nauju.
+
 ## v0.0.6
 
 - Lietuviška istorijos pradžia ir Elės pokalbis su atsakymų pasirinkimais. Su Miku galima pasikalbėti Žiemos kryžkelėje.
