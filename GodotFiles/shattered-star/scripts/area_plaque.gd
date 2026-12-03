@@ -32,4 +32,3 @@ func _draw() -> void:
 		draw_rect(Rect2(x + 2, 1, 5, 2), Color("#edf2fc"))
 	for x in [7, 150]:
 		draw_rect(Rect2(x, 8, 1, 1), Color("#ddb182"))
-
