@@ -1,6 +1,6 @@
 # Shattered Star · Sudužusi žvaigždė
 
-**v0.0.12** – kalėdinio nuotykių žaidimo pradžia, kuriama konkursui „TECHIN Kalėdų vibe coding 2026“.
+**v0.0.13** – kalėdinio nuotykių žaidimo pradžia, kuriama konkursui „TECHIN Kalėdų vibe coding 2026“.
 
 Grinčas sudaužė Kelrodę žvaigždę į dvylika šukių. Pradėk Žibintų miestelyje: išklausyk Rūtos pasakojimą aikštėje, pasirink „Priimti šukę“ ir keliauk į rytus per Žiemos kryžkelę link Labanoro girios pakraščio.
 
@@ -20,6 +20,8 @@ Grinčas sudaužė Kelrodę žvaigždę į dvylika šukių. Pradėk Žibintų mi
 | F11 | Įjungti arba išjungti viso ekrano režimą |
 
 Girioje rinkis trumpesnį pietinį taką per pusnis arba ilgesnį šiaurinį taką. Už Senosios eglės slypi antroji šukė. Vakarų keliu galima grįžti į kryžkelę ir miestelį. Šioje versijoje pasiekiamos dvi iš dvylikos šukių. Surinktos šukės išlieka keliaujant, kol žaidimas nepaleidžiamas iš naujo.
+
+Vakarinis miestelio takas veda į Varveklių olą. Priartėjus prie kabančio varveklio, jis sudreba ir po sekundės pradeda kristi. Pasitrauk iš pažymėtos smūgio vietos. Į miestelį grįši pro tą pačią angą.
 
 ## Žaidimo vaizdai
 

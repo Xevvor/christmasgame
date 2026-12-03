@@ -1,5 +1,10 @@
 # Pakeitimų žurnalas
 
+## v0.0.13 · Varveklių ola
+
+- Vakarinis Žibintų miestelio takas veda į trumpą ledo olą su užšalusia kaskada.
+- Įgyvendintas antras Grinčo trukdis. Priartėjęs prie varveklio veikėjas išgirsta ledo traškesį. Varveklis dreba, o po vienos sekundės pradeda kristi. Smūgio vietoje veikėjas trumpam sustingsta.
+
 ## v0.0.12 · Žiemos veikėjai ir dialogo tęsinys
 
 - Perpiešti Keliautojas, Rūta, Elė ir Mikas. Aštuonių krypčių ėjimas turi aiškias žingsnio pozas, o ramybės kadrai švelniai judina aprangą.

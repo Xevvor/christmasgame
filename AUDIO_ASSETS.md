@@ -15,3 +15,7 @@ Abu garsus galima sugeneruoti komanda `uv run --no-project --with pillow python 
 ## Kelrodės žvaigždės šukė (v0.0.9)
 
 `star-shard.wav` – originalus 490 ms monofoninis 44,1 kHz PCM skambesys. Trys paeiliui kylantys tonai su trumpomis stiklo obertonų uodegomis atkuriami tik sėkmingai įrašius naują šukę. Išorinių mėginių nenaudota. Atkurti galima komanda `uv run --no-project --with pillow python agent-tools/cartoon/prepare-star-shard.py`.
+
+## Varveklių ola
+
+`icicle-warning.wav` sudaro penki dažnėjantys trapūs ledo garsai. `icicle-shatter.wav` sluoksniuoja slopstančius tonus ir trumpą triukšmo impulsą. Abu originalius 22 050 Hz mono įrašus sintetina `agent-tools/cartoon/prepare-icicle-cave.py`. Išoriniai garso įrašai nenaudoti.

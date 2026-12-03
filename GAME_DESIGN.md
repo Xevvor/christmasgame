@@ -31,3 +31,7 @@ Oficialioje istorijoje Kelrodė žvaigždė užgęsta gruodžio 23-iosios naktį
 Sakiniai grupuojami pagal „Godot TextParagraph“ apskaičiuotas eilutes. Į vieną puslapį telpa iki trijų eilučių. Puslapiai paveldi pradinės pastraipos portreto išraišką. Kai visas kitas sakinys netelpa, jis perkeliamas į kitą puslapį. Aiškūs pastraipų lūžiai išlaikomi. Santrumpos ir minčių tęsiniai po daugtaškio atpažįstami prieš matuojant eilutes. Per ilgas sakinys sukelia perspėjimą ir padalijamas į skaitomas eilutes, kad visas tekstas liktų pasiekiamas. Kuriant dialogą, tokį sakinį reikia perrašyti į kelis natūralius sakinius.
 
 Rūtos dovaną tebeįjungia tik paskutinis pasirinkimas. Elės paaiškinimas apie raštelį išlaiko atvirą klausimą, ką Kalėdų Senelis padarė prieš penkiasdešimt metų.
+
+## Varveklių ola
+
+Vakarinis Žibintų miestelio takas ir rytinė olos anga sudaro abipusį perėjimą. Olą sudaro vingiuotas takas iki užšalusios kaskados. Pirmos iškyšos plati aikštelė leidžia pamatyti įspėjimą ir atsitraukti. Kituose vingiuose veikia ta pati taisyklė. Smūgis trumpam sustabdo judesį. Nukritę varvekliai lieka sudužę iki kito įėjimo į olą.

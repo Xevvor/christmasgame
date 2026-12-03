@@ -47,3 +47,7 @@ Keliautojo melsvai juodi plaukai išlenda iš žieminės kepurės, koralų spalv
 Kiekvienoje iš aštuonių krypčių šešios ėjimo pozos perteikia pėdos kontaktą, svorio perkėlimą ir prasilenkimą. Rankos juda priešingai kojoms. Audinio judesys truputį vėluoja, o trys ramybės kadrai švelniai keičia laikyseną. Išoriniai personažų pavyzdžiai padėjo analizuoti judesių skaitomumą. Žaidime naudojami savarankiškai piešti siluetai ir pozos.
 
 Dialogo portretai atkartoja veikėjų veidus ir aprangą. Esamas portreto mechanizmas keičia žvilgsnį, mirksėjimą ir burnos pozą pagal tekstą. E ženklas su žalvarine rodykle įleistas į apatinę dialogo lentelės juostą. Jis išryškėja perskaičius visą puslapį, o pasirinkimų metu lieka paslėptas.
+
+## Varveklių ola
+
+Melsvas ledas ir skalūno atspalvio uolų sluoksniai kuria šaltesnę aplinką nei lauke. Sniegas prie angos pereina į sutrūkinėjusį ledą. Uolų kyšuliai laiko aktyvius varveklius, o maži nejudantys varvekliai ir mineralai žymi tako pakraštį. Tolimiausiame vingyje takas baigiasi prie užšalusios kaskados. Vietiniai pavyzdžiai padėjo išnagrinėti uolų sluoksnius ir skaitomus ledo takus. Piešiniai sukurti šiam žaidimui.

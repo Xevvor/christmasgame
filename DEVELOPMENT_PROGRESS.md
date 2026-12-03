@@ -1,3 +1,9 @@
+## v0.0.13 · Varveklių olos patikra
+
+- Su „Godot 4.7.2“ išbandytas perėjimas iš miestelio vakarinio tako į olą, kelias iki kaskados, grįžimas ir pakartotinis įėjimas. Artimiausias paruoštų taškų maršrutas iki kaskados ir atgal truko apie 25 sekundes. Pirmo žaidėjo bandymo trukmė atskirai nematuota.
+- Visi šeši varvekliai pradėjo kristi per 60 fizikos žingsnių, kai fizika skaičiuota 60 Hz. Patikrinta smūgio zona, laikinas sustingimas, atkuriamas judėjimas ir uolų susidūrimai. Peržiūrėti 1920 × 1080 kadrai. Garsų paleidimas patikrintas techniškai.
+- Pakartotinėje patikroje išbandytos abi šukės, pokalbiai, Tab, F1, nuorodos, ankstesnės vietovės ir „Klampios pusnys“. DI naudotas originaliems olos piešiniams, garsų sintezei, programavimui ir patikroms.
+
 ## v0.0.12 · Veikėjų ir dialogo ženklo patikra
 
 - Su „Godot 4.7.2“ išbandytas judėjimas ir ramybės animacijos visomis aštuoniomis kryptimis. Patikrintos 288 vientisos veikėjų celės su viršutinėmis ir šoninėmis paraštėmis. Žaidimo vaizde peržiūrėti Žibintų miestelis, Žiemos kryžkelė ir Labanoro girios pakraštys.

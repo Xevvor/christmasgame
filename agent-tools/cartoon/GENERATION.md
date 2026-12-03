@@ -41,3 +41,7 @@ DI padėjo rengti originalius pikselinius piešinius, programinį kodą ir patik
 Nuo v0.0.12 vykdykite `python agent-tools/cartoon/prepare-character-sprites.py` aštuonių krypčių veikėjų piešiniams ir `python agent-tools/cartoon/prepare-character-portraits.py` trims portretams atkurti. Abu skriptai naudoja „Pillow“. Ankstesni veikėjų paruošimo skriptai dokumentuoja senųjų versijų darbo eigą.
 
 24 × 32 celių tvarka išlieka tokia pati. Pirmos trys celės skirtos ramybės animacijai, kitos šešios – žingsniui. Portretai naudoja tas pačias 64 × 64 celes ir esamą akių bei burnos sluoksnių išdėstymą. DI padėjo piešti originalią grafiką, programuoti ir tikrinti. Pateikti išoriniai pavyzdžiai naudoti tik analizei.
+
+## Varveklių olos ištekliai
+
+`python agent-tools/cartoon/prepare-icicle-cave.py` atkuria originalius olos ir varveklio PNG, tako kraštus atitinkančią susidūrimo sceną bei du sintezuotus WAV failus. Tako kontūras aprašytas vienoje vietoje ir naudojamas ledui nupiešti bei sienų kraštams nustatyti. DI naudotas piešiniams, garsų sintezei, programavimui ir patikroms.
