@@ -5,6 +5,18 @@ const MAIN := [Vector2(0,207), Vector2(76,207), Vector2(128,192), Vector2(203,23
 	Vector2(464,211), Vector2(507,188), Vector2(545,137), Vector2(631,125)]
 const BYPASS := [Vector2(118,193), Vector2(151,158), Vector2(195,135), Vector2(239,145),
 	Vector2(278,173), Vector2(317,193), Vector2(363,213)]
+enum Species { SPRUCE, PINE, BIRCH, OAK }
+
+const SCOTS_PINES := [
+	preload("res://art/cartoon/forest/scots-pine-1.png"),
+	preload("res://art/cartoon/forest/scots-pine-2.png"),
+]
+const BIRCHES := [
+	preload("res://art/cartoon/forest/birch-1.png"),
+	preload("res://art/cartoon/forest/birch-2.png"),
+]
+const OAK := preload("res://art/cartoon/forest/oak.png")
+
 const DeepSnow := preload("res://scripts/deep_snow.gd")
 const OLD_SPRUCE := preload("res://art/cartoon/forest/old-spruce.png")
 const LOG := preload("res://art/cartoon/forest/fallen-log.png")
@@ -43,25 +55,89 @@ func populate() -> void:
 				if is_trail(sample):
 					mask |= 1 << corner
 			ground.set_cell(cell, 0, Vector2i(mask, posmod(hash(cell), 4)))
+	# Reuse the established trunk sockets and collision footprints.
 	var woods := [
-		Vector2(18,98),Vector2(38,113),Vector2(62,99),Vector2(73,122),Vector2(101,90),Vector2(109,120),
-		Vector2(134,94),Vector2(154,109),Vector2(168,72),Vector2(199,87),Vector2(218,76),Vector2(234,99),
-		Vector2(260,97),Vector2(285,115),Vector2(299,101),Vector2(318,132),Vector2(332,119),Vector2(352,143),
-		Vector2(379,113),Vector2(414,105),Vector2(434,131),Vector2(455,142),Vector2(477,122),Vector2(500,97),
-		Vector2(522,85),Vector2(546,73),Vector2(571,87),Vector2(599,74),Vector2(624,95),
-		Vector2(18,273),Vector2(45,253),Vector2(61,282),Vector2(78,313),Vector2(104,264),Vector2(117,287),
-		Vector2(130,256),Vector2(149,299),Vector2(172,287),Vector2(183,314),Vector2(204,292),Vector2(223,315),
-		Vector2(250,300),Vector2(270,326),Vector2(289,306),Vector2(309,328),Vector2(332,290),Vector2(355,304),
-		Vector2(379,273),Vector2(398,301),Vector2(412,262),Vector2(438,267),Vector2(455,293),Vector2(479,253),
-		Vector2(502,269),Vector2(524,230),Vector2(552,242),Vector2(570,211),Vector2(601,227),Vector2(620,201),
-		Vector2(196,187),Vector2(222,198),Vector2(247,192),Vector2(275,219),Vector2(314,164)]
+		Vector3i(18, 98, Species.PINE),
+		Vector3i(38, 113, Species.PINE),
+		Vector3i(62, 99, Species.OAK),
+		Vector3i(73, 122, Species.PINE),
+		Vector3i(101, 90, Species.BIRCH),
+		Vector3i(109, 120, Species.BIRCH),
+		Vector3i(134, 94, Species.SPRUCE),
+		Vector3i(154, 109, Species.PINE),
+		Vector3i(168, 72, Species.SPRUCE),
+		Vector3i(199, 87, Species.PINE),
+		Vector3i(218, 76, Species.PINE),
+		Vector3i(234, 99, Species.PINE),
+		Vector3i(260, 97, Species.BIRCH),
+		Vector3i(285, 115, Species.SPRUCE),
+		Vector3i(299, 101, Species.PINE),
+		Vector3i(318, 132, Species.SPRUCE),
+		Vector3i(332, 119, Species.PINE),
+		Vector3i(352, 143, Species.BIRCH),
+		Vector3i(379, 113, Species.BIRCH),
+		Vector3i(414, 105, Species.PINE),
+		Vector3i(434, 131, Species.OAK),
+		Vector3i(455, 142, Species.PINE),
+		Vector3i(477, 122, Species.SPRUCE),
+		Vector3i(500, 97, Species.BIRCH),
+		Vector3i(522, 85, Species.PINE),
+		Vector3i(546, 73, Species.PINE),
+		Vector3i(571, 87, Species.SPRUCE),
+		Vector3i(599, 74, Species.PINE),
+		Vector3i(624, 95, Species.SPRUCE),
+		Vector3i(18, 273, Species.PINE),
+		Vector3i(45, 253, Species.PINE),
+		Vector3i(61, 282, Species.SPRUCE),
+		Vector3i(78, 313, Species.SPRUCE),
+		Vector3i(104, 264, Species.BIRCH),
+		Vector3i(117, 287, Species.BIRCH),
+		Vector3i(130, 256, Species.PINE),
+		Vector3i(149, 299, Species.SPRUCE),
+		Vector3i(172, 287, Species.PINE),
+		Vector3i(183, 314, Species.SPRUCE),
+		Vector3i(204, 292, Species.SPRUCE),
+		Vector3i(223, 315, Species.SPRUCE),
+		Vector3i(250, 300, Species.BIRCH),
+		Vector3i(270, 326, Species.PINE),
+		Vector3i(289, 306, Species.SPRUCE),
+		Vector3i(309, 328, Species.SPRUCE),
+		Vector3i(332, 290, Species.PINE),
+		Vector3i(355, 304, Species.PINE),
+		Vector3i(379, 273, Species.OAK),
+		Vector3i(398, 301, Species.SPRUCE),
+		Vector3i(412, 262, Species.BIRCH),
+		Vector3i(438, 267, Species.SPRUCE),
+		Vector3i(455, 293, Species.SPRUCE),
+		Vector3i(479, 253, Species.SPRUCE),
+		Vector3i(502, 269, Species.PINE),
+		Vector3i(524, 230, Species.SPRUCE),
+		Vector3i(552, 242, Species.PINE),
+		Vector3i(570, 211, Species.SPRUCE),
+		Vector3i(601, 227, Species.SPRUCE),
+		Vector3i(620, 201, Species.SPRUCE),
+		Vector3i(196, 187, Species.SPRUCE),
+		Vector3i(222, 198, Species.SPRUCE),
+		Vector3i(247, 192, Species.SPRUCE),
+		Vector3i(275, 219, Species.SPRUCE),
+		Vector3i(314, 164, Species.SPRUCE),
+	]
 	for i in range(woods.size()):
 		var tree := WindTree.new()
-		tree.name = "Spruce%d" % i
-		tree.position = woods[i]
+		var stand: Vector3i = woods[i]
+		tree.name = "%s%d" % [Species.keys()[stand.z].capitalize(), i]
+		tree.position = Vector2(stand.x, stand.y)
 		tree.phase = i * 0.77
 		tree.scale = Vector2.ONE * (0.78 if i % 5 == 0 else 1.0)
-		tree.plant(PINES[0 if i % 4 == 0 else 1])
+		match stand.z:
+			Species.PINE:
+				tree.plant(SCOTS_PINES[i % SCOTS_PINES.size()])
+			Species.BIRCH:
+				tree.plant(BIRCHES[i % BIRCHES.size()], 1)
+			Species.OAK:
+				tree.plant(OAK, 1)
+			_:
+				tree.plant(PINES[0 if i % 4 == 0 else 1])
 		add_ground_detail(tree, 8)
 		world.add_child(tree)
 	place_prop(LANTERN, Vector2(47, 223), 4)

@@ -1,19 +1,20 @@
 extends StaticBody2D
 
-const FRAME_SIZE := Vector2i(36, 44)
 const REST_FRAME := 3
 
 var canopy: Sprite2D
 var phase := 0.0
 var wind_rate := 1.0
 
-func plant(texture: Texture2D) -> void:
+func plant(texture: Texture2D, frames := 6) -> void:
 	canopy = Sprite2D.new()
 	canopy.texture = texture
-	canopy.hframes = 6
-	canopy.frame = REST_FRAME
+	canopy.hframes = frames
+	canopy.frame = REST_FRAME if frames > 1 else 0
 	canopy.centered = false
-	canopy.offset = Vector2(-FRAME_SIZE.x * 0.5, 2 - FRAME_SIZE.y)
+	var frame_width := floorf(float(texture.get_width()) / frames)
+	canopy.offset = Vector2(-floorf(frame_width * 0.5), 2 - texture.get_height())
+	set_process(frames > 1)
 	add_child(canopy)
 
 	var feet := CollisionShape2D.new()
