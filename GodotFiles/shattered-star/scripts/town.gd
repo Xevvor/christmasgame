@@ -3,12 +3,12 @@ extends "res://scripts/winter_crossing.gd"
 const FLOOR := preload("res://art/cartoon/town/village-floor.png")
 const WORKSHOP := preload("res://art/cartoon/town/workshop.png")
 const CABIN := preload("res://art/cartoon/town/cabin.png")
+const REAR_CABIN := preload("res://art/cartoon/town/cabin-rear.png")
 const LODGE := preload("res://art/cartoon/town/lodge.png")
 const FESTIVE_SPRUCE := preload("res://art/cartoon/town/festive-spruce.png")
 const HALL := preload("res://art/cartoon/town/hall.png")
 const FENCE_RETURN := preload("res://art/cartoon/town/fence-return.png")
 const LANTERN_POOL := preload("res://art/cartoon/town/lantern-pool.png")
-const BUILDING_SHADOW := preload("res://art/cartoon/town/building-shadow.png")
 const FIREWOOD := preload("res://art/cartoon/forest/fallen-log.png")
 const FENCE := preload("res://art/cartoon/town/fence.png")
 
@@ -30,23 +30,23 @@ func populate() -> void:
 	floor_sprite.z_index = -2
 	add_child(floor_sprite)
 
-	cabin(HALL, Vector2(244, 171), Vector2(86, 34))
-	cabin(CABIN, Vector2(115, 174), Vector2(50, 26))
-	cabin(LODGE, Vector2(359, 174), Vector2(70, 27))
-	cabin(CABIN, Vector2(254, 311), Vector2(50, 26))
-	cabin(WORKSHOP, Vector2(383, 305), Vector2(72, 26))
+	cabin(HALL, Vector2(244, 171), Vector2(91, 34))
+	cabin(CABIN, Vector2(115, 174), Vector2(55, 25))
+	cabin(LODGE, Vector2(359, 174), Vector2(76, 31))
+	cabin(REAR_CABIN, Vector2(254, 311), Vector2(55, 25))
+	cabin(WORKSHOP, Vector2(383, 305), Vector2(87, 29))
 	festive_tree = place_prop(FESTIVE_SPRUCE, Vector2(274, 210), 11)
 	festive_tree.hframes = 3
 	festive_tree.frame = 1
 	festive_tree.offset.x = -33
-	var wood := place_prop(FIREWOOD, Vector2(435, 305), 0)
+	var wood := place_prop(FIREWOOD, Vector2(441, 301), 0)
 	wood.scale = Vector2(0.55, 0.55)
 
 	# Back and side of the cottage garden and the workshop's wood yard.
 	fence(FENCE, Vector2(70, 163))
 	fence(FENCE_RETURN, Vector2(33, 158))
-	fence(FENCE, Vector2(441, 305))
-	fence(FENCE_RETURN, Vector2(476, 306))
+	fence(FENCE, Vector2(453, 312))
+	fence(FENCE_RETURN, Vector2(488, 313))
 	town_lantern(Vector2(185, 183), false)
 	town_lantern(Vector2(312, 183), true)
 	town_lantern(Vector2(151, 236), false)
@@ -110,13 +110,7 @@ func _process(delta: float) -> void:
 	festive_tree.frame = 1 + roundi(sin(tree_time * 1.1) * 0.8)
 
 func cabin(art: Texture2D, point: Vector2, footprint: Vector2) -> void:
-	var building := place_prop(art, point, 0)
-	var shadow := Sprite2D.new()
-	shadow.texture = BUILDING_SHADOW
-	shadow.scale.x = footprint.x / 47.0
-	shadow.position = Vector2(8, -2)
-	shadow.z_index = -1
-	building.add_child(shadow)
+	place_prop(art, point, 0)
 	barrier(point + Vector2(0, -footprint.y * 0.5 - 3), footprint)
 
 func fence(art: Texture2D, point: Vector2) -> void:
