@@ -1,0 +1,48 @@
+extends "res://scripts/winter_crossing.gd"
+
+const PASSAGE := preload("res://art/cartoon/icicle-cave/passage.png")
+const WALLS := preload("res://icicle_cave_walls.tscn")
+const Icicle := preload("res://scripts/falling_icicle.gd")
+
+var icicles: Array[Icicle] = []
+
+func _init() -> void:
+	area_title = "Varveklių ola"
+	entrances = {&"east": Vector2(604, 258)}
+	exit_rect = Rect2(620, 233, 20, 54)
+	destination = "res://town.tscn"
+	destination_entrance = &"west"
+
+func has_snowfall() -> bool:
+	return false
+
+func populate() -> void:
+	build_boundaries()
+	add_child(WALLS.instantiate())
+	var floor_sprite := Sprite2D.new()
+	floor_sprite.texture = PASSAGE
+	floor_sprite.centered = false
+	floor_sprite.z_index = -2
+	add_child(floor_sprite)
+
+	# Roomy teaching lane, then two bends and the return shelf.
+	add_icicle(Vector2(536, 253), 27.0, 50.0)
+	add_icicle(Vector2(411, 277), 25.0, 44.0)
+	add_icicle(Vector2(296, 260), 34.0, 42.0)
+	add_icicle(Vector2(133, 216), 36.0, 41.0)
+	add_icicle(Vector2(231, 125), 23.0, 42.0)
+	add_icicle(Vector2(373, 106), 31.0, 44.0)
+	build_player()
+	player.update_facing(Vector2.LEFT)
+	player.animate(Vector2.ZERO)
+	for icicle in icicles:
+		icicle.target = player
+
+func add_icicle(point: Vector2, height: float, warning_radius: float) -> void:
+	var icicle := Icicle.new()
+	icicle.name = "Icicle%d" % (icicles.size() + 1)
+	icicle.position = point
+	icicle.hang_height = height
+	icicle.trigger_radius = warning_radius
+	icicles.append(icicle)
+	world.add_child(icicle)

@@ -1,0 +1,192 @@
+"""Paint the frozen passage at world scale and bake its matching wall collider."""
+from math import cos, exp, sin, tau
+from pathlib import Path
+from random import Random
+from struct import pack
+import wave
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
+
+PROJECT = Path(__file__).resolve().parents[2] / "GodotFiles/shattered-star"
+OUT = PROJECT / "art/cartoon/icicle-cave"
+OUT.mkdir(exist_ok=True)
+SIZE = (640, 384)
+ROUTE = [
+    (651,230),(609,227),(580,219),(550,221),(523,231),(485,236),(458,244),(421,242),
+    (389,250),(350,243),(320,226),(294,222),(263,226),(236,240),(212,241),(181,228),
+    (160,208),(160,184),(173,160),(199,152),(236,153),(269,159),(299,150),(331,146),
+    (358,135),(392,137),(420,150),(447,151),(467,137),(488,137),(510,125),(522,102),
+    (523,79),(505,60),(478,52),(453,60),(429,74),(411,71),(382,60),(349,66),(317,77),
+    (285,81),(258,94),(228,94),(201,84),(174,87),(148,97),(121,115),(97,144),(84,179),
+    (82,210),(93,240),(113,267),(144,286),(178,301),(210,313),(244,310),(270,297),
+    (297,292),(325,301),(352,316),(382,324),(418,320),(452,311),(486,313),(523,304),
+    (553,292),(585,285),(612,289),(652,291),
+]
+
+rng = Random(23)
+mask = Image.new("L",SIZE)
+ImageDraw.Draw(mask).polygon(ROUTE,fill=255)
+floor = Image.new("RGB",SIZE,"#23243d")
+d=ImageDraw.Draw(floor)
+
+# Broad slabs occupy the dark rock surrounding the route.
+for y in range(-20,405,21):
+    for x in range(-30,665,34):
+        left=x+rng.randrange(-9,10)+(y//21%2)*13
+        top=y+rng.randrange(-6,7)
+        w=rng.randrange(29,48)
+        h=rng.randrange(13,25)
+        d.polygon([(left,top+6),(left+6,top),(left+w-7,top-1),
+                   (left+w,top+7),(left+w-5,top+h),(left+4,top+h-3)],
+                  fill=rng.choice(("#302f48","#373650","#33344c","#2b2c45")),outline="#222439")
+        d.line([(left+5,top+4),(left+13,top+1),(left+w-9,top+1)],fill="#42435c")
+        d.line([(left+w-1,top+8),(left+w-7,top+h-1),(left+9,top+h-3)],fill="#282a42")
+
+outer=mask.filter(ImageFilter.MaxFilter(27))
+floor.paste("#20263e",(0,0,*SIZE),outer)
+# A broad cave-wall face is projected up from the base on the back of the passage.
+d=ImageDraw.Draw(floor)
+for i,(a,b) in enumerate(zip(ROUTE,ROUTE[1:]+ROUTE[:1])):
+    ax,ay=a; bx,by=b
+    if bx<ax:
+        depth=[20,28,21,34,25,30][i%6]
+        d.polygon([(ax,ay),(bx,by),(bx-3,by-depth),(ax-3,ay-depth+3)],
+                  fill=("#414761","#494e6a","#373e59")[i%3],outline="#252b45")
+        mid_x=(ax+bx)//2
+        mid_y=(ay+by)//2
+        d.polygon([(bx-2,by-depth+1),(mid_x,mid_y-depth+4),(ax-3,ay-depth+4),
+                   (ax-6,ay-depth+9),(mid_x-2,mid_y-depth+12),(bx,by-depth+7)],fill="#56627d")
+        d.line([(ax-6,ay-depth+5),(mid_x,mid_y-depth+5),(bx+3,by-depth+2)],
+               fill=("#697993","#6d7f96","#596983")[i%3])
+        d.line([(mid_x+4,mid_y-depth+6),(mid_x-2,mid_y-depth+13),(mid_x,mid_y-6),
+                (bx+4,by-4)],fill="#333951")
+        d.line([(ax-5,ay-10),(mid_x+3,mid_y-10),(mid_x,mid_y-7)],
+               fill="#58657e")
+    else:
+        d.line([a,b],fill="#626f86",width=4)
+inside=Image.new("RGB",SIZE,"#667e98")
+d=ImageDraw.Draw(inside)
+
+# Low-contrast overlapping veins let packed frost read separately from gloss.
+for y in range(384):
+    for x in range(640):
+        if not mask.getpixel((x,y)):
+            continue
+        band=sin(x*.027+y*.060)+sin(x*.069-y*.026)
+        level=int(4*band + 7*sin(x*.008+y*.029))
+        cold=max(0,(560-x))/560
+        center=sin(x*.019)*9
+        inside.putpixel((x,y),(102+level+int(center*.18),126+level+int(cold*4),151+level+int(cold*6)))
+inside_edge=ImageChops.subtract(mask,mask.filter(ImageFilter.MinFilter(13)))
+inside.paste("#596882",(0,0,*SIZE),inside_edge)
+inner_edge=ImageChops.subtract(mask,mask.filter(ImageFilter.MinFilter(5)))
+inside.paste("#8ba2b2",(0,0,*SIZE),inner_edge)
+d=ImageDraw.Draw(inside)
+for _ in range(950):
+    x=rng.randrange(640); y=rng.randrange(384)
+    d.line((x,y,x+rng.choice((1,2,3,5)),y),fill=rng.choice(("#7990a4","#8aa0af","#657d95","#7188a0")))
+for x,y in [(560,262),(472,269),(344,279),(280,253),(151,257),(114,194),
+            (177,133),(280,119),(374,110),(473,103)]:
+    d.line([(x-11,y+4),(x-1,y),(x+3,y+1),(x+10,y-2),(x+16,y-2)],fill="#a0b7c4")
+    d.line([(x+3,y+1),(x+6,y+5),(x+10,y+6)],fill="#809bb1")
+    d.line([(x-5,y+7),(x-2,y+7)],fill="#b1c6d1")
+
+# Outdoor light and windblown snow taper where the entrance meets the ice.
+for x0,y0,rx,ry in [(642,263,55,25),(613,257,31,20),(588,248,14,9),(577,275,17,8)]:
+    pts=[]
+    for i in range(24):
+        angle=i*tau/24
+        r=1+.09*sin(i*1.9)
+        pts.append((x0+cos(angle)*rx*r,y0+sin(angle)*ry*r))
+    d.polygon(pts,fill="#99acbd")
+    d.polygon([(x+4,y-2) for x,y in pts],fill="#b8c5d2")
+    d.polygon([(x+12,y-2) for x,y in pts],fill="#c9d4df")
+floor.paste(inside,(0,0),mask)
+
+d=ImageDraw.Draw(floor)
+# Sparse short icicles on the exposed ledge, distinct from the active traps.
+for i,(a,b) in enumerate(zip(ROUTE,ROUTE[1:])):
+    if b[0]>a[0] or i%3==0:
+        continue
+    for frac in (.15,.26,.38):
+        x=round(a[0]+(b[0]-a[0])*frac); y=round(a[1]+(b[1]-a[1])*frac)-3
+        h=rng.randrange(5,12)
+        d.polygon([(x-2,y),(x+3,y-1),(x+1,y+h),(x,y+h+1)],
+                  fill="#628ba6",outline="#364a67")
+        d.line((x-1,y,x,y+h-3),fill="#afd3dc")
+
+for x,y in [(592,224),(434,236),(309,219),(174,210),(150,111),(307,78),(496,70),(484,319)]:
+    # Compact crystal fans sit outside the walking lane.
+    d.polygon([(x-9,y+8),(x+9,y+10),(x+13,y+4),(x+5,y+1)],fill="#333a57")
+    for ox,dy,h in [(-5,5,11),(0,7,18),(6,7,9)]:
+        px=x+ox; py=y+dy
+        d.polygon([(px-3,py),(px-3,py-h+4),(px,py-h),(px+4,py-h+5),(px+3,py+1)],
+                  fill="#608da9",outline="#27364f")
+        d.line((px-1,py-2,px-1,py-h+5),fill="#bad6df")
+        d.point((px,py-h+2),fill="#e1edee")
+# The blind end terminates at a frozen cascade with a compact overlook.
+d.polygon([(431,74),(450,56),(462,35),(470,28),(484,33),(498,26),(514,35),
+           (521,56),(515,70),(503,79),(485,82),(467,90),(455,85)],fill="#27354e")
+d.polygon([(443,71),(459,53),(467,37),(474,38),(482,46),(489,42),(499,34),
+           (510,40),(515,57),(508,69),(498,74),(487,74),(476,80),(467,83),(453,78)],
+          fill="#5a819d")
+d.polygon([(465,38),(473,34),(480,48),(478,59),(484,67),(473,73),(467,80),
+           (460,74),(466,64),(462,55)],fill="#a9cbd6")
+d.polygon([(494,44),(500,35),(505,38),(506,49),(502,58),(504,65),(497,72),
+           (489,72),(490,62)],fill="#8bb2c9")
+d.line([(473,37),(472,49),(469,58),(473,66),(466,76)],fill="#d9e7e8",width=2)
+d.line([(500,39),(501,47),(497,53),(496,67)],fill="#c9dfe4",width=2)
+d.line([(456,82),(466,85),(482,77),(493,79),(504,75)],fill="#778fa9")
+# Fractured ice at the first shelf suggests what the active icicles can do.
+for x,y,n in [(553,268,4),(559,265,3),(557,270,2),(548,272,2)]:
+    d.line((x,y,x+n,y-2),fill="#aac5d3")
+    d.point((x+n,y-2),fill="#d4e5e9")
+floor.save(OUT/"passage.png")
+
+# The collider follows the exact painted floor edge. The eastern edge is
+# outside the map limit so it does not introduce an invisible step at the exit.
+coords=", ".join(str(value) for point in ROUTE for value in point)
+(PROJECT/"icicle_cave_walls.tscn").write_text(
+    '[gd_scene format=3]\n\n[node name="CaveWalls" type="StaticBody2D"]\n\n'
+    '[node name="FloorEdge" type="CollisionPolygon2D" parent="."]\n'
+    f'build_mode = 1\npolygon = PackedVector2Array({coords})\n', encoding="utf-8"
+)
+
+ice = Image.new("RGBA",(17,30))
+d = ImageDraw.Draw(ice)
+d.polygon([(1,2),(4,0),(12,0),(15,3),(13,9),(12,16),(9,27),(7,29),(5,20),(3,12)],
+          fill="#759eb8",outline="#283752")
+d.polygon([(4,3),(7,1),(8,9),(7,15),(8,25),(6,20),(4,12)],fill="#bce1e4")
+d.polygon([(9,3),(14,3),(12,11),(10,17),(8,24),(9,12)],fill="#5787ad")
+d.line([(5,4),(5,9),(6,13)],fill="#edf7f0")
+d.point((9,4),fill="#eff4ee")
+ice.save(OUT/"hanging-icicle.png")
+
+
+AUDIO = PROJECT / "art/audio"
+RATE = 22050
+
+def save_audio(name, length, sample):
+    with wave.open(str(AUDIO/name), "wb") as stream:
+        stream.setparams((1,2,RATE,0,"NONE","not compressed"))
+        frames = bytearray()
+        for i in range(round(length*RATE)):
+            t=i/RATE
+            edge=min(1,t/.004,(length-t)/.03)
+            frames.extend(pack("<h",round(32767*edge*sample(t))))
+        stream.writeframes(frames)
+
+def warning(t):
+    value=0.0
+    for start, freq in ((0.0,1250),(.29,1480),(.54,1650),(.70,1590),(.83,1900)):
+        age=t-start
+        if age>=0:
+            value+=.17*(1-exp(-age*600))*exp(-age*31)*(sin(tau*freq*age)+.27*sin(tau*freq*2.12*age))
+    return value
+
+def fracture(t):
+    tone=sum(weight*exp(-decay*t)*sin(tau*freq*t)
+             for freq,weight,decay in [(241,.19,45),(580,.14,22),(1473,.18,25),(2517,.1,33)])
+    return tone+.24*exp(-t*51)*rng.uniform(-1,1)
+
+save_audio("icicle-warning.wav",.99,warning)
+save_audio("icicle-shatter.wav",.29,fracture)

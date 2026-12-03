@@ -20,10 +20,11 @@ var tree_time := 0.0
 
 func _init() -> void:
 	area_title = "Žibintų miestelis"
-	entrances = {&"start": Vector2(231, 184), &"east": Vector2(604, 207)}
+	entrances = {&"start": Vector2(231, 184), &"east": Vector2(604, 207), &"west": Vector2(36, 251)}
 	exit_rect = Rect2(620, 189, 20, 39)
 	destination = "res://winter_crossing.tscn"
 	destination_entrance = &"west"
+	secondary_exits.append({"rect": Rect2(0, 235, 18, 38), "scene": "res://icicle_cave.tscn", "entrance": &"east"})
 
 func populate() -> void:
 	build_boundaries()
@@ -50,6 +51,7 @@ func populate() -> void:
 	fence(FENCE_RETURN, Vector2(33, 158))
 	fence(FENCE, Vector2(453, 312))
 	fence(FENCE_RETURN, Vector2(488, 313))
+	town_lantern(Vector2(28, 232), false)
 	town_lantern(Vector2(185, 183), false)
 	town_lantern(Vector2(312, 183), true)
 	town_lantern(Vector2(151, 236), false)

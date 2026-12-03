@@ -76,11 +76,12 @@ func _ready() -> void:
 	ground.z_index = -2
 	populate()
 	player.snowdrifts = snowdrifts
-	var snowfall := Snow.new()
-	snowfall.woodland = uses_woodland_air()
-	snowfall.name = "Snowfall"
-	snowfall.z_index = 1
-	add_child(snowfall)
+	if has_snowfall():
+		var snowfall := Snow.new()
+		snowfall.woodland = uses_woodland_air()
+		snowfall.name = "Snowfall"
+		snowfall.z_index = 1
+		add_child(snowfall)
 	build_interface()
 
 func award_shard(id: int) -> bool:
@@ -101,6 +102,9 @@ func place_shard(id: int, point: Vector2) -> void:
 	shard.target = player
 	shard.claim = award_shard.bind(id)
 	world.add_child(shard)
+
+func has_snowfall() -> bool:
+	return true
 
 func uses_woodland_air() -> bool:
 	return false
@@ -176,6 +180,7 @@ func build_player() -> void:
 		player.reparent(world, false)
 		player.position = entrances[entrance]
 		player.velocity = Vector2.ZERO
+		player.clear_stagger()
 		player.update_facing(Vector2.LEFT if entrance == &"east" else Vector2.RIGHT)
 		player.animate(Vector2.ZERO)
 		player.get_node("FollowCamera").force_update_scroll()
