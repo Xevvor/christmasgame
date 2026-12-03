@@ -19,9 +19,9 @@ func _ready() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	z_index = 24
 	hide()
-	add_label("Kelrodė žvaigždė", 16, 37, Color("#ffe4aa"))
+	add_label("Kelrodė žvaigždė", 16, 37, Color("#f6e5c4"))
 	total_text = add_label("", 12, 158, Color("#fff1cc"))
-	add_label("Tab / Esc – užverti", 9, 178, Color("#d8c6df"))
+	add_label("Tab / Esc – užverti", 9, 178, Color("#e3c9cf"))
 	update_total()
 	progress.collected.connect(on_collection)
 
@@ -81,8 +81,8 @@ func attach_notice(overlay: CanvasLayer) -> void:
 	icon.texture = SHARD
 	icon.position = Vector2(22, 17)
 	notice.add_child(icon)
-	notice_label("Rasta žvaigždės šukė!", Vector2(38, 5), 10, Color("#ffe4aa"))
-	notice_total = notice_label("", Vector2(38, 17), 8, Color("#e0c8b7"))
+	notice_label("Rasta žvaigždės šukė!", Vector2(38, 5), 10, Color("#f6e5c4"))
+	notice_total = notice_label("", Vector2(38, 17), 8, Color("#e8cbbd"))
 	overlay.add_child(notice)
 	notice.hide()
 
@@ -97,7 +97,7 @@ func notice_label(value: String, point: Vector2, pixels: int, tint: Color) -> La
 	return label
 
 func _draw() -> void:
-	draw_rect(Rect2(0, 0, 384, 216), Color("#131528bc"))
+	draw_rect(Rect2(0, 0, 384, 216), Color("#211827ad"))
 	draw_texture(FOLIO, Vector2(66, 21))
 	for id in Progress.TOTAL:
 		var row := floori(id / 4.0) + (3 if progress.has_shard(id) else 0)
