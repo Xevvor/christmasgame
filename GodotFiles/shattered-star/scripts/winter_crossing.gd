@@ -14,6 +14,14 @@ const Keycap := preload("res://scripts/interaction_keycap.gd")
 const BOARD_EAST := preload("res://art/cartoon/signs/east.png")
 const BOARD_WEST := preload("res://art/cartoon/signs/west.png")
 const BOARD_PLAIN := preload("res://art/cartoon/signs/plain.png")
+const CARVINGS := {
+	&"crossroads": preload("res://art/cartoon/signs/carved-crossroads.png"),
+	&"east_exit": preload("res://art/cartoon/signs/carved-east_exit.png"),
+	&"return": preload("res://art/cartoon/signs/carved-return.png"),
+	&"bypass": preload("res://art/cartoon/signs/carved-bypass.png"),
+	&"old_spruce": preload("res://art/cartoon/signs/carved-old_spruce.png"),
+	&"timber": preload("res://art/cartoon/signs/carved-timber.png"),
+}
 const PLAYER_DIAGONALS := preload("res://art/cartoon/traveler-diagonal.png")
 const ELIN_DIAGONALS := preload("res://art/cartoon/elin-diagonal.png")
 const MIKA_DIAGONALS := preload("res://art/cartoon/mika-diagonal.png")
@@ -114,8 +122,8 @@ func populate() -> void:
 	for point in [Vector2(137, 243), Vector2(174, 258), Vector2(267, 234), Vector2(322, 225),
 		Vector2(445, 247), Vector2(495, 216), Vector2(560, 218), Vector2(368, 280)]:
 		place_prop(DRIFT, point, 0)
-	add_sign(&"crossroads", Vector2(176, 191), "Labanoro girios pakraštys", 1, "Į rytus pro žibintus")
-	add_sign(&"east_exit", Vector2(604, 186), "Labanoro girios pakraštys", 1, "Toliau – girios takai")
+	add_sign(&"crossroads", Vector2(176, 191), 1)
+	add_sign(&"east_exit", Vector2(604, 186), 1)
 	var elin := add_villager("Elin", ELIN_ART, ELIN_DIAGONALS, Vector2(216, 184), 0.92,
 		Text.ELIN.start.lines)
 	var mika := add_villager("Mika", MIKA_ART, MIKA_DIAGONALS, Vector2(342, 183), 1.08,
@@ -192,12 +200,12 @@ func place_prop(texture: Texture2D, point: Vector2, radius: float) -> Sprite2D:
 		prop.add_child(body)
 	return prop
 
-func add_sign(id: StringName, point: Vector2, text: String, direction: int, detail: String) -> void:
+func add_sign(id: StringName, point: Vector2, direction: int) -> void:
 	var art := BOARD_EAST if direction == 1 else (BOARD_WEST if direction == -1 else BOARD_PLAIN)
 	var signpost := place_prop(art, point, 0)
 	signpost.scale = Vector2.ONE * 0.125
 	barrier(point, Vector2(8, 7))
-	signs.append({"id": id, "point": point, "text": text, "direction": direction, "detail": detail, "art": art})
+	signs.append({"point": point, "art": CARVINGS[id]})
 
 func add_ground_detail(parent: Node2D, extent: int, lantern := false) -> void:
 	var detail := GroundDetail.new()
