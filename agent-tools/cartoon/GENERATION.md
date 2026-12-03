@@ -35,3 +35,9 @@ godot --headless --path GodotFiles/shattered-star --script "$PWD/agent-tools/car
 ```
 
 DI padėjo rengti originalius pikselinius piešinius, programinį kodą ir patikras. Architektūros pavyzdžiai naudoti tik analizei.
+
+## Veikėjų ir portretų atkūrimas
+
+Nuo v0.0.12 vykdykite `python agent-tools/cartoon/prepare-character-sprites.py` aštuonių krypčių veikėjų piešiniams ir `python agent-tools/cartoon/prepare-character-portraits.py` trims portretams atkurti. Abu skriptai naudoja „Pillow“. Ankstesni veikėjų paruošimo skriptai dokumentuoja senųjų versijų darbo eigą.
+
+24 × 32 celių tvarka išlieka tokia pati. Pirmos trys celės skirtos ramybės animacijai, kitos šešios – žingsniui. Portretai naudoja tas pačias 64 × 64 celes ir esamą akių bei burnos sluoksnių išdėstymą. DI padėjo piešti originalią grafiką, programuoti ir tikrinti. Pateikti išoriniai pavyzdžiai naudoti tik analizei.

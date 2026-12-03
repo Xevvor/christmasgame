@@ -1,5 +1,11 @@
 # Pakeitimų žurnalas
 
+## v0.0.12 · Žiemos veikėjai ir dialogo tęsinys
+
+- Perpiešti Keliautojas, Rūta, Elė ir Mikas. Aštuonių krypčių ėjimas turi aiškias žingsnio pozas, o ramybės kadrai švelniai judina aprangą.
+- Rūtos, Elės ir Miko portretai suderinti su veikėjų apranga bei veidais. Išlaikyti mirksėjimas, žvilgsnis ir kalbos judesiai.
+- Dialogo apačioje įrengtas mažas E ženklas su rodykle. Jis rodomas pasibaigus teksto atskleidimui ir paslepiamas atsiradus pasirinkimams.
+
 ## v0.0.11 · Miestelio stogai, žiemos vėjas ir dialogai
 
 - Miestelio pastatai perpiešti pagal jų paskirtį ir orientaciją. Pietinių pastatų įėjimai yra aikštės pusėje. Stogų sniegas seka šlaitus, o pamatų šešėliai ir takai susieja pastatus su aplinka.

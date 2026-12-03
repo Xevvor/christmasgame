@@ -1,3 +1,9 @@
+## v0.0.12 · Veikėjų ir dialogo ženklo patikra
+
+- Su „Godot 4.7.2“ išbandytas judėjimas ir ramybės animacijos visomis aštuoniomis kryptimis. Patikrintos 288 vientisos veikėjų celės su viršutinėmis ir šoninėmis paraštėmis. Žaidimo vaizde peržiūrėti Žibintų miestelis, Žiemos kryžkelė ir Labanoro girios pakraštys.
+- Rūtos, Elės ir Miko dialogai peržiūrėti visame ekrane. Patikrinta, kad E ženklas išryškėja po teksto atskleidimo, telpa po trumpais ir ilgais tekstais, lieka skaitomas 768 × 432 lange ir slepiasi per pasirinkimus. Dialogo sakinių patikra baigta be klaidų.
+- Patikrintos abi šukės, dovanos atšaukimas ir pakartotinis pokalbis, Tab, F1, nuorodos, kelionės ir „Klampios pusnys“. DI padėjo rengti originalius veikėjų piešinius, programinį kodą ir patikras.
+
 ## v0.0.11 · Aplinkos ir dialogo patikra
 
 - „Godot 4.7.2“ miestelio, kryžkelės ir girios eiga patikrinta 1920 × 1080 viso ekrano režimu ir 768 × 432 lange. Peržiūrėti šiauriniai fasadai, pietinės galinės sienos, užstojimas prie stogo ir slyvų bei mėlynos spalvų palyginimas abiejose aplinkose.

@@ -39,3 +39,11 @@ Išorinius pavyzdžius nagrinėjame dėl konstrukcijos, perspektyvos ir aplinkos
 Stogo skardų arba lentelių eilės ir sniego kraštas projektuojami į tą pačią plokštumą. Kaminai ir karnizai padeda perskaityti šlaito kryptį. Trobelė turi nedidelį vainiką, dviaukštis namas – matomą sijų konstrukciją, salė – stogo antstatą ir įėjimo stogelį su girlianda, dirbtuvės – žemą priestatą ir malkų kiemą. Šešėliai ant sniego derinami prie pamatų, o kliūtys tvirtinamos prie pastatų pagrindo.
 
 Šventinės eglės trijų sekundžių ciklas turi dvylika pozų su skirtinga šakų judėjimo faze. Sniegas ir žaisliukai juda kartu su šakomis. Kamieno pagrindas išlieka stabilus. Slyvų spalvos žurnalas ir radinio juostelė naudoja sendinto žalvario kraštus ir šviesų pergamento atspalvį.
+
+## Žiemos veikėjai ir dialogo tęsinys
+
+Keliautojo melsvai juodi plaukai išlenda iš žieminės kepurės, koralų spalvos šalikas plevėsuoja, o nugaroje matyti kuprinė. Rūta vilki ilgesnį melsvą paltą, nešioja slyvų spalvos kepurę ir dvi vario spalvos kasas. Elę išskiria aukštas bordo gobtuvas, akiniai ir šviesus kailio apvadas. Mikas nešioja žalsvai mėlyną kepurę, trumpą ochros spalvos striukę ir pasiuntinio krepšį.
+
+Kiekvienoje iš aštuonių krypčių šešios ėjimo pozos perteikia pėdos kontaktą, svorio perkėlimą ir prasilenkimą. Rankos juda priešingai kojoms. Audinio judesys truputį vėluoja, o trys ramybės kadrai švelniai keičia laikyseną. Išoriniai personažų pavyzdžiai padėjo analizuoti judesių skaitomumą. Žaidime naudojami savarankiškai piešti siluetai ir pozos.
+
+Dialogo portretai atkartoja veikėjų veidus ir aprangą. Esamas portreto mechanizmas keičia žvilgsnį, mirksėjimą ir burnos pozą pagal tekstą. E ženklas su žalvarine rodykle įleistas į apatinę dialogo lentelės juostą. Jis išryškėja perskaičius visą puslapį, o pasirinkimų metu lieka paslėptas.
