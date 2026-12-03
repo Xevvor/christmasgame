@@ -11,6 +11,7 @@ const INK := Color("#694436")
 const FACE := Color("#f1dab0")
 const LIGHT := Color("#fff1cc")
 const FOLD := Color("#c29059")
+const PAPER_FACE := Rect2i(0, 3, 0, 16)
 
 var rustle := AudioStreamPlayer.new()
 var surface := Control.new()
@@ -45,8 +46,9 @@ func _ready() -> void:
 func set_area_title(value: String) -> void:
 	caption.text = value
 	var face := caption.get_theme_font("font")
-	var pixels := 11
-	while pixels > 9 and face.get_string_size(value, HORIZONTAL_ALIGNMENT_LEFT, -1, pixels).x > 148:
+	var pixels := 10
+	while pixels > 1 and (face.get_string_size(value, HORIZONTAL_ALIGNMENT_LEFT, -1, pixels).x > 148
+			or face.get_height(pixels) > PAPER_FACE.size.y - 2):
 		pixels -= 1
 	caption.add_theme_font_size_override("font_size", pixels)
 	var measured := face.get_string_size(value, HORIZONTAL_ALIGNMENT_LEFT, -1, pixels).x
@@ -88,20 +90,21 @@ func update_paper() -> void:
 	surface.position = Vector2(-revealed, 0)
 	surface.size = Vector2(maxi(1, revealed * 2), 20)
 	surface.visible = revealed > 0
-	caption.position = Vector2(revealed - paper_width * 0.5, 1)
-	caption.size.x = paper_width
+	caption.size = Vector2(paper_width, caption.get_minimum_size().y)
+	caption.position = Vector2(revealed - paper_width * 0.5,
+		roundf(PAPER_FACE.get_center().y - caption.size.y * 0.5))
 	queue_redraw()
 
 func _draw() -> void:
 	if span > 0:
-		draw_rect(Rect2(-span, 3, 2 * span, 14), INK)
-		draw_rect(Rect2(-span, 4, 2 * span, 12), FACE)
-		draw_rect(Rect2(-span, 4, 2 * span, 1), LIGHT)
-		draw_rect(Rect2(-span, 15, 2 * span, 1), FOLD)
+		draw_rect(Rect2(-span, 2, 2 * span, 18), INK)
+		draw_rect(Rect2(-span, 3, 2 * span, 16), FACE)
+		draw_rect(Rect2(-span, 3, 2 * span, 1), LIGHT)
+		draw_rect(Rect2(-span, 18, 2 * span, 1), FOLD)
 		# Nicks in the edge stay at fixed points on the exposed paper.
 		for x in [-24, -9, 17, 33]:
 			if absi(x) < span - 5:
-				draw_rect(Rect2(x, 3 if x % 2 else 16, 2, 1), FACE)
+				draw_rect(Rect2(x, 2 if x % 2 else 19, 2, 1), FACE)
 	var roll_center := maxi(span, 4)
 	draw_texture(LEFT_CURL, Vector2(-roll_center - 6, -1))
 	draw_texture(RIGHT_CURL, Vector2(roll_center - 6, -1))
