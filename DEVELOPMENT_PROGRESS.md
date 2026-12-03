@@ -1,3 +1,11 @@
+## v0.0.10 · Miestelio, pasakojimo ir šukių patikra
+
+- Su „Godot 4.7.2“ išbandytas paleidimas Žibintų miestelyje, 1920 × 1080 viso ekrano vaizdas ir 768 × 432 langas. Patikrinti priėjimai prie trobelės, jos sienų kliūtis, rytinis kelias, grįžimas ir žaidimo eigos išlaikymas. Žibintų, stogų ir tvorų išdėstymas peržiūrėtas žaidimo vaizde.
+- Rūtos portretas juda atskleidžiant tekstą. Uždarius pradinį pokalbį šukė neįteikiama. Patvirtinus pasiūlymą šukė įtraukiama vieną kartą, o pakartotinai atvėrus pokalbį rodomas trumpas patarimas. Patikrintas Elės ir Miko portretų priskyrimas.
+- Patikrintos žurnalo 0/12, 1/12, 2/12, 12/12 ir ne eilės tvarka surinktų šukių būsenos. Neįgyvendintos šukės naudotos tik tikrinimo metu. Patikrinti Tab, Esc, F1, medinės nuorodos ir „Klampios pusnys“.
+- Peržiūrėti visi trys vietovardžiai bei lietuviškų didžiųjų ir mažųjų raidžių su diakritikais eilutės. Keturi perėjimai 60 kadrų per sekundę režimu vietovę pakeitė po 183,3 ms ir atblokavo judesius po 400,0 ms. Garso paleidimas tikrintas techniškai.
+- DI įrankiai naudoti programavimui, originalių pikselinių piešinių rengimui ir patikroms. Šioje versijoje naujų garso failų nėra. Peržiūros vaizdai ir įrašai laikomi vietoje.
+
 ## v0.0.9 · Miestelio ir šukių patikra
 
 - „Godot 4.7.2“ patikrinti miestelio pradinis taškas, kelias į rytus, pokalbis su Rūta, abi pamokomosios šukės ir grįžimas su tuo pačiu veikėju. Visos dvylika šukių tapatybių priimamos po kartą, neleistini numeriai atmetami, o surinktų šukių kaukė atkuriama iš vieno sveikojo skaičiaus.

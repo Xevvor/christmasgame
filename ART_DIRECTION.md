@@ -21,3 +21,13 @@ Senoji eglė išlaiko 78 × 89 taškų drobę ir kamieno atramos tašką. Atskir
 Miestelio sniegas šiltesnis nei kryžkelėje ir girioje. Penkis medinius pastatus su gintariniais langais jungia rausvas aikštės grindinys ir žibintais pažymėtas rytinis kelias. Aikštę žymi papuošta eglė. Miestelio grindys ir dekoracijos piešiamos gimtuoju pasaulio masteliu.
 
 Miestelio išteklius atkuria `uv run --no-project --with pillow python agent-tools/cartoon/prepare-town.py`. Pergamento galai sudėti iš dviejų atskirų ranka sužymėtų 12 × 22 pikselių piešinių. Juos atkuria `prepare-scroll-curls.py`, o šukės piešinį ir skambesį – `prepare-star-shard.py` tame pačiame aplanke.
+
+## Žibintų miestelio ir žvaigždės piešiniai
+
+Keturi fasadų planai – trobelė, namas su priestatu, dirbtuvės ir susirinkimų namai. Stogo šlaitai, išsikišę karnizai, matomi šoniniai fasadai, įgilinti langai ir pamatų šešėliai suteikia pastatams tūrio. Kiekvieno stogo sniego sluoksnis piešiamas pagal jo šlaitus. Takai siaurėja prie slenksčių, tvorų tiesės ir posūkiai žymi sklypus. Miestelio žibintai pakaitomis nukreipti į gatvę ar aikštę, o šviesa piešiama po liepsna. Eglės kamienas ir apatinės šakos išlaiko atramą, trys kadrai judina viršutinę lają ir perkelia žaisliukų atšvaitus.
+
+Rūta vilki melsvą paltą, slyvų atspalvio kepurę ir koralų spalvos šaliką. Veide naudojami šilti rausvi odos tonai, o vario spalvos kasos sieja pasaulio piešinį ir portretą. Portretas naudoja esamas mirksėjimo, išraiškos ir kalbėjimo celes.
+
+Dangaus žurnalo apvadą sudaro nevienodas audinio kraštas, žvaigždynų gijos ir žalvario ornamentai. Dvylikos šukių lūžiai išpiešti atskirai ir turi tamsią bei auksinę būsenas. Pranešimo juostelė kartoja žurnalo spalvas. Pasaulio šukės piešinį papildo švelni aureolė ir aukštyn kylančios nevienodos kibirkštys.
+
+Piešinius atkuria `prepare-town.py`, `prepare-ruta.py` ir `prepare-celestial-art.py`. Jie naudoja „Pillow“ ir peržiūros mastelio nekeičia. Žr. [atkūrimo pastabas](agent-tools/cartoon/GENERATION.md).

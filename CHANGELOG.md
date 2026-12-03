@@ -1,5 +1,12 @@
 # Pakeitimų žurnalas
 
+## v0.0.10 · Miestelio apdaila ir dangaus žurnalas
+
+- Žibintų miestelyje perpiešti keturi pastatų tipai su šoniniais fasadais, stogų sniego sluoksniais ir šešėliais. Aikštę su prieigomis jungia vingiuoti takai, tvoros žymi sklypus, žibintai nukreipti į gatvę, o šventinės eglės laja lengvai juda.
+- Rūta turi atskirus pasaulio piešinius ir animuojamą portretą. Ji paaiškina, kur rado šukę ir kodėl jos ieškoma. Pirmoji šukė įteikiama tik žaidėjui patvirtinus pasiūlymą.
+- Tab atveria perpieštą dangaus žurnalą su dvylika individualių žvaigždės šukių. Apie radinį praneša animuojama juostelė su surinktų šukių skaičiumi. Girios šukę apšviečia aureolė ir kylančios kibirkštys.
+- Vietovardžio pergamento vidurys pritaikytas lietuviškiems diakritiniams ženklams. Apvado piešiniai ir perėjimų laikas išsaugoti.
+
 ## v0.0.9 · Žibintų miestelis ir Kelrodė žvaigždė
 
 - Kelionė prasideda Žibintų miestelyje. Apšviestas kelias jungia miestelį, Žiemos kryžkelę ir Labanoro girios pakraštį abiem kryptimis.

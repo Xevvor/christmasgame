@@ -10,3 +10,17 @@ Veikėjų ir miško grafika parengta šiam projektui. Kuriant išteklius buvo pa
 - `prepare-dialogue-chirp.py` parengia ankstesnį CC0 mėginį iš nurodyto šaltinio archyvo.
 
 Parengti ištekliai yra Godot projekte. Norint žaisti šių komandų vykdyti nereikia.
+
+## Miestelis, Rūta ir dangaus žurnalas
+
+Iš saugyklos šaknies vykdykite šias komandas su „Python“ aplinka, kurioje įdiegta `Pillow`:
+
+```powershell
+python agent-tools/cartoon/prepare-town.py
+python agent-tools/cartoon/prepare-ruta.py
+python agent-tools/cartoon/prepare-celestial-art.py
+godot --headless --path GodotFiles/shattered-star --import
+```
+
+Skriptai atkuria originalias PNG celes iš pikselių paletių ir kontūrų aprašų. Žurnalo šukių celės 88 × 96, keturi stulpeliai. Eilės 0–2 skirtos šešėliams, eilės 3–5 – auksui. Numeruojama iš kairės į dešinę. Celių tvarka siejama su šukių tapatybėmis. DI naudotas programavimui, piešinių rengimui ir patikroms.
+

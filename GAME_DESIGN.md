@@ -17,3 +17,11 @@ Kiekviena vietovė turi savitą paletę, erdvių išdėstymą ir paskirtį. Atvi
 `crossing_display.gd` vienai sesijai saugo `ShardProgress` ir perduoda tą pačią būseną visoms vietovėms. Dvylikos bitų kaukė turi pastovią tapatybę kiekvienai šukei ir atmeta pakartotinius surinkimus. Failų išsaugojimas dar neįdiegtas. Pirmąją šukę galima priimti Rūtos pokalbyje, antrąją paimti priėjus už Senosios eglės. Tab perjungia žvaigždės langą, Esc jį užveria, o atvertas langas pristabdo veikėjo judesį ir pokalbio įvestį.
 
 Pergamento kraštai susukami per 300 ms ir išvyniojami per 340 ms. Pasaulio blukimas ir perėjimai vyksta lygiagrečiai. Sutraukus lapą įrašomas paskutinės pasiektos vietovės pavadinimas.
+
+## Žibintų miestelis ir pirmoji šukė
+
+Miestelis ir Rūta yra originalūs „Shattered Star“ papildymai. Prie miestelio eglės Rūta randa sniege šiltą šukę. Ji pasakoja apie žinią iš Kalėdų Senelio dirbtuvių ir Grinčo raštelį. Tik perskaitęs pasiūlymą ir pasirinkęs „Priimti šukę“, žaidėjas gauna šukę. Uždarius pokalbį anksčiau, įžanga kartojama. Atsiėmus šukę, Rūta trumpai nurodo kelią į girią.
+
+Oficialioje istorijoje Kelrodė žvaigždė užgęsta gruodžio 23-iosios naktį virš Senelio dirbtuvių, o elniai netenka kelrodžio. Grinčo žemėlapis ir raštelis nustato dvylikos šukių tikslą iki Kūčių vidurnakčio. Laikmatis žaidime nenaudojamas. Penkiasdešimties metų senumo mįslė ir Grinčo motyvai lieka atviri. Aikštės eglės viršūnėje yra paprastas papuošalas.
+
+Žvaigždės žurnalo atlase kiekviena celė atitinka pastovų šukės numerį (0–11). Trys eilės rodo trūkstamas šukes, tolesnės trys – auksines. Žaidime šiuo metu gaunamos 0 (Rūtos dovana) ir 1 (už Senosios eglės). Kiti numeriai rezervuoti būsimam turiniui.
