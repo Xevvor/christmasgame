@@ -13,3 +13,5 @@ Dabartiniai pokalbio ir lentelės pakėlimo garsai sukurti šiam projektui vieti
 v0.0.8 pergamento garsai, įrėžtų antraščių pikselinės raidės ir naujų medžių piešiniai sukurti šiam projektui. Lentų paaiškinimams naudotas esamas „IBM Plex Sans“ pagal aukščiau nurodytą licenciją. Trečiųjų šalių garso įrašai nepridėti.
 
 Miestelio pastatai, tvoros, eglės kadrai, Rūtos piešiniai, dangaus žurnalas ir šukės dalelių grafika sukurti šiam projektui. Rūtos dialogui ir toliau naudojamas esamas projekto balsą imituojantis garso išteklius.
+
+v0.0.13 olos, varveklių, veikėjų, portretų ir sąsajos piešiniai bei nauji garsai parengti šiam projektui. Žaidimo ekrano vaizdai užfiksuoti iš veikiančio projekto. Išoriniai vaizdiniai pavyzdžiai naudoti analizei ir į saugyklą neįtraukti. Kuriant originalius išteklius naudoti DI įrankiai.

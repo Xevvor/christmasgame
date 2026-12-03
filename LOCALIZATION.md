@@ -5,7 +5,7 @@ Numatytoji žaidimo kalba – lietuvių. Veikėjai vadinami Ele ir Miku. Vardini
 | Terminas | Vartojimas |
 | --- | --- |
 | Kelrodė žvaigždė | Tikrinis žvaigždės pavadinimas. „Kas nutiko Kelrodei žvaigždei?“ |
-| Dvylika žvaigždės šukių | Visos istorijos tikslas. Dabartinėje atkarpoje šukės dar nerenkamos. |
+| Dvylika žvaigždės šukių | Visos istorijos tikslas. Dabartinėje atkarpoje galima surinkti dvi šukes. |
 | Kūčių vidurnaktis | Pasakojimo terminas, žaidime nėra laikmačio. |
 | Grinčas, Kalėdų Senelis, Ledinis kalnas | Oficialūs vardai. Vartojame „Grinčo ola Lediniame kalne“. |
 | Užburtas eglių miškas, užšalę ežerai, griūvantys ledo tiltai | Oficialios istorijos vietos. Kelias į eglyną dar užverstas. |
@@ -19,3 +19,5 @@ Peržiūrėti Elės atsakymai į visus klausimus ir trumpesnis Miko pokalbis. Ž
 Nuorodos skaitomos paspaudus sąveikos klavišą. Kryžkelės lentelės rodo kelią į Labanoro girios pakraštį. Girioje pažymėti grįžimo kelias, Šiaurinis takas, Senoji eglė ir užverstas kelias į Užburtą eglių mišką.
 
 **Žibintų miestelis** – pradinė vietovė su aikšte ir dirbtuvėmis. Rūta supažindina su Kelrodės žvaigždės šukėmis. Skaičius „Surinkta“ rodo visos žvaigždės, o ne vienos vietovės pažangą.
+
+**Varveklių ola** – išgalvota vietovė į vakarus nuo Žibintų miestelio. Joje įgyvendintas antrasis oficialus Grinčo trukdis „Varvekliai“.

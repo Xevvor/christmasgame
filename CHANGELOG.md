@@ -2,8 +2,8 @@
 
 ## v0.0.13 · Varveklių ola
 
-- Vakarinis Žibintų miestelio takas veda į trumpą ledo olą su užšalusia kaskada.
-- Įgyvendintas antras Grinčo trukdis. Priartėjęs prie varveklio veikėjas išgirsta ledo traškesį. Varveklis dreba, o po vienos sekundės pradeda kristi. Smūgio vietoje veikėjas trumpam sustingsta.
+- Vakarinis Žibintų miestelio takas veda į Varveklių olą. Originaliame piešinyje ledą supa skalūno uolų sluoksniai, ties anga matyti sniegas, o takas baigiasi užšalusia kaskada.
+- Įgyvendintas antras Grinčo trukdis. Priartėjęs prie varveklio veikėjas išgirsta ledo traškesį. Varveklis dreba, o po vienos sekundės pradeda kristi. Varveklis sudūžta ir 0,45 s sustabdo pažymėtoje smūgio vietoje likusį veikėją. Grįžus į olą varvekliai atkuriami. Visų šešių varveklių vienos sekundės uždelsimas patikrintas 60 Hz fizikos režimu.
 
 ## v0.0.12 · Žiemos veikėjai ir dialogo tęsinys
 

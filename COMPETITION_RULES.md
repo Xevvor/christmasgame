@@ -29,4 +29,4 @@ Grinčas nusileido iš olos Lediniame kalne. Žemėlapis veda prie užšalusių 
 
 ## Žaidimo apimtis
 
-„Shattered Star · Sudužusi žvaigždė“ yra projekto pavadinimas. v0.0.6 pristato istorijos pradžią, dvi vietoves ir pirmąjį trukdį. Vėlesnės vietovės ir istorijos pabaiga dar kuriamos. Istorijos terminas išlaikytas pokalbiuose, o realaus laiko atgalinis skaičiavimas žaidime nenaudojamas. Penkiasdešimties metų paslaptis lieka neatskleista.
+„Shattered Star · Sudužusi žvaigždė“ yra projekto pavadinimas. v0.0.13 pristato istorijos pradžią, keturias žaidžiamas vietoves, dvi iš dvylikos šukių ir pirmuosius du Grinčo trukdžius. Istorijos pabaiga dar kuriama. Istorijos terminas išlaikytas pokalbiuose, o realaus laiko atgalinis skaičiavimas žaidime nenaudojamas. Penkiasdešimties metų paslaptis lieka neatskleista.

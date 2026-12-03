@@ -2,12 +2,15 @@
 
 **v0.0.13** – kalėdinio nuotykių žaidimo pradžia, kuriama konkursui „TECHIN Kalėdų vibe coding 2026“.
 
-Grinčas sudaužė Kelrodę žvaigždę į dvylika šukių. Pradėk Žibintų miestelyje: išklausyk Rūtos pasakojimą aikštėje, pasirink „Priimti šukę“ ir keliauk į rytus per Žiemos kryžkelę link Labanoro girios pakraščio.
+Gruodžio 23-iosios naktį virš Kalėdų Senelio dirbtuvių užgeso Kelrodė žvaigždė. Grinčas ją suskaldė į dvylika šukių. Jas reikia surasti iki Kūčių vidurnakčio, kad elniai vėl rastų kelią. Ką Kalėdų Senelis padarė prieš penkiasdešimt metų, tebėra paslaptis.
 
-## Kaip paleisti
+Žaidimas kuriamas konkurso metu. Dabar galima aplankyti keturias vietoves ir surinkti dvi iš dvylikos šukių. Tab atveria žvaigždės rekonstrukciją. Surinktos šukės išlieka keliaujant, kol žaidimas nepaleidžiamas iš naujo. Istorijos pabaiga dar kuriama.
 
-1. Atverk `GodotFiles/shattered-star/project.godot` su **Godot 4.7**.
-2. Paleisk projektą klavišu **F5**. Norint žaisti visu ekranu, žaidimas turi veikti atskirame lange. Prireikus išjunk įterptąjį žaidimo vaizdą Godot redaktoriuje.
+## Kaip atsisiųsti ir paleisti
+
+1. [Atsisiųsk projekto ZIP](https://github.com/Xevvor/christmasgame/archive/refs/heads/main.zip) ir išskleisk arba klonuok šią saugyklą.
+2. Projekto tvarkytuvėje importuok `GodotFiles/shattered-star/project.godot`. Naudok **Godot 4.7.2**. Projektas naudoja „Compatibility“ atvaizdavimą.
+3. Paspausk **F5**. Norint žaisti visu ekranu, paleisk žaidimą atskirame lange. Prireikus išjunk įterptąjį žaidimo vaizdą redaktoriuje.
 
 | Klavišai | Veiksmas |
 | --- | --- |
@@ -19,17 +22,39 @@ Grinčas sudaužė Kelrodę žvaigždę į dvylika šukių. Pradėk Žibintų mi
 | F1 | Atverti arba užverti valdymo kortelę |
 | F11 | Įjungti arba išjungti viso ekrano režimą |
 
-Girioje rinkis trumpesnį pietinį taką per pusnis arba ilgesnį šiaurinį taką. Už Senosios eglės slypi antroji šukė. Vakarų keliu galima grįžti į kryžkelę ir miestelį. Šioje versijoje pasiekiamos dvi iš dvylikos šukių. Surinktos šukės išlieka keliaujant, kol žaidimas nepaleidžiamas iš naujo.
+## Kur keliauti
 
-Vakarinis miestelio takas veda į Varveklių olą. Priartėjus prie kabančio varveklio, jis sudreba ir po sekundės pradeda kristi. Pasitrauk iš pažymėtos smūgio vietos. Į miestelį grįši pro tą pačią angą.
+| Vietovė | Ką joje rasi |
+| --- | --- |
+| Žibintų miestelis | Čia prasideda kelionė. Aikštėje pasikalbėk su Rūta. Ji pasiūlys pirmąją šukę. |
+| Žiemos kryžkelė | Eik į rytus iš miestelio. Kryžkelėje sutiksi Elę ir Miką, o lentelės parodys kelią toliau. |
+| Labanoro girios pakraštys | Už kryžkelės rinkis šiaurinį arba pietinį taką. Antroji šukė slepiasi girios pakraštyje. |
+| Varveklių ola | Iš miestelio eik vakarų (kairiuoju) taku. Ola vingiuoja iki užšalusios kaskados. Grįžk pro tą pačią angą. |
+
+## Grinčo trukdžiai
+
+| Grinčo trukdis | Būsena | Vieta |
+| --- | --- | --- |
+| 1. Klampios pusnys | Įgyvendintas. Pusnyje veikėjas juda perpus lėčiau. | Labanoro girios pakraštys |
+| 2. Varvekliai | Įgyvendintas. Priartėjus varveklis dreba ir po sekundės pradeda kristi. | Varveklių ola |
+
+[Oficialios užduotys, patikros ir įgyvendinimo įrašai](GRINCO_CHALLENGES.md).
 
 ## Žaidimo vaizdai
 
-![Pokalbis su Ele Žiemos kryžkelėje](screenshots/v006-kryzkele.png)
+![Žibintų miestelio aikštė](screenshots/v013-zibintu-miestelis.png)
 
-![Senoji eglė Labanoro girios pakraštyje](screenshots/v006-giria.png)
+![Rūtos pokalbis su portretu](screenshots/v013-ruta.png)
 
-![Įrėžta medinė nuoroda](screenshots/v006-nuoroda.png)
+![Žiemos kryžkelė](screenshots/v013-ziemos-kryzkele.png)
+
+![Labanoro girios pakraštys ir Senoji eglė](screenshots/v013-labanoro-giria.png)
+
+![Kelrodės žvaigždės rekonstrukcija](screenshots/v013-kelrode-zvaigzde.png)
+
+![Varveklių olos anga](screenshots/v013-varvekliu-ola.png)
+
+![Krintantis varveklis ir jo smūgio vieta](screenshots/v013-krintantis-varveklis.png)
 
 ## Dokumentacija
 

@@ -15,12 +15,18 @@ Labanoro girios pakraštyje yra penkios pusnys. Judėjimo zona sutampa su matomu
 | Persidengusios pusnys | 38 tšk./s |
 | Šiaurinis / pietinis maršrutas | 4,20 s / 4,68 s |
 
-Išlipus iš pusnies ir grįžus į kryžkelę atkuriamas įprastas greitis. Įgyvendinimas įtrauktas į v0.0.6. Pagrindinis [trukdžio įrašas](https://github.com/Xevvor/christmasgame/commit/1c1499b), [šiaurinės pusnies papildymas](https://github.com/Xevvor/christmasgame/commit/e1570b9).
+Pakartotinėje v0.0.13 patikroje išmatuota 76 tšk./s ant įprasto paviršiaus ir 38 tšk./s pusnyje. Išlipus iš pusnies ir grįžus į kryžkelę atkuriamas įprastas greitis. Įgyvendinimas įtrauktas į v0.0.6. Pagrindinis [trukdžio įrašas](https://github.com/Xevvor/christmasgame/commit/1c1499b), [šiaurinės pusnies papildymas](https://github.com/Xevvor/christmasgame/commit/e1570b9).
 
-## 2 · Varvekliai
+## 2. Varvekliai
+
+Paskelbta 2026 m. gruodžio 3 d. Įgyvendinta v0.0.13.
 
 > „2 Grinčo trukdis: Varvekliai. Grinčas apkalė uolas aštriais varvekliais. Užduotis: veikėjui priartėjus, varveklis sudreba ir po sekundės nukrenta.“
 
-- Įgyvendinimas. Į Varveklių olą veda vakarinis Žibintų miestelio takas. Šeši varvekliai kabo ant uolų iškyšų. Priartėjus prie varveklio, jis matomai dreba ir pradeda kristi lygiai po sekundės. Drebant ant ledo matyti smūgio vieta.
-- Smūgis. Varveklis sudūžta, o jo smūgio zonoje užsibuvęs veikėjas trumpam sustingsta. Varvekliui nukritus pavojus toje vietoje praeina. Grįžus į olą, varvekliai atkuriami.
-- Patikra. Visiems šešiems varvekliams nuo drebėjimo pradžios iki kritimo užfiksuota 60 fizikos žingsnių esant 60 Hz. Išbandyti smūgis, judesio atgavimas, kelias iki užšalusios kaskados ir grįžimas į miestelį.
+Iš Žibintų miestelio eik vakariniu taku į **Varveklių olą**. Prie tako kabo šeši varvekliai. Priartėjus per 41–50 pasaulio pikselių nuo smūgio centro (pagal varveklį), varveklis ima matomai drebėti. Praėjus vienai fizikos laiko sekundei, prasideda kritimas.
+
+Žaidimo papildymai: įspėjamasis ledo traškesys ir apskritimas drebėjimo metu žymi smūgio vietą. Nukritęs varveklis sudūžta. Jeigu veikėjas lieka 14 pikselių spinduliu nuo smūgio centro, jo judesiai sustabdomi 0,45 s. Atsitraukęs žaidėjas gali saugiai praeiti pro sudužusį varveklį. Varvekliai atkuriami įėjus į olą iš naujo.
+
+Su „Godot 4.7.2“ nuo drebėjimo pradžios iki kritimo visiems šešiems varvekliams išmatuota **60 fizikos žingsnių esant 60 Hz (1,000 s)**. Patikrinta smūgio zona, išvengimas, judesio atgavimas, kelias iki kaskados, grįžimas ir pakartotinis įėjimas.
+
+[Trukdžio įrašas](https://github.com/Xevvor/christmasgame/commit/1a9ad5e) · [Varveklio kodas](GodotFiles/shattered-star/scripts/falling_icicle.gd) · [Olos scena](GodotFiles/shattered-star/icicle_cave.tscn) · [Olos išdėstymas](GodotFiles/shattered-star/scripts/icicle_cave.gd)

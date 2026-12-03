@@ -11,3 +11,7 @@ agent-tools/cartoon/verification/*.tmp
 *.pfx
 agent-tools/cartoon/verification-v*/*.tmp
 agent-tools/audio-previews/bak/
+
+# Vietiniai etalonai ir peržiūros medžiaga
+agent-tools/Ref/
+agent-tools/cartoon/v*-local/

@@ -49,3 +49,7 @@
 - **v0.0.4 ir ankstesnės versijos.** Žiemos kryžkelės prototipas, veikėjų judėjimas, sniegas, žibintai ir pirmieji pokalbiai.
 
 Žaidimą kuria vienas konkurso dalyvis. DI įrankiai naudoti kuriant ir tikrinant kodą bei rengiant išteklius.
+
+## v0.0.13 · Skelbimo patikra
+
+Iš švaraus archyvo su „Godot 4.7.2“ patikrinti importas, paleidimas, kelionės per keturias vietoves, abiejų šukių surinkimas, dialogo puslapiai ir abi oficialios užduotys. Išmatuota 76 tšk./s ant įprasto paviršiaus ir 38 tšk./s pusnyje. Visų šešių varveklių drebėjimas iki kritimo truko 1,000 s. Patikrinta, kad pasitraukus iš žiedo smūgis veikėjo nesustabdo. Patikrinti nuorodų ir varveklių garso įvykių paleidimai. Garsų kokybė klausantis nevertinta.
