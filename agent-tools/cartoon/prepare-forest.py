@@ -1,7 +1,7 @@
 """Draw native-resolution forest props and walkable snow silhouettes."""
 
 from pathlib import Path
-from PIL import Image, ImageDraw
+from PIL import Image, ImageChops, ImageDraw
 
 OUT = Path(__file__).resolve().parents[2] / "GodotFiles/shattered-star/art/cartoon/forest"
 OUT.mkdir(exist_ok=True)
@@ -93,14 +93,13 @@ for edge, needles, caps in boughs:
     draw.line(needles[8:14], fill="#326970", width=2)
     for cap in caps:
         draw.polygon(cap, fill=shade)
-        upper = [(x, y - 2) for x, y in cap]
-        draw.polygon(upper, fill="#b8c2ec")
-        # Clip the warm upper snow to the cap instead of extending its silhouette.
+        # Keep each highlight inside the cap, exposing a cool lip underneath.
         mask = Image.new("1", tree.size)
-        mask_draw = ImageDraw.Draw(mask)
-        mask_draw.polygon(cap, fill=1)
-        mask_draw.polygon([(x, y + 3) for x, y in reversed(cap)], fill=0)
-        tree.paste(light, (0, 0, *tree.size), mask)
+        ImageDraw.Draw(mask).polygon(cap, fill=1)
+        for lift, color in [(1, "#b8c2ec"), (3, light)]:
+            highlight = Image.new("1", tree.size)
+            ImageDraw.Draw(highlight).polygon([(x, y - lift) for x, y in cap], fill=1)
+            tree.paste(color, (0, 0, *tree.size), ImageChops.logical_and(mask, highlight))
 
 tree.save(OUT / "old-spruce.png")
 
