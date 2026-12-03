@@ -1,5 +1,12 @@
 # Pakeitimų žurnalas
 
+## v0.0.8 · Pergamentas ir žiemos giria
+
+- Visos šešios medinės nuorodos gavo atskirus piešinius su įrėžtomis antraštėmis ir lietuviškais paaiškinimais.
+- Vietovės vardas rodomas skirtingo pločio pergamente. Jo galai susisuka išvykstant ir išsivynioja atvykus, kartu skamba du tylūs popieriaus efektai.
+- Mažesnis E ženklas pamažu pasirodo prie nuorodos viršaus. Pokalbių ženklai išliko.
+- Labanoro girioje tarp eglių auga pušys, beržai ir keli ąžuolai. Išsaugoti Senosios eglės piešinys ir „Klampios pusnys“.
+
 ## v0.0.7 · Vietovių ir nuorodų apdaila
 
 - Medinėse nuorodose aiškiau atskirti vietovių vardai ir paaiškinimai. „IBM Plex Sans“ raidės išlaiko lietuviškus diakritinius ženklus.

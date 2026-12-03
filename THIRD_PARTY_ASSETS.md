@@ -9,3 +9,5 @@
 | Godot AI priedas | Priedo autoriai · [Licencijos tekstas](GodotFiles/shattered-star/addons/godot_ai/LICENSE) | MIT. Pagalbinė kūrimo programinė įranga. |
 
 Dabartiniai pokalbio ir lentelės pakėlimo garsai sukurti šiam projektui vietinės sintezės būdu. [Garso ištekliai](AUDIO_ASSETS.md)
+
+v0.0.8 pergamento garsai, įrėžtų antraščių pikselinės raidės ir naujų medžių piešiniai sukurti šiam projektui. Lentų paaiškinimams naudotas esamas „IBM Plex Sans“ pagal aukščiau nurodytą licenciją. Trečiųjų šalių garso įrašai nepridėti.

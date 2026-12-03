@@ -1,3 +1,11 @@
+## v0.0.8 · Pergamento, nuorodų ir medžių patikra
+
+- Patikrintos visos šešios nuorodos, jų garso grotuvai ir užvėrimas E arba Esc. Peržiūrėti ilgi užrašai, lietuviški ženklai, E ženklo blukimas, dialogas bei F1 kortelė.
+- Keturiais perėjimais abiem kryptimis 60 kadrų per sekundę bandyme vietovė pakeista po 183,3 ms, o judesiai atblokuoti po 400,0 ms. Tie patys rezultatai gauti v0.0.7 ir v0.0.8. Pergamento ritinėliai juda lygiagrečiai 180 ir 200 ms pasaulio blukimui. Užrašą dengia kirpimo sritis, todėl raidžių mastelis nekinta.
+- Peržiūrėta 1920 × 1080 viso ekrano režimu bei 768 × 432 ir 1152 × 648 languose. Patikrinta nauja scena iš naujo paleidus žaidimo vaizdą.
+- Visos 64 paprastų medžių atramos išliko savo koordinatėse. Patikrintos kamienų kliūtys, šešėlių atramos, įėjimai ir nuorodos. Senosios eglės kamienas tebestabdo veikėją, o šiaurinėje pusnyje išmatuota 38 tšk./s.
+- DI įrankiai naudoti programavimui, piešinių ir garso generavimo skriptams bei patikroms. Garso failai ir jų atkūrimas patikrinti techniškai.
+
 # Kūrimo ir patikrų istorija
 
 - **v0.0.7 · Vietovių ir nuorodų apdailos patikra.** Su „Godot 4.7.2“ patikrinti ilgi lietuviški užrašai, pakartotinis nuorodų atvėrimas, užvėrimas E ir Esc, dialogas, F1 kortelė ir keturi perėjimai tarp vietovių su tuo pačiu veikėju. Senosios eglės kamienas tebestabdo veikėją, o šiaurinėje pusnyje išmatuotas 38 tšk./s greitis. Vaizdas peržiūrėtas 1920 × 1080 viso ekrano režimu ir 768 × 432 bei 1152 × 648 languose. DI įrankiai naudoti programavimui, Senosios eglės piešiniui, garso sintezei ir patikroms.
