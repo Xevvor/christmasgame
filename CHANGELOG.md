@@ -1,6 +1,6 @@
 # Pakeitimų žurnalas
 
-## Vietovių ir nuorodų apdaila (v0.0.6)
+## v0.0.7 · Vietovių ir nuorodų apdaila
 
 - Medinėse nuorodose aiškiau atskirti vietovių vardai ir paaiškinimai. „IBM Plex Sans“ raidės išlaiko lietuviškus diakritinius ženklus.
 - Senoji eglė perpiešta pagal aplinkinių eglių kontūrus, spalvas ir sniego kepures. Kamieno vieta ir kliūtis išliko.
