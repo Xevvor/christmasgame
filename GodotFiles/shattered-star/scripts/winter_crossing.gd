@@ -10,7 +10,7 @@ const ConversationMarker := preload("res://scripts/conversation_marker.gd")
 const Text := preload("res://scripts/winter_text.gd")
 const Typography := preload("res://scripts/ui_type.gd")
 const SignReader := preload("res://scripts/sign_reader.gd")
-const Keycap := preload("res://scripts/interaction_keycap.gd")
+const SignPrompt := preload("res://scripts/sign_prompt.gd")
 const BOARD_EAST := preload("res://art/cartoon/signs/east.png")
 const BOARD_WEST := preload("res://art/cartoon/signs/west.png")
 const BOARD_PLAIN := preload("res://art/cartoon/signs/plain.png")
@@ -56,7 +56,7 @@ var help_tween: Tween
 var hud := Control.new()
 var signs: Array[Dictionary] = []
 var sign_reader := SignReader.new()
-var sign_hint := Keycap.new()
+var sign_hint := SignPrompt.new()
 var incoming_player: Player
 var entrance := &"start"
 var transitioning := false
@@ -205,7 +205,7 @@ func add_sign(id: StringName, point: Vector2, direction: int) -> void:
 	var signpost := place_prop(art, point, 0)
 	signpost.scale = Vector2.ONE * 0.125
 	barrier(point, Vector2(8, 7))
-	signs.append({"point": point, "art": CARVINGS[id]})
+	signs.append({"point": point, "art": CARVINGS[id], "sprite": signpost})
 
 func add_ground_detail(parent: Node2D, extent: int, lantern := false) -> void:
 	var detail := GroundDetail.new()
@@ -250,8 +250,7 @@ func build_interface() -> void:
 		controls_card.hide()
 
 	add_child(prompt)
-	hud.add_child(sign_hint)
-	sign_hint.hide()
+	add_child(sign_hint)
 	hud.add_child(sign_reader)
 	sign_reader.closed.connect(func():
 		player.input_locked = false
@@ -342,12 +341,13 @@ func _process(delta: float) -> void:
 	nearby = nearest_villager()
 	var ready_to_interact := speaker == null and reopen_delay == 0.0 and not sign_reader.visible
 	var signpost := nearest_sign(nearby) if ready_to_interact else {}
-	sign_hint.visible = not signpost.is_empty()
-	if sign_hint.visible:
-		sign_hint.position = (get_viewport().get_canvas_transform() * signpost.point).round() - Vector2(0, 22)
+	sign_hint.track(signpost.get("sprite"), delta)
 	if sign_hint.visible or sign_reader.visible:
 		prompt.amount = 0.0
-	prompt.track(nearby if ready_to_interact and signpost.is_empty() else null, delta)
+		prompt.hide()
+	else:
+		prompt.track(nearby if ready_to_interact else null, delta)
+
 
 func _input(event: InputEvent) -> void:
 	if transitioning:
@@ -401,7 +401,7 @@ func _input(event: InputEvent) -> void:
 	if not signpost.is_empty():
 		controls_card.hide()
 		help_hint.hide()
-		sign_hint.hide()
+		sign_hint.clear()
 		prompt.hide()
 		player.input_locked = true
 		sign_reader.read_sign(signpost)
@@ -449,7 +449,7 @@ func prepare_departure() -> void:
 		end_dialogue()
 	dialogue.hide()
 	sign_reader.reset()
-	sign_hint.hide()
+	sign_hint.clear()
 	prompt.hide()
 	hud.hide()
 	player.input_locked = true
