@@ -53,8 +53,27 @@ func populate() -> void:
 	var mentor := add_villager("Rūta", ELIN_ART, ELIN_DIAGONALS, Vector2(228, 194), 0.86,
 		["Grinčas sudaužė Kelrodę žvaigždę į dvylika šukių. Be jos Kalėdų Senelio elniai pasiklys.",
 		"Surask visas šukes iki Kūčių vidurnakčio. Apšviestas kelias į rytus veda į Žiemos kryžkelę."])
+	mentor.branches = {
+		"start": {
+			"lines": mentor.lines,
+			"choices": [
+				{"text": "Paimti šukę", "target": "gift", "importance": &"story",
+					"event": give_shard.bind(mentor)},
+			],
+		},
+		"gift": {
+			"lines": ["Radau ją prie dirbtuvių. Paspausk Tab ir apžiūrėk žvaigždę.",
+				"Girios pakraštyje žvilgtelėk už Senosios eglės. Ten mačiau panašią šviesą."],
+		},
+	}
+	if shards.has_shard(ShardProgress.FIRST_GIFT):
+		mentor.branches["start"] = mentor.branches["gift"]
 	mentor.sprite.self_modulate = Color("#dce8aa")
 	build_player()
+
+func give_shard(mentor: Villager) -> void:
+	if award_shard(ShardProgress.FIRST_GIFT):
+		mentor.branches["start"] = mentor.branches["gift"]
 
 func cabin(art: Texture2D, point: Vector2) -> void:
 	place_prop(art, point, 0)

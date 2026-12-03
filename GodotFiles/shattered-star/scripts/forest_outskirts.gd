@@ -161,6 +161,7 @@ func populate() -> void:
 	add_drift(Vector2(481, 222), HOLLOW)
 	add_drift(Vector2(214, 149), NORTH_LIP)
 	build_player()
+	place_shard(ShardProgress.OLD_SPRUCE, Vector2(419, 151))
 
 func add_drift(point: Vector2, art: Texture2D) -> void:
 	var patch := DeepSnow.new()

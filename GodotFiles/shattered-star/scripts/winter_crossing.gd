@@ -2,6 +2,8 @@ extends Node2D
 
 signal travel_requested(destination: String, entrance: StringName)
 
+const ShardProgress := preload("res://scripts/shard_progress.gd")
+const StarFragment := preload("res://scripts/star_fragment.gd")
 const Player := preload("res://scripts/player.gd")
 const Villager := preload("res://scripts/villager.gd")
 const WindTree := preload("res://scripts/wind_tree.gd")
@@ -44,6 +46,7 @@ const LEAVE_DISTANCE := 46.0
 @onready var world: Node2D = $World
 @onready var interface: CanvasLayer = $Interface
 var player: Player
+var shards := ShardProgress.new()
 var villagers: Array[Villager] = []
 var nearby: Villager
 var speaker: Villager
@@ -78,6 +81,25 @@ func _ready() -> void:
 	snowfall.z_index = 1
 	add_child(snowfall)
 	build_interface()
+
+func award_shard(id: int) -> bool:
+	if not shards.collect(id):
+		return false
+	var effect := StarFragment.new()
+	effect.position = player.position
+	world.add_child(effect)
+	effect.burst()
+	return true
+
+func place_shard(id: int, point: Vector2) -> void:
+	if shards.has_shard(id):
+		return
+	var shard := StarFragment.new()
+	shard.name = "Shard%d" % id
+	shard.position = point
+	shard.target = player
+	shard.claim = award_shard.bind(id)
+	world.add_child(shard)
 
 func uses_woodland_air() -> bool:
 	return false

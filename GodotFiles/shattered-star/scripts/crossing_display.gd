@@ -1,14 +1,17 @@
 extends Node
 
+const ShardProgress := preload("res://scripts/shard_progress.gd")
 const AreaScroll := preload("res://scripts/area_scroll.gd")
 
 @onready var viewport: SubViewport = $WorldDisplay/WorldViewport
 @onready var area: Node2D = $WorldDisplay/WorldViewport/LanternTown
+var shards := ShardProgress.new()
 var scroll := AreaScroll.new()
 var fade := ColorRect.new()
 var changing := false
 
 func _enter_tree() -> void:
+	$WorldDisplay/WorldViewport/LanternTown.shards = shards
 	$WorldDisplay/WorldViewport.set_meta(&"dialogue_overlay", $DialogueOverlay)
 
 func _ready() -> void:
@@ -39,6 +42,7 @@ func travel(destination: String, entrance: StringName) -> void:
 	var old := area
 	area = scene.instantiate()
 	area.entrance = entrance
+	area.shards = shards
 	area.incoming_player = old.player
 	area.transitioning = true
 	viewport.add_child(area)
