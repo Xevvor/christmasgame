@@ -1,11 +1,14 @@
 extends Node2D
 
 const Typography := preload("res://scripts/ui_type.gd")
+const ROLL := preload("res://art/audio/parchment-roll.wav")
+const UNROLL := preload("res://art/audio/parchment-unroll.wav")
 const INK := Color("#694436")
 const FACE := Color("#f1dab0")
 const LIGHT := Color("#fff1cc")
 const FOLD := Color("#c29059")
 
+var rustle := AudioStreamPlayer.new()
 var surface := Control.new()
 var caption := Label.new()
 var paper_width := 88
@@ -16,6 +19,8 @@ var openness := 1.0:
 		update_paper()
 
 func _ready() -> void:
+	rustle.volume_db = -15.0
+	add_child(rustle)
 	surface.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	surface.clip_contents = true
 	add_child(surface)
@@ -40,6 +45,10 @@ func set_area_title(value: String) -> void:
 	var measured := face.get_string_size(value, HORIZONTAL_ALIGNMENT_LEFT, -1, pixels).x
 	paper_width = clampi(ceili((measured + 16) / 2.0) * 2, 88, 164)
 	update_paper()
+
+func play_rustle(opening: bool) -> void:
+	rustle.stream = UNROLL if opening else ROLL
+	rustle.play()
 
 func update_paper() -> void:
 	span = roundi(paper_width * 0.5 * openness)
