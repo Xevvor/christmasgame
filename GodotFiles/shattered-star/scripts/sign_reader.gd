@@ -26,14 +26,17 @@ func _ready() -> void:
 	board.centered = false
 	board.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	add_child(board)
-	setup_label(title, 14, 24.0, Color("#281714"))
-	setup_label(detail, 10, 40.0, Color("#351f19"))
+	setup_label(title, 14, 25.0, Color("#281714"))
+	setup_label(detail, 10, 39.0, Color("#351f19"))
 	setup_label(hint, 9, 101.0, Color("#fff0cc"))
 	var carving := FontVariation.new()
 	carving.base_font = Typography.raster()
-	carving.variation_opentype = {TextServer.name_to_tag("wght"): 650}
+	carving.variation_opentype = {TextServerManager.get_primary_interface().name_to_tag("wght"): 650}
 	title.add_theme_font_override("font", carving)
-	title.add_theme_color_override("font_shadow_color", Color("#d8a97485"))
+	var small_carving := carving.duplicate() as FontVariation
+	small_carving.variation_opentype = {TextServerManager.get_primary_interface().name_to_tag("wght"): 500}
+	detail.add_theme_font_override("font", small_carving)
+	title.add_theme_color_override("font_shadow_color", Color("#d8a97446"))
 	title.add_theme_constant_override("shadow_offset_x", 0)
 	title.add_theme_constant_override("shadow_offset_y", 1)
 	hint.text = "%s / Esc – užverti" % Keycap.binding()
@@ -62,7 +65,7 @@ func read_sign(signpost: Dictionary) -> void:
 	var shift := 5 if signpost.direction == -1 else (-5 if signpost.direction == 1 else 3)
 	var face := title.get_theme_font("font")
 	var pixels := 14
-	while pixels > 11 and face.get_string_size(title.text, HORIZONTAL_ALIGNMENT_LEFT, -1, pixels).x > 146:
+	while pixels > 11 and face.get_string_size(title.text, HORIZONTAL_ALIGNMENT_LEFT, -1, pixels).x > 140:
 		pixels -= 1
 	title.add_theme_font_size_override("font_size", pixels)
 	title.position.x = 30 + shift
