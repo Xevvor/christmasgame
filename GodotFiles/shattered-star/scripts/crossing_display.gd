@@ -59,11 +59,8 @@ func travel(destination: String, entrance: StringName) -> void:
 		return
 	changing = true
 	area.prepare_departure()
-	scroll.play_rustle(false)
-	var departure := create_tween().set_parallel()
-	departure.tween_property(fade, "modulate:a", 1.0, 0.18)
-	departure.tween_property(scroll, "openness", 0.0, 0.17).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	await departure.finished
+	scroll.close_for_travel()
+	await create_tween().tween_property(fade, "modulate:a", 1.0, 0.18).finished
 	var old := area
 	area = scene.instantiate()
 	area.entrance = entrance
@@ -73,12 +70,8 @@ func travel(destination: String, entrance: StringName) -> void:
 	viewport.add_child(area)
 	area.travel_requested.connect(travel)
 	old.queue_free()
-	scroll.set_area_title(area.area_title)
-	scroll.play_rustle(true)
-	var arrival := create_tween().set_parallel()
-	arrival.tween_property(fade, "modulate:a", 0.0, 0.20)
-	arrival.tween_property(scroll, "openness", 1.0, 0.19).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	await arrival.finished
+	scroll.arrive(area.area_title)
+	await create_tween().tween_property(fade, "modulate:a", 0.0, 0.20).finished
 	area.transitioning = false
 	area.player.input_locked = false
 	changing = false
