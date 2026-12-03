@@ -4,6 +4,7 @@ const CONTROLS := [
 	"WASD / rodyklės – judėti",
 	"E / tarpas – kalbėti, skaityti, tęsti   Esc – užverti",
 	"Rodyklės / W ir S – rinktis   F11 – visas ekranas",
+	"Tab – Kelrodės žvaigždės šukės",
 ]
 const MIKA_LINES := [
 	"Patikrinau žibintus. Kol dar sninga, laikykis apšviesto tako.",

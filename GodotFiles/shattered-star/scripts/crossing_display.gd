@@ -1,11 +1,14 @@
 extends Node
 
 const ShardProgress := preload("res://scripts/shard_progress.gd")
+const ShardJournal := preload("res://scripts/shard_journal.gd")
 const AreaScroll := preload("res://scripts/area_scroll.gd")
 
 @onready var viewport: SubViewport = $WorldDisplay/WorldViewport
 @onready var area: Node2D = $WorldDisplay/WorldViewport/LanternTown
 var shards := ShardProgress.new()
+var journal := ShardJournal.new()
+var journal_previous_lock := false
 var scroll := AreaScroll.new()
 var fade := ColorRect.new()
 var changing := false
@@ -26,8 +29,30 @@ func _ready() -> void:
 	$DialogueOverlay.add_child(scroll)
 	scroll.set_area_title(area.area_title)
 
+	journal.progress = shards
+	journal.name = "ShardJournal"
+	$DialogueOverlay.add_child(journal)
+	journal.attach_notice($DialogueOverlay)
+
+func _input(event: InputEvent) -> void:
+	if changing or event.is_echo():
+		return
+	var toggle := event.is_action_pressed("star_progress")
+	if journal.visible and (toggle or event.is_action_pressed("ui_cancel")):
+		journal.hide()
+		area.journal_open = false
+		area.player.input_locked = journal_previous_lock
+		get_viewport().set_input_as_handled()
+	elif toggle and not area.sign_reader.visible:
+		journal_previous_lock = area.player.input_locked
+		area.journal_open = true
+		area.player.input_locked = true
+		journal.show()
+		get_viewport().set_input_as_handled()
+
+
 func travel(destination: String, entrance: StringName) -> void:
-	if changing:
+	if changing or journal.visible:
 		return
 	var scene := load(destination) as PackedScene
 	if scene == null:
