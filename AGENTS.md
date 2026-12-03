@@ -16,3 +16,6 @@
 - Read the official story in `COMPETITION_RULES.md` and the existing narrative before adding story events, objectives, locations, characters or major dialogue. Distinguish original additions from canon. Preserve the unresolved mysteries, including the events fifty years ago, until the owner approves a resolution.
 
 - Author and paginate dialogue in complete natural sentences. Each authored sentence should start and finish on one page. Revise oversized sentences into shorter natural sentences and preserve the readable type size.
+
+- Study external sprite references for readable silhouettes, construction and motion. Draw original characters and poses in Shattered Star’s cartoon winter style.
+- Give dialogue continuation cues a stable home in the plaque with clear separation from the line of speech. Show the cue after the text finishes and defer to choice controls when options are present.
