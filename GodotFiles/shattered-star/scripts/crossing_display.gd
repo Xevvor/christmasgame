@@ -3,7 +3,7 @@ extends Node
 const AreaScroll := preload("res://scripts/area_scroll.gd")
 
 @onready var viewport: SubViewport = $WorldDisplay/WorldViewport
-@onready var area: Node2D = $WorldDisplay/WorldViewport/WinterCrossing
+@onready var area: Node2D = $WorldDisplay/WorldViewport/LanternTown
 var scroll := AreaScroll.new()
 var fade := ColorRect.new()
 var changing := false

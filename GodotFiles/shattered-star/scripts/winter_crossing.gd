@@ -65,6 +65,7 @@ var entrances := {&"start": Vector2(194, 205), &"east": Vector2(604, 207)}
 var exit_rect := Rect2(620, 189, 20, 39)
 var destination := "res://forest_outskirts.tscn"
 var destination_entrance := &"west"
+var secondary_exits: Array[Dictionary] = []
 var snowdrifts: Array[Node2D] = []
 
 func _ready() -> void:
@@ -82,6 +83,8 @@ func uses_woodland_air() -> bool:
 	return false
 
 func populate() -> void:
+	entrances[&"west"] = Vector2(31, 166)
+	secondary_exits.append({"rect": Rect2(0, 149, 18, 38), "scene": "res://town.tscn", "entrance": &"east"})
 	build_boundaries()
 	var trees := [
 		Vector2(24, 136), Vector2(47, 118), Vector2(70, 127), Vector2(82, 105),
@@ -440,8 +443,15 @@ func end_dialogue() -> void:
 	help_hint.visible = not controls_card.visible
 
 func _physics_process(_delta: float) -> void:
-	if not transitioning and not destination.is_empty() and exit_rect.has_point(player.position):
+	if transitioning:
+		return
+	if not destination.is_empty() and exit_rect.has_point(player.position):
 		travel_requested.emit(destination, destination_entrance)
+		return
+	for entry in secondary_exits:
+		if entry.rect.has_point(player.position):
+			travel_requested.emit(entry.scene, entry.entrance)
+			return
 
 func prepare_departure() -> void:
 	transitioning = true
