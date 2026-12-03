@@ -2,7 +2,7 @@ extends Node2D
 
 const Typography := preload("res://scripts/ui_type.gd")
 const NAME_FONT := Typography.FONT
-const Keycap := preload("res://scripts/interaction_keycap.gd")
+const ContinueCue := preload("res://scripts/dialogue_continue.gd")
 const Portrait := preload("res://scripts/dialogue_portrait.gd")
 const CHIRP := preload("res://art/dialogue/wooden-syllable.wav")
 const BODY_SIZE := 21
@@ -11,6 +11,7 @@ const TEXT_WIDTH := 290
 const PAGE_LINES := 3
 const PADDING := 8
 const LINE_HEIGHT := 13
+const FOOTER_HEIGHT := 6
 const PORTRAIT_WIDTH := 56
 const PORTRAIT_GAP := 4
 const OPEN_TIME := 0.18
@@ -52,7 +53,7 @@ var pitch := 1.0
 var open_amount := 0.0
 var closing := false
 var pulse := 0.0
-var continuation := Keycap.new()
+var continuation := ContinueCue.new()
 var voice_random := RandomNumberGenerator.new()
 
 func _ready() -> void:
@@ -201,8 +202,8 @@ func show_page() -> void:
 		text_width = maxf(text_width, 166.0)
 	for row in rows:
 		var width := typeface.get_string_size(row, HORIZONTAL_ALIGNMENT_LEFT, -1, BODY_SIZE).x * 0.5
-		text_width = maxf(text_width, ceilf(width) + PADDING * 2 + continuation.extent + 7.0)
-	var frame_height := 24 + rows.size() * LINE_HEIGHT
+		text_width = maxf(text_width, ceilf(width) + PADDING * 2)
+	var frame_height := 24 + rows.size() * LINE_HEIGHT + FOOTER_HEIGHT
 	var portrait_width := PORTRAIT_WIDTH + PORTRAIT_GAP if portrait.visible else 0
 	extent = Vector2(text_width + portrait_width, maxi(PORTRAIT_WIDTH if portrait.visible else 0, frame_height))
 	box_top = extent.y - frame_height
@@ -316,8 +317,7 @@ func place_plaque() -> void:
 		choice_panel.modulate.a = choice_fade
 		pointer = minf(pointer, text_width - 8.0)
 	continuation.visible = not closing and not choosing and revealed == body.text.length()
-	continuation.position = Vector2(text_width - 9.0 - continuation.extent * 0.5,
-		extent.y - 15.0 + sin(pulse * TAU / 1.55) * 0.65)
+	continuation.position = Vector2(text_width - continuation.span - 7.0, extent.y - 6.0)
 	continuation.modulate.a = clampf(pulse * 10.0, 0.0, 1.0)
 	plaque.queue_redraw()
 
