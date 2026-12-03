@@ -1,6 +1,6 @@
 """Paint native-resolution town buildings, snow, paths and fixtures."""
 from pathlib import Path
-from math import hypot, sin
+from math import hypot, pi, sin
 from random import Random
 from PIL import Image, ImageDraw, ImageFilter
 
@@ -99,31 +99,45 @@ boughs=[
     ([(32,5),(37,6),(39,15),(44,22),(49,27),(46,31),(39,31),(34,34),(28,32),(26,29),(21,30),(17,27),(20,23),(26,17),(28,10)],
      [(20,25),(26,19),(30,9),(33,7),(36,9),(36,16),(40,23),(46,27),(43,28),(37,27),(33,31),(28,29),(26,26),(22,28)]),
 ]
-crown = Image.new("RGBA",im.size)
-for index,(outer,snow) in enumerate(boughs):
-    d=ImageDraw.Draw(im if index<2 else crown)
+layers = []
+for outer,snow in boughs:
+    layer = Image.new("RGBA",im.size)
+    layers.append(layer)
+    d=ImageDraw.Draw(layer)
     d.polygon(outer,fill="#397477",outline=INK,width=2)
     d.line(outer[5:13],fill="#27535f",width=2)
     d.polygon(snow,fill=ICE)
     d.polygon([(x,y-(2 if i>4 else 0)) for i,(x,y) in enumerate(snow)],fill=SNOW)
-for target, points in ((im,[(15,65),(34,68),(49,67),(26,56),(49,53),(17,56)]),
-                       (crown,[(25,37),(44,40),(33,27),(35,16)])):
-    d=ImageDraw.Draw(target)
+
+ornaments = [[(15,65),(34,68),(49,67)],[(26,56),(49,53),(17,56)],
+             [(25,37),(44,40)],[(33,27),(35,16)]]
+for layer, points in zip(layers, ornaments):
+    d=ImageDraw.Draw(layer)
     for x,y in points:
         d.ellipse((x-1,y-1,x+2,y+2),fill="#af5061")
         d.point((x,y-1),fill="#f7ad8a")
-d=ImageDraw.Draw(crown)
+        d.point((x+3,y-2),fill=GLOW)
+d=ImageDraw.Draw(layers[-1])
 d.polygon([(31,2),(35,0),(39,3),(36,8),(32,8),(29,5)],fill="#cf9856",outline="#68454d")
 d.polygon([(33,2),(36,2),(36,4),(33,6),(31,4)],fill=GLOW)
-frames=Image.new("RGBA",(67*3,83))
-for i,shift in enumerate((-1,0,1)):
+
+# Delayed wind response from crown to skirt. Snow, needles and ornaments
+# are warped as one cel per bough. The trunk never enters this transform.
+poses = 12
+frames=Image.new("RGBA",(67*poses,83))
+for i in range(poses):
+    time=2*pi*i/poses
     frame=im.copy()
-    frame.alpha_composite(crown,(shift,0))
-    d=ImageDraw.Draw(frame)
-    for x,y in [(14,64),(35,68),(50,66),(26,55),(45,39),(33,26)]:
-        d.point((x,y),fill=GLOW if (x+y+i)%3 == 0 else "#d2a779")
-        if (x+y+i)%3 == 0:
-            d.point((x,y-1),fill="#ffe9ad")
+    for tier,layer in enumerate(layers):
+        shifted=Image.new("RGBA",im.size)
+        top=layer.getbbox()[1]
+        height=layer.getbbox()[3]-top
+        for y in range(top,top+height):
+            bend=1-(y-top)/max(1,height)
+            angle=time-(3-tier)*.52
+            shift=round((.95+tier*.43) * (.78*sin(angle)+.22*sin(2*angle+.6)) * (.56+.44*bend))
+            shifted.paste(layer.crop((0,y,67,y+1)), (shift,y))
+        frame.alpha_composite(shifted)
     frames.paste(frame,(i*67,0))
 frames.save(OUT/"festive-spruce.png")
 

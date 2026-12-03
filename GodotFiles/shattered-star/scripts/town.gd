@@ -12,6 +12,9 @@ const LANTERN_POOL := preload("res://art/cartoon/town/lantern-pool.png")
 const FIREWOOD := preload("res://art/cartoon/forest/fallen-log.png")
 const FENCE := preload("res://art/cartoon/town/fence.png")
 
+const TREE_POSES := 12
+const TREE_PERIOD := 3.2
+
 var festive_tree: Sprite2D
 var tree_time := 0.0
 
@@ -36,8 +39,8 @@ func populate() -> void:
 	cabin(REAR_CABIN, Vector2(254, 311), Vector2(55, 25))
 	cabin(WORKSHOP, Vector2(383, 305), Vector2(87, 29))
 	festive_tree = place_prop(FESTIVE_SPRUCE, Vector2(274, 210), 11)
-	festive_tree.hframes = 3
-	festive_tree.frame = 1
+	festive_tree.hframes = TREE_POSES
+	festive_tree.frame = 0
 	festive_tree.offset.x = -33
 	var wood := place_prop(FIREWOOD, Vector2(441, 301), 0)
 	wood.scale = Vector2(0.55, 0.55)
@@ -106,8 +109,8 @@ func give_shard(mentor: Villager) -> void:
 
 func _process(delta: float) -> void:
 	super(delta)
-	tree_time += delta
-	festive_tree.frame = 1 + roundi(sin(tree_time * 1.1) * 0.8)
+	tree_time = fmod(tree_time + delta, TREE_PERIOD)
+	festive_tree.frame = int(tree_time / TREE_PERIOD * TREE_POSES)
 
 func cabin(art: Texture2D, point: Vector2, footprint: Vector2) -> void:
 	place_prop(art, point, 0)
