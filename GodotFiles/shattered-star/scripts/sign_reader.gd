@@ -5,6 +5,7 @@ signal closed
 const Typography := preload("res://scripts/ui_type.gd")
 const Keycap := preload("res://scripts/interaction_keycap.gd")
 const LIFT := preload("res://art/audio/wooden-sign-lift.wav")
+const LOWER := preload("res://art/audio/wooden-sign-lower.wav")
 const REST := Vector2(86, 62)
 const BELOW := Vector2(86, 226)
 
@@ -42,7 +43,6 @@ func _ready() -> void:
 	hint.text = "%s / Esc – užverti" % Keycap.binding()
 	hint.add_theme_color_override("font_outline_color", Color("#56352e"))
 	hint.add_theme_constant_override("outline_size", 2)
-	voice.stream = LIFT
 	voice.volume_db = -12.0
 	add_child(voice)
 	reset()
@@ -71,6 +71,7 @@ func read_sign(signpost: Dictionary) -> void:
 	title.position.x = 30 + shift
 	detail.position.x = 30 + shift
 	show()
+	voice.stream = LIFT
 	voice.play()
 	animation = create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	animation.tween_property(board, "position", REST, 0.43)
@@ -80,7 +81,8 @@ func close() -> void:
 	if not visible or closing:
 		return
 	closing = true
-	voice.stop()
+	voice.stream = LOWER
+	voice.play()
 	animation.kill()
 	animation = create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
 	animation.tween_property(board, "position", BELOW, 0.30)

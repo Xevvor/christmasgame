@@ -40,7 +40,7 @@ for directed in (False,True):
     if directed:
         picture.transpose(Image.Transpose.FLIP_LEFT_RIGHT).save(art/"west.png")
 
-def synth(name, duration, seed, gain):
+def synth(name, duration, seed, gain, start_pitch, end_pitch, sweep_fraction):
     rate=44100
     rng=random.Random(seed)
     samples=[]
@@ -48,21 +48,17 @@ def synth(name, duration, seed, gain):
     for i in range(round(rate*duration)):
         t=i/rate
         movement += .16*(rng.uniform(-1,1)-movement)
-        envelope=math.sin(math.pi*max(0,min(1,(t-.012)/(.73*duration))))**1.7
-        slide=(.15*movement+.026*math.sin(math.tau*(109*t+23*t*t)))*envelope
-        knocks=0
-        for start,strength in ((.035,.10),(.79*duration,.16)):
-            age=t-start
-            if age>=0:
-                knocks += strength*min(age/.003,1)*math.exp(-age*48)*(
-                    math.sin(math.tau*156*age)+.27*math.sin(math.tau*363*age))
-        end_fade=min(1,(duration-t)/.034)
-        samples.append(round(32767*gain*end_fade*(slide+knocks)))
+        progress = max(0, min(1, (t - .012) / (sweep_fraction * duration)))
+        envelope = math.sin(math.pi * progress) ** 1.7
+        phase = start_pitch * t + (end_pitch - start_pitch) * t * t / (2 * duration)
+        slide = (.15 * movement + .026 * math.sin(math.tau * phase)) * envelope
+        samples.append(round(32767 * gain * slide))
     with wave.open(str(name),"wb") as file:
         file.setparams((1,2,rate,0,"NONE","not compressed"))
         file.writeframes(struct.pack(f"<{len(samples)}h",*samples))
     print(name.name, duration, max(map(abs,samples)))
 
-synth(sound/"wooden-sign-lift.wav", .43, 107, .93)
+synth(sound/"wooden-sign-lift.wav", .43, 107, .93, 109, 129, .73)
+synth(sound/"wooden-sign-lower.wav", .30, 211, .82, 116, 77, .92)
 if "--preview" in sys.argv:
-    synth(previews/"wooden-sign-lift-b.wav", .51, 91, .78)
+    synth(previews/"wooden-sign-lift-b.wav", .51, 91, .78, 109, 133, .73)
