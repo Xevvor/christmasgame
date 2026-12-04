@@ -9,11 +9,13 @@ const Icicle := preload("res://scripts/falling_icicle.gd")
 var icicles: Array[Icicle] = []
 
 func _init() -> void:
-	area_title = "VarvekliÅ³ ola"
-	entrances = {&"east": Vector2(604, 258)}
+	area_title = "Varveklių ola"
+	entrances = {&"east": Vector2(604, 258), &"forest": Vector2(483, 109)}
 	exit_rect = Rect2(620, 233, 20, 54)
 	destination = "res://town.tscn"
 	destination_entrance = &"west"
+	secondary_exits.append({"rect": Rect2(504, 96, 17, 22),
+		"scene": "res://enchanted_forest.tscn", "entrance": &"cave"})
 
 func has_snowfall() -> bool:
 	return false

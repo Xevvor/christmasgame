@@ -5,6 +5,7 @@ signal collected(id: int)
 const TOTAL := 12
 const FIRST_GIFT := 0
 const OLD_SPRUCE := 1
+const FOREST_SHRINE := 2
 const VALID_MASK := (1 << TOTAL) - 1
 
 # Stable bit indices are the save payload. A new play session starts with zero.

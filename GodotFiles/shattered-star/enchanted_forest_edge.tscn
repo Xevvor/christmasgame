@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[node name="ForestEdge" type="StaticBody2D"]
+
+[node name="ClearingEdge" type="CollisionPolygon2D" parent="."]
+build_mode = 1
+polygon = PackedVector2Array(0, 219, 39, 218, 88, 196, 147, 176, 186, 137, 242, 111, 298, 113, 335, 91, 410, 87, 478, 99, 524, 134, 544, 176, 533, 223, 505, 254, 463, 272, 419, 284, 366, 279, 328, 266, 287, 269, 242, 288, 183, 317, 132, 322, 89, 300, 44, 273, 0, 278)
