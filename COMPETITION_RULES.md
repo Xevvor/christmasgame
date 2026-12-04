@@ -30,3 +30,19 @@ Grinčas nusileido iš olos Lediniame kalne. Žemėlapis veda prie užšalusių 
 ## Žaidimo apimtis
 
 „Shattered Star · Sudužusi žvaigždė“ yra projekto pavadinimas. v0.0.13 pristato istorijos pradžią, keturias žaidžiamas vietoves, dvi iš dvylikos šukių ir pirmuosius du Grinčo trukdžius. Istorijos pabaiga dar kuriama. Istorijos terminas išlaikytas pokalbiuose, o realaus laiko atgalinis skaičiavimas žaidime nenaudojamas. Penkiasdešimties metų paslaptis lieka neatskleista.
+
+## v0.0.21 · Tarpinio skelbimo patikra
+
+Šaltiniai: [TECHIN viešas renginio puslapis](https://techin.lt/renginiai/techin-kaledu-vibe-issukis-2026/) ir aukščiau nurodyti savininko perduoti oficialių „Discord“ pranešimų duomenys. Svetainėje nurodoma, kad tema pateikiama gruodžio 1 d., trukdžiai skelbiami gruodžio 2–22 d., o galutinis terminas yra **2027-01-04 23.59 val.** Svetainėje laiko juosta nenurodyta. Naujausi tik „Discord“ skelbiami pranešimai nebuvo nepriklausomai peržiūrėti.
+
+| Sritis | Būklė | Etapas |
+| --- | --- | --- |
+| Individualus darbas ir leistina DI pagalba | Įvykdyta pagal savininko informaciją ir projekto įrašus. Registracijos duomenų patikrinti nepavyko. | Dabar |
+| Viešas registruotas GitHub, išeities kodas, paleidimo ir valdymo instrukcijos | Įvykdyta. Tarpinis etapas remiasi atskirais viešos istorijos įrašais. | Dabar |
+| Nuosekli įrašų istorija ir rekomenduojami atskiri trukdžių įrašai | Įvykdyta pirmiems dviem trukdžiams. | Dabar ir toliau |
+| Tema ir oficialios pradinės istorijos pagrindas | Įvykdyta esamoje atkarpoje. Senelio paslaptis išlieka. | Dabar |
+| Dvylika šukių, visos vietovės ir žaidimas iki pabaigos | Iš dalies įvykdyta. Pasiekiamos trys šukės, galutinė eiga dar kuriama. | Iki galutinio termino |
+| Paskelbti Grinčo trukdžiai | Iš dalies įvykdyta. Pirmi du veikia. Anglių lietus numatytas vėliau. | Iki galutinio termino |
+| Iliustracijos ir atskiras vykdomasis diegimo failas | Tarpiniam skelbimui netaikoma pagal viešai prieinamą informaciją. Ekrano vaizdai pridėti lankytojams. Papildomų „Discord“ sąlygų patikrinti nepavyko. | Galutinę tvarką tikrinti prieš terminą |
+| Turto kilmė, privatumas ir naudojimo teisės | Įtrauktų trečiųjų šalių išteklių licencijos dokumentuotos. Vaizdinės nuorodos platinimui nepateikiamos. | Dabar |
+| Galutinis dalyvavimo terminas ir vertinimas | Galutinis pateikimas dar neatliktas. Svetainėje paskelbti 40 / 25 / 20 / 15 proc. vertinimo svoriai atitinka ankstesnius užrašus. | Iki galutinio termino |

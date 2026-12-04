@@ -9,3 +9,7 @@ Užbaigus reikšmingą kūrimo etapą, didinamas trečias versijos skaičius fai
 ## v0.0.13 etapai
 
 v0.0.6 pagrindu išlaikyti atskiri patikrinti įrašai. Versijų ribas žymi v0.0.7 (`afb277d`), v0.0.8 (`6e9f462`), v0.0.9 (`172c42d`), v0.0.10 (`f1b6399`), v0.0.11 (`5657bae`), v0.0.12 (`1d762e2`) ir v0.0.13 (`d303aec`). Atskiri Grinčo trukdžių įrašai yra `1c1499b` ir `1a9ad5e`.
+
+## v0.0.21 tarpinis skelbimas
+
+Viešosios istorijos pagrindas yra v0.0.13, `52fd0e6`. Skelbimui pasirinkta jau paruošta v0.0.14–v0.0.21 įrašų seka. Žaidimo versija vien tik dėl skelbimo nedidinama. README pateikiami atrinkti viso ekrano vaizdai ir keli trumpi žaidimo GIF. Vietiniai darbo įrašai ir vaizdiniai pavyzdžiai laikomi atskirai.

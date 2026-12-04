@@ -1,3 +1,15 @@
+## v0.0.21 · Tarpinio skelbimo patikra
+
+- Savininkas patvirtino Stebuklingų rogių sąsają, Giliaus sceną, kelionės patvirtinimą ir efektus. Šiam skelbimui žaidimo versija nepakelta.
+- Šviežiai importuotoje kopijoje patikrintos aštuonios ėjimo ir stovėjimo kryptys, Miko patrulis, Rūtos pokalbis ir pirmoji šukė, šukė už Senosios eglės, pusnys, nuorodos, šeši varvekliai, smūgis ir atsigavimas, olos bei eglyno slenksčiai, eglių judėjimas, runų sukimas ir garsai, šventovės atvėrimas ir šukės išlikimas sugrįžus. Atskirame bandyme pereiti abu rogių atrakinimo keliai ir patikrinta, kad scena nesikartoja, o kelionė išlaiko pažangą.
+- Derinimo režime du Alt + R paspaudimai per dvi sekundes išvalo tik žaidimo pažangą. Veiksmas perima Alt + R prieš įprastą R ir ignoruoja klavišo kartojimą. Įrašas keičiamas laikinąja byla. Gamybinio eksporto apribojimas patikrintas kode, atskiras vykdomasis failas šiame etape nerengtas.
+- Patikros atliktos „Windows“, „Godot 4.7.2“ ir „Compatibility“ režimu. Palyginti 1280 × 720 ir 1920 × 1080 viso ekrano vaizdai. „Master“ garso įraše užfiksuoti runų ir šventovės garsai. Ilgos atminties apkrovos ir kitų sistemų bandymai neatlikti.
+- Patikrai naudoti laikini pažangos įrašai. Viešam README atrinkti septyni kadrai ir trys trumpi GIF. Tarpiniai bandymų įrašai neplatinami.
+
+### Sesijos perdavimas
+
+Toliau kuriamas [Ledo tarpeklis ir Anglių lietus](GAME_DESIGN.md#kitas-etapas--ledo-tarpeklis). Praėjimas planuojamas už eglyno šventovės, paėmus šukę. Grinčo susidūrimas, tiltai, kita šukė ir būsimas kelias link Užšalusio ežero dar neįgyvendinti.
+
 ## v0.0.21 · Rogių patvirtinimas ir kelionė
 
 - Patvirtinimo antraštė, du sakiniai ir abu pasirinkimai naudoja 2× vietinių iškabų teksto rastravimą. Patikrintos lietuviškos raidės, tarpai ir matomumas 1280 × 720 režimu. Mygtuko paryškinimas rodomas užvedus pelę. Pašalintas iššokantis užrašas.

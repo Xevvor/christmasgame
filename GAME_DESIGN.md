@@ -75,3 +75,7 @@ Gilių sieja lenkta kepurė, vario spalvos plaukai, žalias paltas ir pasiuntini
 ## v0.0.21 · Kelionės žiemos efektas
 
 Kelionės patvirtinimas išlaiko ankstesnį išdėstymą ir IBM Plex Sans šriftą. Tekstas naudoja dvigubą vietovių iškabų rastravimo tankį. Rogių mygtuką paaiškina jo piktograma ir R žyma. Pasirinkus keliauti, prieš užtemimą du trumpi gūsiai pakelia snaiges nuo Keliautojo kojų. Miestelyje snaigės praretėja ryškėjant vaizdui. Varpeliai ir perėjimo trukmė išlaikyti.
+
+## Kitas etapas · Ledo tarpeklis
+
+Prieiga už runų šventovės atsivers paėmus eglyno šukę. Magiškas miškas palaipsniui pereis į apsnigtas kalnų uolas. Grinčas pasirodys ant nepasiekiamos atbrailos, trumpai pasišaipys lietuviškai ir ims mėtyti anglis. Anglys duš, skleis juodus dūmus ir trumpam patamsins ekraną. Tarpeklyje planuojami griūvantys ledo tiltai ir saugios aikštelės. Susidūrimas baigsis perėjus zoną, o gale bus kita šukė. Paliekama vieta būsimam takui į Užšalusį ežerą. Šie planai dar neįgyvendinti.

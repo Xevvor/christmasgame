@@ -34,3 +34,9 @@ Su „Godot 4.7.2“ nuo drebėjimo pradžios iki kritimo visiems šešiems varv
 ### v0.0.16 · Varveklių įtampa
 
 Perspėjimas tebetrunka vieną sekundę. Varvekliai suveikia už 70–75 px. Kritimo trukmė 0,15 s, smūgio spindulys 19 px, sustingimas 0,55 s. Augantis vidinis žiedas išryškina artėjantį smūgį. Išbandytas smūgis einant tiesiai ir išvengimas tiek anksti, tiek vėlai pasitraukus.
+
+Atskiras viešas antrojo trukdžio įrašas: `1a9ad5e`. Pirmojo trukdžio įrašas: `1c1499b`.
+
+## 3 · Anglių lietus
+
+Savininkas patvirtino, kad trukdis paskelbtas. Šioje tarpinėje versijoje jis dar neįgyvendintas. Kitame etape Grinčas mėtys anglis nuo nepasiekiamos Ledo tarpeklio atbrailos. Anglys suduš, sukels juodus dūmus ir laikinai patamsins vaizdą.
