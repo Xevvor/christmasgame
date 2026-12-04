@@ -1,5 +1,9 @@
 # Grafikos ir garso parengimas
 
+## v0.0.21 sleigh travel snow
+
+`prepare-sleigh-ui.py` creates a frost-blue palette for the existing AI-assisted, hand-placed sparkle frames. The travel effect uses those snow frames and occasional gold glints in two staggered gusts. No external assets were added.
+
 ## v0.0.20 Gilius and sleigh effects
 
 `prepare-sleigh-art.py` draws Gilius's new directional sprites and original expression layers within the existing dialogue atlas. `prepare-sleigh-ui.py` draws the slimmer dock and three five-frame sparkle sequences, plus their warm light behind the sleigh. Local references guided the shapes, uneven spacing and decay of the sparkle frames. The original, AI-assisted pixel artwork was drawn for this project.

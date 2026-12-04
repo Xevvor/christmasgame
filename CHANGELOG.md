@@ -1,5 +1,11 @@
 # Pakeitimų žurnalas
 
+## v0.0.21 · Stebuklingų rogių kelionės apdaila
+
+- Patvirtinimo lango tekstas išryškintas tokiu pačiu rastravimo tankiu kaip vietovių iškabose.
+- Užvedus pelę ant rogių piktogramos, lieka mygtuko paryškinimas be iššokančio užrašo.
+- Prieš išvykstant aplink Keliautoją pakyla sniego gūsiai ir auksinės žiežirbos. Atvykstant į miestelį pavienės snaigės išsisklaido kartu su blukimu.
+
 ## v0.0.20 · Gilius ir rogių dovanos žiežirbos
 
 - Perpieštas Elfas Gilius. Apvalesnį veidą, lenktą avietinę kepurę, žalią paltą ir pasiuntinio krepšį atpažinsi žaidimo vaizde bei animuotame portrete.

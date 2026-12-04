@@ -71,3 +71,7 @@ Derinimo versijoje Alt + R parodo įspėjimą. Antras atskiras paspaudimas per d
 ## v0.0.20 · Giliaus ir rogių meninė apdaila
 
 Gilių sieja lenkta kepurė, vario spalvos plaukai, žalias paltas ir pasiuntinio krepšys. Pokalbio portretas išlaiko atskiras atmerktų akių, mirksnio, žvilgsnio ir lūpų pozas. Dovaną atidengia netolygios auksinės žiežirbos, o jos skrydžio lanką trumpai seka dulkės. Ankstesnė atvėrimo ir nusistovėjimo trukmė bei atrakinimo eiga išlaikytos.
+
+## v0.0.21 · Kelionės žiemos efektas
+
+Kelionės patvirtinimas išlaiko ankstesnį išdėstymą ir IBM Plex Sans šriftą. Tekstas naudoja dvigubą vietovių iškabų rastravimo tankį. Rogių mygtuką paaiškina jo piktograma ir R žyma. Pasirinkus keliauti, prieš užtemimą du trumpi gūsiai pakelia snaiges nuo Keliautojo kojų. Miestelyje snaigės praretėja ryškėjant vaizdui. Varpeliai ir perėjimo trukmė išlaikyti.

@@ -1,3 +1,14 @@
+## v0.0.21 · Rogių patvirtinimas ir kelionė
+
+- Patvirtinimo antraštė, du sakiniai ir abu pasirinkimai naudoja 2× vietinių iškabų teksto rastravimą. Patikrintos lietuviškos raidės, tarpai ir matomumas 1280 × 720 režimu. Mygtuko paryškinimas rodomas užvedus pelę. Pašalintas iššokantis užrašas.
+- Vietoje kelionę juosusių žiedų pakyla du netolygūs šalnos ir auksinių žiežirbų gūsiai. Atvykimo gūsis seka Keliautoją į miestelio aikštę ir sklaidosi ryškėjant vaizdui. Išlaikyti varpeliai, užtemimo laikas ir atvykimo vieta.
+- „Godot 4.7.2“ ir „Compatibility“ patikroje pereiti abu atrakinimo keliai. Patikrinta viena scena per sesijos pažangą, būsenos atkūrimas iš įrašo, valdymas pele ir R, Esc, atšaukimas, atvykimas bei Alt + R. Peržiūrėtos kelionės kadro sekos iš Užburto eglių miško ir Žibintų miestelio. Įrašytas žaidimo garso takelis. Klausymo patikra neatlikta, garso šaltiniai nekeisti.
+- DI padėjo rengti animacijos kodą, sniego paletę ir patikras. Įrašai laikomi vietinėje darbo kopijoje.
+
+### Sesijos perdavimas
+
+Rogės veikia ankstesnėmis sąlygomis. Patikroms naudoti laikini pažangos įrašai. Naujos vietovės ir galvosūkiai palikti būsimam etapui.
+
 ## v0.0.20 · Gilius ir rogių dovana
 
 - Perpieštos visos Giliaus stovėjimo ir ėjimo kryptys, portretas, akių ir burnos sluoksniai. Avietinė kepurė, žalias paltas, šiltas veidas ir pasiuntinio krepšys sutampa žaidime ir portrete.
