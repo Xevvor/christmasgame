@@ -52,3 +52,10 @@ Pagrindinėje scenoje ankstesni erdviniai grotuvai naudojo 2D imtuvo neturintį 
 - `rune-stone-turn.wav` naudoja trumpas sausos trinties atkarpas. `shrine-descend.wav` palieka žemą svorio dundesį ir retus nuolaužų smūgius. Juos sugeneruoja `prepare-shrine-audio.py`.
 - `cave-air.wav` – 48 s vientisa kilpa iš filtruoto oro ir nereguliarių lašų su silpnais atspindžiais. Nuo šios versijos ją atkuria `agent-tools/cartoon/prepare-cave-ambience.py`.
 - Visi pakeisti ir pridėti efektai sintezuoti be išorinių mėginių. Lygiai ir pasikartojimas palyginti iš gyvų „Master“ įrašų.
+
+## v0.0.19 · Akmens tekstūros ir olos oro fonas
+
+- Runos 0,52 s pasukimo garsą sudaro nevienodo stiprumo sausi trinties ruožai. Grotuvo stiprinimas pakeistas iš −5 į −8 dB.
+- 3,55 s šventovės nusileidimą lydi žemo dažnio slėgio kaita ir prislopinti nuolaužų smūgiai. Grotuvo stiprinimas pakeistas iš −3 į −6 dB.
+- 72 s olos oro kilpą sudaro du platūs filtruoto triukšmo sluoksniai ir reti nevienodais tarpais įterpti drėgni atgarsiai. Pašalintas atskiras 46 Hz osciliatorius.
+- Visus tris originalius DI padėtų parengti sintezės įrašų leidimus atkuria esami paruošimo scenarijai. Išoriniai mėginiai nenaudoti. Tiesioginio klausymo per ausines ar garsiakalbius patikra neatlikta. Žaidimo „Master“ įrašuose pasukimo pikas sumažėjo nuo −15,2 iki −19,8 dBFS, nusileidimo nuo −12,2 iki −16,7 dBFS.

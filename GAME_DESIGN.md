@@ -61,3 +61,9 @@ Akmenų simboliai atsinaujina posūkio viduryje, o sutapimą rodo nusistovėjusi
 Elfas Gilius ir Kalėdų Senelio dovana yra originalūs „Shattered Star“ papildymai. Roges gyvai atrakina pirmoji surinkta šukė su indeksu 1 arba 2. Pokalbis vartoja esamą dialogo lentelę. Pasibaigus pokalbiui, piktograma nuskrieja į kairį HUD kraštą. R ir piktograma prašo patvirtinimo. „Keliauti“ paleidžia žiežirbas ir varpelius, paskui naudoja esamą vietovės perėjimą į miestelio aikštę. „Atšaukti“ ir Esc išlaiko dabartinę vietovę. Į miestelį atvykstama su tuo pačiu žaidėjo objektu.
 
 Vietinis įrašas laiko šukių bitų kaukę. Vieta, nepaimta šukė ir dalinės užduočių būsenos lieka sesijoje. Rogių būsena išvedama iš 1 ir 2 bitų, tad nereikia atskiro perkėlimo lauko arba būtinybės pakartoti sceną po paleidimo iš naujo.
+
+## v0.0.19 · Rogių pateikimas ir bandymo perkrovimas
+
+Gilius ateina iš už vakarinio kadro krašto esamu taku. Už Senosios eglės jis apeina ją pietine proskyna. Eglyne jis ateina nuo olos link šventovės. Pirma jo eilutė tiesiai įvardija Kalėdų Senelio dovaną. Po dialogo rogių piktograma išryškėja per 0,46 s, centre lieka 0,76 s, per 1,02 s lanku nuskrieja kairėn ir per 0,36 s nusistovi rėmelyje. Po to pasitraukia kinematografinės juostos. Kelionės patvirtinimas išlaiko atskirus „Keliauti“ ir „Atšaukti“ veiksmus. Atvėrus langą, parenkamas „Atšaukti“.
+
+Derinimo versijoje Alt + R parodo įspėjimą. Antras atskiras paspaudimas per dvi sekundes įrašo tuščią šukių kaukę ir iš naujo paleidžia pagrindinę sceną. Išvalomos visos šukės ir iš jų išvedama rogių prieiga. Nauja sesija atkuria pradines runas, užvertą šventovę, pradinius dialogus, vietovę ir Keliautojo padėtį. Nustatymai nepriklauso pažangos įrašui. Palaikytas klavišas antro paspaudimo nesukuria.

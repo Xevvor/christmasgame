@@ -1,3 +1,15 @@
+## v0.0.19 · Rogių sąsaja ir garso patikra
+
+- Rogių HUD turi 30 × 26 px pieštą rėmelį, atskirą R ženklą ir įprastą, užvedimo, paspaudimo bei išjungtą būsenas. Patvirtinimui panaudota medžio ir pergamento lentelė, ryškesnis pavadinimas ir du vienodo pločio pasirinkimai. Referencijos padėjo nuspręsti proporcijas ir hierarchiją. Žaidime naudojami originalūs pikselių piešiniai.
+- Gilius abiejose vietovėse ateina vakariniu taku iš už kadro. Dovanos išryškėjimas, pauzė, skrydis lanku ir nusistovėjimas trunka apie 2,6 s. Trumpiausia dialogo eilutė įvardija Kalėdų Senelio dovaną.
+- „Godot 4.7.2“ ir „Compatibility“ patikroje pereiti abu atrakinimo keliai. Patikrinta, kad scena kartojama tik naujai pradėjus bandymą, roges rodo įrašas, o pele arba R atveriamas saugus patvirtinimas. Išbandyti abu mygtukai, Esc, atvykimas į miestelį, blokavimas mieste ir dialoge bei paspaudimų kartojimas. Atskiras Godot AI MCP bandymas patvirtino pažangos atstatymą nuo tikros pagrindinės scenos su laikinu įrašu.
+- „WASAPI“ žaidimo „Master“ išėjime įrašyti šeši runų pasukimai, visas šventovės atvėrimas ir 24 s olos oro. Pasukimas ir nusileidimas po pakeitimo išmatuoti atitinkamai maždaug 4,6 ir 4,5 dB tylesniais pikais. Oloje nuslopintas ankstesnis 46 Hz pikas. Įrašyti ir iššifruoti rogių bei galvosūkio vaizdo klipai su garsu. Aparatinio klausymosi patikra neatlikta. Vietinių viso ekrano vaizdų žaidimo dalis yra 1152 × 648 px dėl sveikosios mastelio pakopos 1280 × 720 ekrane.
+- DI padėjo rengti sąsajos piešinius, garso sintezę, programinį kodą ir patikras. Įrašai laikomi vietinėje darbo kopijoje.
+
+### Sesijos perdavimas
+
+Derinimo versijoje du atskiri Alt + R paspaudimai per dvi sekundes išvalo vietines šukes, kartu ir rogių teisę. Naujai įkelta pagrindinė scena atkuria pradinę pasaulio sesiją, įskaitant šventovę, jos runas, dialogus ir Keliautojo padėtį miestelyje. Po atstatymo kuri nors iš dviejų šukių vėl paleidžia Giliaus sceną. Kitas patikros etapas gali įvertinti galutinį garsą klausantis žaidimo įprastu garsumu. Ledo tarpeklis, Grinčo susitikimas ir Anglių lietus palikti vėliau.
+
 ## v0.0.18 · Stebuklingų rogių ir garso patikra
 
 - Roges atrakina pirmoji iš dviejų šukių. Tinka radinys už Senosios eglės arba šukė iš Užburto eglių miško šventovės. Pasiėmus pirmą tinkamą šukę, po radinio akimirkos atsiveria kinematografinės juostos. Elfas Gilius atbėga taku, perduoda Kalėdų Senelio dovaną įprastame pokalbyje, o nauja piktograma iš centro nuskrieja į kairį ekrano kraštą.

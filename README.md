@@ -1,6 +1,6 @@
 # Shattered Star · Sudužusi žvaigždė
 
-**v0.0.18** – kalėdinio nuotykių žaidimo pradžia, kuriama konkursui „TECHIN Kalėdų vibe coding 2026“.
+**v0.0.19** – kalėdinio nuotykių žaidimo pradžia, kuriama konkursui „TECHIN Kalėdų vibe coding 2026“.
 
 Gruodžio 23-iosios naktį virš Kalėdų Senelio dirbtuvių užgeso Kelrodė žvaigždė. Grinčas ją suskaldė į dvylika šukių. Jas reikia surasti iki Kūčių vidurnakčio, kad elniai vėl rastų kelią. Ką Kalėdų Senelis padarė prieš penkiasdešimt metų, tebėra paslaptis.
 
@@ -58,7 +58,9 @@ Gruodžio 23-iosios naktį virš Kalėdų Senelio dirbtuvių užgeso Kelrodė ž
 
 ![Krintantis varveklis ir jo smūgio vieta](screenshots/v013-krintantis-varveklis.png)
 
-Surinkus šukę už Senosios eglės arba šventovėje, Elfas Gilius atneša stebuklingas roges. Paspausk R arba rogių piktogramą, kad atvertum kelionės patvirtinimą į Žibintų miestelį.
+Surinkus šukę už Senosios eglės arba šventovėje, Elfas Gilius atneša stebuklingas roges. Paspausk R arba rogių piktogramą, kad atvertum kelionės patvirtinimą į Žibintų miestelį. Jį užveria „Atšaukti“ arba Esc.
+
+Bandant žaidimą Godot redaktoriuje arba derinimo versijoje, du atskiri **Alt + R** paspaudimai per dvi sekundes išvalo vietinę pažangą ir pradeda naują sesiją Žibintų miestelyje.
 
 ## Dokumentacija
 

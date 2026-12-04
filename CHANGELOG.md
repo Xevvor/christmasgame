@@ -1,5 +1,12 @@
 # Pakeitimų žurnalas
 
+## v0.0.19 · Rogių sąsaja ir garso apdaila
+
+- Kairėje ekrano pusėje įtaisytas mažesnis rogių rėmelis be žvaigždės, su atskiru R klavišo ženklu. Kelionės patvirtinimas gavo medinį rėmą, pergamentą ir du aiškiai atskirtus pasirinkimus.
+- Elfas Gilius įžengia taku iš už kadro. Dovana ilgiau matoma ekrano centre, tada lanku nuskrieja į rėmelį ir jame nusistovi.
+- Bandymo versijoje du Alt + R paspaudimai per dvi sekundes išvalo šukes, rogių prieigą ir šventovės būseną. Nauja sesija prasideda miestelyje.
+- Runos posūkis pritylintas ir grūdėtas. Šventovės nusileidimą lydi tylesnis žemas dundesys. Oloje skamba ilgesnis oro ir retų drėgnų atgarsių fonas.
+
 ## v0.0.18 · Stebuklingos rogės
 
 - Elfas Gilius pristato Kalėdų Senelio roges po pirmosios šukės už Senosios eglės arba miško šventovėje. Paspaudus R ar rogių piktogramą, galima patvirtinti kelionę į Žibintų miestelį.

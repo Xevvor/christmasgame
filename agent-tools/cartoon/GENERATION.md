@@ -1,5 +1,9 @@
 # Grafikos ir garso parengimas
 
+## v0.0.19 sleigh interface
+
+`prepare-sleigh-ui.py` draws the original native-resolution sleigh frame states, separate keycap, warm wood and parchment panel, and choice button strips. `prepare-sleigh-art.py` makes the unstarred sleigh body. The reference images guided compact HUD framing, prompt spacing, focused choices and corner treatment. Their pixels are absent from game assets. AI assistance was used for the drawing code, palette exploration and game review.
+
 Veikėjų ir miško grafika parengta šiam projektui. Kuriant išteklius buvo pasitelkti DI įrankiai. Kilmė ir licencijos aprašytos [išteklių sąraše](../../THIRD_PARTY_ASSETS.md).
 
 - `prepare-diagonals.py` parengia įstrižų judesių kadrus pagal pagrindines veikėjų animacijas.
