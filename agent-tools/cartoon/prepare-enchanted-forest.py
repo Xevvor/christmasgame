@@ -230,6 +230,24 @@ def rune_stone(index, shape):
     d.line([(6,26),(11,28),(18,27),(24,29),(21,30),(10,30),(4,29)],fill="#a9bfcd",width=2)
     d.line([(9,7),(12,5),(21,6),(23,8)],fill="#a4bdca")
     im.save(OUT/f"rune-stone-{index}.png")
+    atlas=Image.new("RGBA",(30*8,33))
+    body=im.crop((0,0,30,29))
+    foot=im.crop((0,29,30,33))
+    for frame,(narrow,shift) in enumerate([(0,0),(2,-1),(5,-1),(8,0),
+                                           (7,1),(4,1),(2,0),(0,0)]):
+        cell=Image.new("RGBA",(30,33))
+        cell.paste(foot,(0,29))
+        cropped=body.resize((30-narrow,29),Image.Resampling.NEAREST)
+        edge=ImageDraw.Draw(cropped)
+        if narrow:
+            side_x=18 if frame<4 else 6
+            side_x=min(side_x,cropped.width-5)
+            edge.polygon([(side_x,8),(side_x+3,11),(side_x+4,23),
+                          (side_x,27),(side_x-1,18)],fill="#415872")
+            edge.line([(side_x,8),(side_x,15),(side_x+1,23),(side_x,26)],fill="#74839b")
+        cell.paste(cropped,(narrow//2+shift,0))
+        atlas.paste(cell,(30*frame,0))
+    atlas.save(OUT/f"rune-turn-{index}.png")
 
 
 rune_stone(0,[(4,27),(6,10),(10,4),(20,3),(25,9),(26,26),(23,29),(8,29)])

@@ -25,7 +25,7 @@ func _ready() -> void:
 
 func track(signpost: Sprite2D, delta: float) -> void:
 	if signpost != null:
-		var board_top := signpost.offset + Vector2(signpost.texture.get_width() * 0.5, 10)
+		var board_top := signpost.offset + Vector2(signpost.texture.get_width() * 0.5 / signpost.hframes, 10)
 		global_position = signpost.to_global(board_top).round() - Vector2(0, 6)
 	amount = move_toward(amount, 1.0 if signpost != null else 0.0, delta * 9.0)
 	modulate.a = amount

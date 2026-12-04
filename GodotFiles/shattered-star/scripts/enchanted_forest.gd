@@ -10,15 +10,16 @@ const FIR_ART := [
 	preload("res://art/cartoon/enchanted-forest/fir-2.png"),
 ]
 const STONE_ART := [
-	preload("res://art/cartoon/enchanted-forest/rune-stone-0.png"),
-	preload("res://art/cartoon/enchanted-forest/rune-stone-1.png"),
-	preload("res://art/cartoon/enchanted-forest/rune-stone-2.png"),
+	preload("res://art/cartoon/enchanted-forest/rune-turn-0.png"),
+	preload("res://art/cartoon/enchanted-forest/rune-turn-1.png"),
+	preload("res://art/cartoon/enchanted-forest/rune-turn-2.png"),
 ]
+const ShrineShow := preload("res://scripts/shrine_show.gd")
 const SHRINE := preload("res://art/cartoon/enchanted-forest/shrine.png")
 const Engraving := preload("res://scripts/rune_engraving.gd")
-const SCRAPE := preload("res://art/audio/rune-grind.wav")
-const CHIME := preload("res://art/audio/rune-touch.wav")
-const RUMBLE := preload("res://art/audio/shrine-rumble.wav")
+const SCRAPE := preload("res://art/audio/rune-stone-turn.wav")
+const CHIME := preload("res://art/audio/rune-stone-match.wav")
+const TURN_TIME := 0.52
 const ORDER: Array[int] = [Engraving.Rune.MOON, Engraving.Rune.STAR, Engraving.Rune.FIR]
 const INITIAL_RUNES: Array[int] = [Engraving.Rune.FIR, Engraving.Rune.MOON, Engraving.Rune.STAR]
 const RUNE_LOCATIONS := [Vector2(330, 204), Vector2(379, 213), Vector2(428, 205)]
@@ -31,11 +32,12 @@ var frieze: Engraving
 var pedestal: Sprite2D
 var pedestal_wall: StaticBody2D
 var rune_hint := SignPrompt.new()
-var chime := AudioStreamPlayer2D.new()
-var scrape := AudioStreamPlayer2D.new()
-var rumble := AudioStreamPlayer2D.new()
+var chime := AudioStreamPlayer.new()
+var scrape := AudioStreamPlayer.new()
+var shrine_show := ShrineShow.new()
+var rotation_fx := Node2D.new()
+var turning: Array[bool] = [false, false, false]
 var opening := false
-var reveal_elapsed := 0.0
 
 func _init() -> void:
 	area_title = "Užburtas eglių miškas"
@@ -99,6 +101,8 @@ func populate() -> void:
 
 	for index in RUNE_LOCATIONS.size():
 		var stone := place_prop(STONE_ART[index], RUNE_LOCATIONS[index], 0)
+		stone.hframes = 8
+		stone.offset.x = -15
 		barrier(RUNE_LOCATIONS[index], Vector2(13, 11))
 		add_ground_detail(stone, 5)
 		var symbol := Engraving.new()
@@ -108,21 +112,34 @@ func populate() -> void:
 		stones.append(stone)
 		engravings.append(symbol)
 
-	configure_sound(chime, CHIME, -9.0)
-	configure_sound(scrape, SCRAPE, -10.0)
-	configure_sound(rumble, RUMBLE, -7.0)
+	configure_sound(chime, CHIME, -3.0)
+	configure_sound(scrape, SCRAPE, -2.0)
+	scrape.max_polyphony = 3
+	chime.max_polyphony = 3
+	rotation_fx.z_index = 2
+	rotation_fx.draw.connect(draw_rotations)
+	add_child(rotation_fx)
 	add_child(rune_hint)
 	build_player()
+	shrine_show.position = SHRINE_FOOT
+	shrine_show.anchor = SHRINE_FOOT
+	shrine_show.z_index = 3
+	shrine_show.pedestal = pedestal
+	shrine_show.frieze = frieze
+	shrine_show.camera = player.get_node("FollowCamera")
+	shrine_show.shard_revealed.connect(reveal_shard)
+	shrine_show.finished.connect(func(): opening = false)
+	world.add_child(shrine_show)
 	if shards.forest_shrine_open or shards.has_shard(ShardProgress.FOREST_SHRINE):
 		for index in engravings.size():
 			engravings[index].runes[0] = ORDER[index]
 		refresh_progress()
 		reveal_shard()
 
-func configure_sound(voice: AudioStreamPlayer2D, stream: AudioStream, volume: float) -> void:
+func configure_sound(voice: AudioStreamPlayer, stream: AudioStream, volume: float) -> void:
 	voice.stream = stream
 	voice.volume_db = volume
-	voice.max_distance = 185
+	voice.bus = &"Shrine"
 	add_child(voice)
 
 func plant_trees(points: Array[Vector2], distant: bool) -> void:
@@ -151,8 +168,8 @@ func nearest_rune() -> int:
 
 func _process(delta: float) -> void:
 	super(delta)
-	if opening:
-		advance_reveal(delta)
+	if turning.has(true):
+		rotation_fx.queue_redraw()
 	var rune := -1 if transitioning or journal_open else nearest_rune()
 	rune_hint.track(stones[rune] if rune >= 0 else null, delta)
 
@@ -166,28 +183,36 @@ func _input(event: InputEvent) -> void:
 	super(event)
 
 func rotate_rune(index: int) -> void:
-	var engraving := engravings[index]
-	if engraving.turn_time > 0.0:
+	if turning[index]:
 		return
-	engraving.runes[0] = (engraving.runes[0] + 1) % ORDER.size()
-	engraving.turn()
+	turning[index] = true
 	var stone := stones[index]
-	var turn := stone.create_tween().set_trans(Tween.TRANS_SINE)
-	turn.tween_property(stone, "scale:x", 0.73, 0.12)
-	turn.tween_property(stone, "scale:x", 1.0, 0.21)
-	scrape.position = RUNE_LOCATIONS[index]
+	var engraving := engravings[index]
+	engraving.turn(TURN_TIME)
 	scrape.play()
-	if engraving.runes[0] == ORDER[index]:
-		chime.position = RUNE_LOCATIONS[index]
-		chime.pitch_scale = 1.0 + index * 0.10
+	var turn := stone.create_tween()
+	turn.tween_method(func(frame: float): stone.frame = roundi(frame), 0.0, 3.0, 0.23)
+	turn.tween_callback(func():
+		engraving.runes[0] = (engraving.runes[0] + 1) % ORDER.size()
+		engraving.queue_redraw())
+	turn.tween_method(func(frame: float): stone.frame = roundi(frame), 4.0, 7.0, TURN_TIME - 0.23)
+	turn.tween_callback(finish_turn.bind(index))
+
+func finish_turn(index: int) -> void:
+	turning[index] = false
+	if transitioning:
+		return
+	rotation_fx.queue_redraw()
+	if engravings[index].runes[0] == ORDER[index]:
+		chime.pitch_scale = 1.0 + index * 0.09
 		chime.play()
-	if refresh_progress():
+		engravings[index].shine()
+	var all_match := refresh_progress()
+	if all_match and not turning.has(true) and not opening:
 		opening = true
 		shards.forest_shrine_open = true
 		rune_hint.clear()
-		rumble.position = SHRINE_FOOT
-		rumble.play()
-		shrine_particles(Color("#a9bec4"), 16, 1.4)
+		shrine_show.start()
 
 func refresh_progress() -> bool:
 	var all_match := true
@@ -198,56 +223,25 @@ func refresh_progress() -> bool:
 		all_match = all_match and matches
 	return all_match
 
-func advance_reveal(delta: float) -> void:
-	reveal_elapsed += delta
-	var sink := clampf((reveal_elapsed - 0.46) / 0.93, 0.0, 1.0)
-	var tremor := roundf(sin(reveal_elapsed * 61.0) * (1.7 - sink))
-	var depth := floorf(sink * SHRINE.get_height())
-	pedestal.position = SHRINE_FOOT + Vector2(tremor, depth)
-	# Crop at ground level as the masonry moves down through the socket.
-	pedestal.region_enabled = true
-	pedestal.region_rect = Rect2(0, 0, SHRINE.get_width(), maxf(1, SHRINE.get_height() - depth))
-	frieze.visible = depth <= 21.0
-	frieze.caption_visible = depth <= 13.0
-	var camera := player.get_node("FollowCamera") as Camera2D
-	camera.offset = Vector2(tremor, roundf(sin(reveal_elapsed * 43.0))) * (1.0 - sink)
-	if reveal_elapsed >= 1.39:
-		camera.offset = Vector2.ZERO
-		opening = false
-		reveal_shard()
-		shrine_particles(Color("#ffe2a0"), 14, 0.83)
+func draw_rotations() -> void:
+	for index in engravings.size():
+		if not turning[index]:
+			continue
+		var progress := clampf(1.0 - engravings[index].turn_time / TURN_TIME, 0.0, 1.0)
+		var foot: Vector2 = RUNE_LOCATIONS[index]
+		for i in 8:
+			var travel := Vector2((-1 if i % 2 == 0 else 1) * (4 + i), i % 3 - 1) * (0.65 + progress)
+			var point := (foot + travel - Vector2(0, sin(progress * PI) * (i % 4))).round()
+			var opacity := sin(progress * PI) * (0.84 if i % 3 == 0 else 0.52)
+			var tint := Color(0.71, 0.75, 0.79, opacity)
+			rotation_fx.draw_rect(Rect2(point, Vector2(3, 2) if i % 3 == 0 else Vector2(2, 1)), tint)
 
 func reveal_shard() -> void:
 	pedestal.hide()
 	pedestal_wall.queue_free()
 	place_shard(ShardProgress.FOREST_SHRINE, SHRINE_FOOT)
 
-func shrine_particles(tint: Color, amount: int, lifetime: float) -> void:
-	var particles := CPUParticles2D.new()
-	particles.position = SHRINE_FOOT - Vector2(0, 4)
-	particles.z_index = 2
-	particles.emitting = false
-	particles.one_shot = true
-	particles.amount = amount
-	particles.lifetime = lifetime
-	particles.explosiveness = 0.68
-	particles.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
-	particles.emission_rect_extents = Vector2(25, 4)
-	particles.direction = Vector2.UP
-	particles.spread = 85.0
-	particles.gravity = Vector2(0, 9)
-	particles.initial_velocity_min = 9.0
-	particles.initial_velocity_max = 24.0
-	particles.color = tint
-	var fade := Gradient.new()
-	fade.colors = PackedColorArray([Color.WHITE, Color(1, 1, 1, 0)])
-	particles.color_ramp = fade
-	particles.finished.connect(particles.queue_free)
-	world.add_child(particles)
-	particles.emitting = true
-
 func prepare_departure() -> void:
 	if opening:
-		var camera := player.get_node("FollowCamera") as Camera2D
-		camera.offset = Vector2.ZERO
+		shrine_show.cancel_camera()
 	super()
