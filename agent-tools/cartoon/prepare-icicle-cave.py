@@ -109,22 +109,33 @@ for i,(a,b) in enumerate(zip(ROUTE,ROUTE[1:])):
     if b[0]>a[0] or i%3==0:
         continue
     depth=[20,28,21,34,25,30][i%6]
-    for frac in (.15,.26,.38):
-        h=rng.randrange(5,12)
+    # Keep the original random stream for the shatter sound. Vertical
+    # edges have no projected back wall, so they cannot support hanging ice.
+    heights = [rng.randrange(5,12) for _ in range(3)]
+    run = a[0]-b[0]
+    if run < 11:
+        continue
+    for frac,h in zip((.25,.44,.63),heights):
+        if frac>.5 and run<22:
+            continue
         x=round(a[0]+(b[0]-a[0])*frac)-3
-        y=round(a[1]+(b[1]-a[1])*frac)-depth+5
-        d.polygon([(x-3,y),(x-1,y-2),(x+3,y-1),(x+3,y+3),
-                   (x+1,y+h),(x,y+h+1),(x-1,y+4)],
-                  fill="#628ba6",outline="#364a67")
-        d.line([(x-1,y),(x+1,y),(x,y+3),(x,y+h-2)],fill="#afd3dc")
-        d.point((x-2,y),fill="#8eaabe")
+        y=round(a[1]+(b[1]-a[1])*frac)-depth+round(3*(1-frac))+4
+        d.polygon([(x-4,y),(x-2,y-2),(x+3,y-2),(x+4,y),
+                   (x+2,y+2),(x-2,y+2)],fill="#7896aa")
+        d.polygon([(x-2,y+1),(x+2,y),(x+2,y+3),
+                   (x,y+h),(x-1,y+h-1)],fill="#60849d",outline="#364a67")
+        d.line([(x-2,y),(x,y),(x,y+3),(x-1,y+h-2)],fill="#accbd4")
 
 # Give each fan a fractured ice apron where its facets meet the ground.
 # The seven back-wall fans grow at the toe of the wall, on the edge of the
 # floor. The foreground fan sits on a dark slab just outside the corridor.
 for x,y,width,height in [(592,225,10,14),(434,246,9,17),(309,226,11,16),
                          (174,219,8,13),(150,135,9,16),(307,84,10,12),
-                         (496,133,8,11),(484,319,11,18)]:
+                         (494,131,8,11),(473,311,10,14)]:
+    if y > 300:
+        d.polygon([(x-17,y+2),(x-11,y-6),(x+7,y-5),(x+17,y+1),
+                   (x+10,y+6),(x-10,y+6)],fill="#3e4c64",outline="#29334d")
+        d.line([(x-15,y+1),(x-9,y-4),(x+7,y-3)],fill="#65798c")
     d.polygon([(x-width,y),(x-4,y-3),(x+6,y-2),(x+width,y+1),
                (x+4,y+4),(x-5,y+3)],fill="#49566f")
     d.polygon([(x-width+1,y),(x-4,y-2),(x+4,y-1),(x+width-2,y+1),
@@ -161,9 +172,9 @@ for y in range(SIZE[1]):
     for x in range(SIZE[0]):
         red, green, blue = floor.getpixel((x,y))
         town_light = exp(-((x-627)/94)**2-((y-258)/56)**2)
-        forest_light = exp(-((x-515)/65)**2-((y-103)/34)**2)
+        forest_light = exp(-((x-520)/52)**2-((y-106)/26)**2)
         walking_surface = mask.getpixel((x,y)) > 0
-        shade = 0.87 if walking_surface else 0.79
+        shade = 0.86 if walking_surface else 0.75
         light = min(1.0, shade + .25*town_light + .18*forest_light)
         floor.putpixel((x,y), (round(red*light), round(green*light+7*forest_light),
                               round(blue*light+10*forest_light)))
@@ -177,21 +188,27 @@ for x,y,width in [(572,279,15),(465,293,23),(334,236,14),(175,250,20),
     d.line([(x-7,y),(x-2,y),(x+1,y-1),(x+7,y-1)],fill="#7897ad")
     d.line([(x+3,y+1),(x+width-4,y+1)],fill="#63839b")
 
-# A low opening just to the east of the frozen cascade. The existing collision
-# contour ends behind the travel zone, so the passage itself needs no new cut.
-d.polygon([(514,89),(525,86),(532,90),(538,99),(534,114),(524,120),
-           (513,117),(512,109)],fill="#1f2b40")
-d.polygon([(518,96),(526,92),(531,95),(533,104),(530,113),
-           (520,115),(515,112)],fill="#486c7d")
-d.polygon([(518,101),(524,98),(527,100),(529,109),(522,113),
-           (515,111)],fill="#90b5c5")
-d.polygon([(520,107),(525,108),(521,113),(509,117),(489,118),
-           (499,114),(507,107)],fill="#83a6b6")
-d.line([(497,116),(511,113),(520,112)],fill="#a6c5ce")
-d.polygon([(514,89),(525,86),(532,90),(537,98),(531,98),
-           (526,92),(518,96),(514,103)],fill="#47516a",outline="#2d3650")
-d.line([(516,92),(525,89),(530,91)],fill="#71829b")
-d.line([(515,104),(513,111),(511,114)],fill="#5d778d")
+# The traverse continues under a higher, pale-rimmed forest-facing arch.
+# Its apron lies on the existing floor, inside the unchanged collision edge.
+d.polygon([(507,92),(513,82),(522,74),(532,73),(541,81),
+           (545,94),(542,107),(535,117),(522,119),(510,114)],fill="#202f45")
+d.polygon([(516,96),(517,87),(525,79),(531,79),(537,87),
+           (538,101),(533,111),(524,115),(514,111)],fill="#477684")
+d.polygon([(520,100),(522,90),(528,85),(533,88),(534,103),
+           (529,111),(519,113)],fill="#9bc5cb")
+d.polygon([(525,101),(528,95),(530,101),(529,108),(521,111)],fill="#c1dcdc")
+d.polygon([(507,105),(520,105),(531,109),(522,118),(506,119),
+           (492,115),(475,114),(488,110)],fill="#7aabb7")
+d.polygon([(500,109),(514,109),(522,113),(511,116),(494,115),(484,113)],fill="#acced0")
+d.line([(490,115),(503,116),(517,115)],fill="#628b9f")
+d.polygon([(507,92),(513,82),(522,74),(532,73),(541,81),(545,94),
+           (540,93),(534,82),(529,78),(520,81),(513,90),(511,99)],fill="#53647b",outline="#324058")
+d.line([(513,85),(522,77),(531,76),(539,83)],fill="#8da7b7")
+d.line([(512,94),(512,101),(509,106)],fill="#7195a9")
+# Broken footprints in the exit wash lead east, away from the closed cascade.
+for x,y in [(474,108),(484,105),(492,111),(500,107),(508,111)]:
+    d.line([(x-1,y),(x+1,y),(x+2,y-1)],fill="#577889")
+    d.point((x+1,y+1),fill="#9fbac5")
 floor.save(OUT/"passage.png")
 
 # The collider follows the exact painted floor edge. The eastern edge is

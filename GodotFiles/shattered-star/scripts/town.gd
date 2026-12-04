@@ -52,6 +52,7 @@ func populate() -> void:
 	fence(FENCE, Vector2(453, 312))
 	fence(FENCE_RETURN, Vector2(488, 313))
 	town_lantern(Vector2(28, 232), false)
+	add_sign(&"cave_route", Vector2(55, 231), -1)
 	town_lantern(Vector2(185, 183), false)
 	town_lantern(Vector2(312, 183), true)
 	town_lantern(Vector2(151, 236), false)

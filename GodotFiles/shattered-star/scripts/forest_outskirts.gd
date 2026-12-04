@@ -144,7 +144,7 @@ func populate() -> void:
 	add_sign(&"return", Vector2(70, 190), -1)
 	add_sign(&"bypass", Vector2(145, 183), 1)
 	add_sign(&"old_spruce", Vector2(374, 184), 0)
-	add_sign(&"timber", Vector2(548, 153), 1)
+	add_sign(&"timber", Vector2(548, 153), 0)
 	place_prop(OLD_SPRUCE, Vector2(398, 169), 13)
 	place_prop(LANTERN, Vector2(414, 191), 4)
 	for point in [Vector2(108,235),Vector2(288,285),Vector2(584,126),Vector2(604,148)]:

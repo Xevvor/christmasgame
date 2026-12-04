@@ -17,6 +17,7 @@ const BOARD_EAST := preload("res://art/cartoon/signs/east.png")
 const BOARD_WEST := preload("res://art/cartoon/signs/west.png")
 const BOARD_PLAIN := preload("res://art/cartoon/signs/plain.png")
 const CARVINGS := {
+	&"cave_route": preload("res://art/cartoon/signs/carved-cave_route.png"),
 	&"crossroads": preload("res://art/cartoon/signs/carved-crossroads.png"),
 	&"east_exit": preload("res://art/cartoon/signs/carved-east_exit.png"),
 	&"return": preload("res://art/cartoon/signs/carved-return.png"),

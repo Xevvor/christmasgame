@@ -1,4 +1,4 @@
-"""Bake the six Lithuanian inscriptions at two texels per world pixel."""
+"""Bake the Lithuanian inscriptions at two texels per world pixel."""
 from pathlib import Path
 import unicodedata
 
@@ -13,7 +13,8 @@ SIGNS = {
     "return": ("west", "Žiemos kryžkelė", "Atgal palei miško pakraštį"),
     "bypass": ("east", "Šiaurinis takas", "Į šiaurės rytus – mažiau pusnių"),
     "old_spruce": ("plain", "Senoji eglė", "Čia vėl susitinka abu takai"),
-    "timber": ("east", "Užburtas eglių miškas", "Taką užtvėrė išvirtę medžiai"),
+    "cave_route": ("west", "Varveklių ola", "Pro olą į Užburtą eglių mišką"),
+    "timber": ("plain", "Užburtas eglių miškas", "Atviras takas pro Varveklių olą"),
 }
 # Seven-row capitals with hand-cut counters, sloping strokes and variable widths.
 CAPITALS = {
@@ -34,6 +35,7 @@ CAPITALS = {
     "S":"01111/11000/11000/01110/00011/00011/11110",
     "T":"11111/00100/00100/00100/00100/00100/00100",
     "U":"11011/11011/11011/11011/11011/11011/01110",
+    "V":"11011/11011/11011/11011/11011/01010/00100",
     "Y":"11011/11011/01010/00100/00100/00100/00100",
     "Z":"11111/00011/00010/00100/01000/11000/11111",
     " ":"000/000/000/000/000/000/000",
