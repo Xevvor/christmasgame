@@ -1,6 +1,12 @@
 extends Node2D
 
 const ICON := preload("res://art/cartoon/magic-sleigh.png")
+const DOCK_ICON := preload("res://art/cartoon/sleigh-dock-icon.png")
+const HUD_STATES := preload("res://art/cartoon/sleigh-hud-states.png")
+const TRAVEL_STATES := preload("res://art/cartoon/sleigh-travel-states.png")
+const CANCEL_STATES := preload("res://art/cartoon/sleigh-cancel-states.png")
+const PANEL := preload("res://art/cartoon/sleigh-confirmation-panel.png")
+const KEYCAP := preload("res://art/cartoon/sleigh-keycap.png")
 const ELF := preload("res://art/cartoon/elf-messenger.png")
 const ELF_DIAGONAL := preload("res://art/cartoon/elf-messenger-diagonal.png")
 const PORTRAIT := preload("res://art/dialogue/elf-messenger-portrait.png")
@@ -12,6 +18,12 @@ const BELLS := preload("res://art/audio/sleigh-travel.wav")
 const TOWN := "res://town.tscn"
 const DOCK := Vector2(8, 94)
 const CENTER := Vector2(192, 105)
+const HUD_SIZE := Vector2(30, 26)
+const DOCK_CENTER := DOCK + Vector2(15, 12)
+const SPRUCE_APPROACH := [Vector2(205, 239), Vector2(270, 251), Vector2(329, 232),
+	Vector2(384, 205), Vector2(417, 198), Vector2(449, 193), Vector2(451, 169), Vector2(447, 149)]
+const FOREST_APPROACH := [Vector2(152, 203), Vector2(196, 184), Vector2(236, 170),
+	Vector2(284, 186), Vector2(318, 221), Vector2(347, 222), Vector2(349, 204)]
 
 enum Stage { READY, ARRIVAL, SPEECH, GIFT, CONFIRM, TRAVEL }
 
@@ -19,6 +31,8 @@ var display: Node
 var stage := Stage.READY
 var unlocked := false
 var hud := Button.new()
+var hud_art: TextureRect
+var hud_keycap: TextureRect
 var modal := Control.new()
 var cancel := Button.new()
 var confirm := Button.new()
@@ -35,22 +49,20 @@ var audio := AudioStreamPlayer.new()
 func _ready() -> void:
 	hud.name = "SleighButton"
 	hud.position = DOCK
-	hud.size = Vector2(42, 34)
+	hud.size = HUD_SIZE
+	hud.pivot_offset = DOCK_CENTER - DOCK
 	hud.focus_mode = Control.FOCUS_NONE
 	hud.tooltip_text = "Stebuklingos rogės"
-	style_button(hud)
-	var art := TextureRect.new()
-	art.texture = ICON
-	art.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	art.position = Vector2(4, 1)
-	art.size = Vector2(33, 25)
-	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	hud.add_child(art)
-	var key := make_label("R", 8, Color("#f9dda0"))
-	key.position = Vector2(17, 24)
-	hud.add_child(key)
+	style_button(hud, HUD_STATES, HUD_SIZE)
+	hud_art = texture_rect(DOCK_ICON, Vector2(3, 4))
+	hud.add_child(hud_art)
+	hud_keycap = texture_rect(KEYCAP, Vector2(9, 28))
+	hud.add_child(hud_keycap)
+	var key := make_label("R", 8, Color("#50323d"))
+	key.position = Vector2(0, -2)
+	key.size.x = 13
+	key.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	hud_keycap.add_child(key)
 	hud.pressed.connect(open_confirmation)
 	add_child(hud)
 	hud.hide()
@@ -91,23 +103,34 @@ func make_label(value: String, size: int, tint: Color) -> Label:
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return label
 
-func style(fill: Color, edge: Color) -> StyleBoxFlat:
-	var box := StyleBoxFlat.new()
-	box.bg_color = fill
-	box.border_color = edge
-	box.set_border_width_all(1)
-	box.set_corner_radius_all(3)
-	box.anti_aliasing = false
-	return box
+func texture_rect(texture: Texture2D, point: Vector2) -> TextureRect:
+	var rect := TextureRect.new()
+	rect.texture = texture
+	rect.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	rect.position = point
+	rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return rect
 
-func style_button(button: Button) -> void:
+func style_button(button: Button, atlas: Texture2D, tile: Vector2) -> void:
+	button.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	button.add_theme_font_override("font", Text.FONT)
-	button.add_theme_font_size_override("font_size", 10)
-	button.add_theme_stylebox_override("normal", style(Color("#5a3541"), Color("#b68056")))
-	button.add_theme_stylebox_override("hover", style(Color("#785061"), Color("#f0ce84")))
-	button.add_theme_stylebox_override("pressed", style(Color("#4b2b37"), Color("#f0ce84")))
-	button.add_theme_stylebox_override("focus", style(Color.TRANSPARENT, Color("#ffe39c")))
-	button.add_theme_stylebox_override("disabled", style(Color("#353044"), Color("#65536a")))
+	button.add_theme_font_size_override("font_size", 11)
+	for state in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+		button.add_theme_color_override(state, Color("#fff0cf"))
+	var states := ["normal", "hover", "pressed", "disabled"]
+	for i in states.size():
+		var box := StyleBoxTexture.new()
+		box.texture = atlas
+		box.region_rect = Rect2(Vector2(tile.x * i, 0), tile)
+		box.set_content_margin_all(0)
+		button.add_theme_stylebox_override(states[i], box)
+	var focus := StyleBoxFlat.new()
+	focus.draw_center = false
+	focus.border_color = Color("#ffe4a9")
+	focus.set_border_width_all(1)
+	focus.set_corner_radius_all(3)
+	focus.anti_aliasing = false
+	button.add_theme_stylebox_override("focus", focus)
 
 func build_confirmation() -> void:
 	modal.name = "SleighConfirmation"
@@ -120,38 +143,28 @@ func build_confirmation() -> void:
 	dim.size = modal.size
 	dim.mouse_filter = Control.MOUSE_FILTER_STOP
 	modal.add_child(dim)
-	var frame := Panel.new()
-	frame.position = Vector2(72, 53)
-	frame.size = Vector2(240, 110)
-	var wood := style(Color("#633a38"), Color("#d5a469"))
-	wood.shadow_color = Color("#1c1323")
-	wood.shadow_size = 2
-	wood.set_border_width_all(2)
-	frame.add_theme_stylebox_override("panel", wood)
-	modal.add_child(frame)
-	var parchment := Panel.new()
-	parchment.position = Vector2(6, 6)
-	parchment.size = Vector2(228, 98)
-	parchment.add_theme_stylebox_override("panel", style(Color("#f4dfb2"), Color("#bf8e62")))
-	frame.add_child(parchment)
+	var panel := texture_rect(PANEL, Vector2(77, 51))
+	modal.add_child(panel)
 	for row in [
-		["Stebuklingos rogės", 14, 6],
-		["Ar nori grįžti į Žibintų miestelį?", 11, 33],
-		["Į šią vietą turėsi sugrįžti pats.", 10, 48],
+		["Stebuklingos rogės", 14, 11, Color("#fff0cf")],
+		["Ar nori grįžti į Žibintų miestelį?", 12, 39, Color("#472b37")],
+		["Į šią vietą turėsi sugrįžti pats.", 10, 55, Color("#6a4647")],
 	]:
-		var label := make_label(row[0], row[1], Color("#4b2d3a"))
+		var label := make_label(row[0], row[1], row[3])
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		label.position = Vector2(0, row[2])
-		label.size.x = 228
-		parchment.add_child(label)
+		label.size.x = 230
+		panel.add_child(label)
 	confirm.text = "Keliauti"
 	cancel.text = "Atšaukti"
+	var choice_size := Vector2(82, 20)
+	style_button(confirm, TRAVEL_STATES, choice_size)
+	style_button(cancel, CANCEL_STATES, choice_size)
 	for button in [confirm, cancel]:
-		style_button(button)
-		button.size = Vector2(80, 20)
-		parchment.add_child(button)
-	confirm.position = Vector2(26, 67)
-	cancel.position = Vector2(122, 67)
+		panel.add_child(button)
+		button.size = choice_size
+	confirm.position = Vector2(25, 76)
+	cancel.position = Vector2(123, 76)
 	confirm.pressed.connect(confirm_travel)
 	cancel.pressed.connect(close_confirmation)
 
@@ -163,7 +176,9 @@ func blocks_area() -> bool:
 
 func _process(delta: float) -> void:
 	hud.visible = unlocked and stage != Stage.GIFT
-	hud.disabled = not available()
+	hud.disabled = not available() and stage != Stage.ARRIVAL
+	hud_art.modulate.a = 0.62 if hud.disabled else 1.0
+	hud_keycap.modulate.a = 0.68 if hud.disabled else 1.0
 	if shine > 0.0:
 		sparkle_clock += delta
 		queue_redraw()
@@ -212,30 +227,28 @@ func play_arrival(id: int) -> void:
 	notice_fade.tween_property(display.journal.notice, "modulate:a", 0.0, 0.18)
 	notice_fade.tween_callback(display.journal.notice.hide)
 	slide_bars(true)
-	# Both paths approach on the side of the collectible clear of its landmark.
-	var path: Array = [Vector2(482, 150), Vector2(454, 151), Vector2(446, 148)] 		if id == Progress.OLD_SPRUCE else [Vector2(292, 217), Vector2(335, 230), Vector2(350, 217), Vector2(349, 204)]
+	# Both routes start beyond the camera and follow the existing trails.
+	var path := SPRUCE_APPROACH if id == Progress.OLD_SPRUCE else FOREST_APPROACH
 	elf = Actor.new()
 	elf.name = "ElfMessenger"
 	elf.collision_layer = 0
 	elf.collision_mask = 0
 	elf.dress(ELF, ELF_DIAGONAL, 4.0)
 	elf.position = path[0]
-	elf.modulate.a = 0.0
 	shown_area.world.add_child(elf)
 	shown_area.add_ground_detail(elf, 4)
-	create_tween().tween_property(elf, "modulate:a", 1.0, 0.22)
 	for point in path.slice(1):
 		var origin := elf.position
 		var distance := origin.distance_to(point)
 		var walk := create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
-		walk.tween_method(move_elf.bind(origin, point), 0.0, 1.0, distance / 54.0)
+		walk.tween_method(move_elf.bind(origin, point), 0.0, 1.0, distance / 70.0)
 		await walk.finished
 	elf.update_facing(shown_area.player.position - elf.position)
 	elf.animate(Vector2.ZERO)
 	shown_area.player.update_facing(elf.position - shown_area.player.position)
 	shown_area.player.animate(Vector2.ZERO)
 	var lines: Array[String] = [
-		"Pagaliau tave radau! Turiu dovaną nuo Kalėdų Senelio.",
+		"Turiu dovaną tau nuo Kalėdų Senelio.",
 		"Tai stebuklingos rogės. Jos parveš tave į Žibintų miestelį.",
 		"Paspausk R, kai norėsi grįžti. Sėkmės kelionėje!",
 	]
@@ -262,19 +275,22 @@ func show_gift() -> void:
 	gift.show()
 	gift_caption.show()
 	var appear := create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	appear.tween_property(gift, "scale", Vector2.ONE * 1.8, 0.4)
+	appear.tween_property(gift, "scale", Vector2.ONE * 1.8, 0.46)
 	await appear.finished
-	await get_tree().create_timer(0.24).timeout
+	await get_tree().create_timer(0.76).timeout
 	gift_caption.hide()
-	var fly := create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC)
-	fly.tween_property(gift, "position", DOCK + Vector2(21, 14), 0.58)
-	fly.tween_property(gift, "scale", Vector2.ONE * 0.76, 0.58)
+	var fly := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	fly.tween_method(fly_gift, 0.0, 1.0, 1.02)
 	await fly.finished
 	unlocked = true
 	stage = Stage.ARRIVAL
 	gift.hide()
-	hud.scale = Vector2.ONE * 1.15
-	create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT).tween_property(hud, "scale", Vector2.ONE, 0.27)
+	clear_magic()
+	hud.scale = Vector2.ONE * 1.19
+	var settle := create_tween().set_trans(Tween.TRANS_QUAD)
+	settle.tween_property(hud, "scale", Vector2.ONE * 0.93, 0.16)
+	settle.tween_property(hud, "scale", Vector2.ONE, 0.20)
+	await settle.finished
 	if is_instance_valid(elf):
 		create_tween().tween_property(elf, "modulate:a", 0.0, 0.24)
 	await slide_bars(false).finished
@@ -284,6 +300,11 @@ func show_gift() -> void:
 	lock_area(shown_area, false)
 	shown_area = null
 	stage = Stage.READY
+
+func fly_gift(progress: float) -> void:
+	gift.position = CENTER.bezier_interpolate(Vector2(143, 48), Vector2(57, 55), DOCK_CENTER, progress)
+	gift.scale = Vector2.ONE * lerpf(1.8, 0.58, progress)
+	shine = lerpf(1.0, 0.25, progress)
 
 func open_confirmation() -> void:
 	if not available():
@@ -337,12 +358,12 @@ func _draw() -> void:
 	for i in 3:
 		var start := sparkle_clock * 3.2 + i * TAU / 3.0
 		draw_arc(gift.position + Vector2(0, i - 1), radius + i,
-			start, start + PI * 0.40, 14, Color(0.96, 0.83, 0.52, 0.48), 1.0)
+			start, start + PI * 0.40, 14, Color(0.96, 0.83, 0.52, 0.48 * shine), 1.0)
 	for i in 16:
 		var age := fposmod(sparkle_clock * 1.35 + i * 0.17, 1.0)
 		var orbit := Vector2.from_angle(i * 2.4 + age * 1.8) * (12.0 + 32.0 * age)
 		var point := (gift.position + orbit).round()
-		var tint := Color(1.0, 0.86, 0.56, sin(age * PI) * 0.92)
+		var tint := Color(1.0, 0.86, 0.56, sin(age * PI) * 0.92 * shine)
 		draw_rect(Rect2(point, Vector2.ONE), tint)
 		if i % 3 == 0:
 			draw_rect(Rect2(point - Vector2(2, 0), Vector2(5, 1)), Color(tint, tint.a * 0.65))

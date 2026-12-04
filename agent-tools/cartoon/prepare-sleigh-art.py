@@ -108,6 +108,4 @@ d.polygon([(8,9),(11,9),(16,16),(25,16),(31,12),(32,14),(28,18),(14,19),(10,16)]
           fill=LIT_RED)
 d.line([(8,19),(13,22),(27,21),(31,17)],fill=GOLD,width=2)
 d.point((22,19),fill="#f7dec3")
-d.line([(26,5),(26,11)],fill=GOLD)
-d.line([(23,8),(29,8)],fill=GOLD)
 sleigh.save(ART/"magic-sleigh.png")
