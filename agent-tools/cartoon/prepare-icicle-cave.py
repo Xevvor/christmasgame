@@ -188,32 +188,54 @@ for x,y,width in [(572,279,15),(465,293,23),(334,236,14),(175,250,20),
     d.line([(x-7,y),(x-2,y),(x+1,y-1),(x+7,y-1)],fill="#7897ad")
     d.line([(x+3,y+1),(x+width-4,y+1)],fill="#63839b")
 
-# The traverse continues under a higher, pale-rimmed forest-facing arch.
-# Its apron lies on the existing floor, inside the unchanged collision edge.
-d.polygon([(507,92),(513,82),(522,74),(532,73),(541,81),
-           (545,94),(542,107),(535,117),(522,119),(510,114)],fill="#202f45")
-d.polygon([(516,96),(517,87),(525,79),(531,79),(537,87),
-           (538,101),(533,111),(524,115),(514,111)],fill="#477684")
-d.polygon([(520,100),(522,90),(528,85),(533,88),(534,103),
-           (529,111),(519,113)],fill="#9bc5cb")
-d.polygon([(525,101),(528,95),(530,101),(529,108),(521,111)],fill="#c1dcdc")
-d.polygon([(507,105),(520,105),(531,109),(522,118),(506,119),
-           (492,115),(475,114),(488,110)],fill="#7aabb7")
-d.polygon([(500,109),(514,109),(522,113),(511,116),(494,115),(484,113)],fill="#acced0")
-d.line([(490,115),(503,116),(517,115)],fill="#628b9f")
-d.polygon([(507,92),(513,82),(522,74),(532,73),(541,81),(545,94),
-           (540,93),(534,82),(529,78),(520,81),(513,90),(511,99)],fill="#53647b",outline="#324058")
-d.line([(513,85),(522,77),(531,76),(539,83)],fill="#8da7b7")
-d.line([(512,94),(512,101),(509,106)],fill="#7195a9")
-# Broken footprints in the exit wash lead east, away from the closed cascade.
-for x,y in [(474,108),(484,105),(492,111),(500,107),(508,111)]:
-    d.line([(x-1,y),(x+1,y),(x+2,y-1)],fill="#577889")
-    d.point((x+1,y+1),fill="#9fbac5")
+# The snow outside sits at the same floor level as the interior approach.
+# Both rock shoulders run along the pass. There is open air between them.
+d.polygon([(509,102),(528,89),(540,70),(563,52),(593,66),(615,90),
+           (641,79),(641,148),(612,146),(593,155),(577,153),(551,148),(533,131)],fill="#222846")
+d.polygon([(529,96),(553,85),(574,74),(594,79),(615,100),(626,95),
+           (641,88),(641,135),(615,130),(591,136),(567,142),(546,130)],fill="#415872")
+d.polygon([(552,115),(565,108),(591,110),(614,114),(640,103),(640,126),
+           (620,127),(603,124),(585,129),(567,129)],fill="#648499")
+for x,y,h in [(554,82,28),(576,81,39),(591,94,30),(603,113,35),(577,140,26),(598,139,29),(616,102,37),(631,141,34)]:
+    d.polygon([(x,y-h),(x-5,y-h//2),(x-3,y-h//2),(x-11,y-3),
+               (x-2,y-3),(x-2,y),(x+2,y),(x+2,y-3),(x+10,y-4),
+               (x+4,y-h//2),(x+6,y-h//2)],fill="#25394e")
+    d.line([(x,y-h+5),(x-3,y-12),(x-7,y-7)],fill="#5d8592")
+    d.line([(x-7,y-3),(x+4,y-4)],fill="#729eaa")
+
+# Walkable snow from the old frozen shelf to the distant trees.
+d.polygon([(489,107),(512,99),(529,92),(553,94),(577,108),(592,117),
+           (618,116),(637,110),(641,111),(641,120),(619,125),(601,123),
+           (580,130),(550,130),(529,122),(511,124),(492,118)],fill="#617f98")
+d.polygon([(498,110),(518,104),(534,99),(552,102),(571,111),
+           (586,117),(576,124),(554,124),(531,116),(511,120),(498,116)],fill="#789cae")
+d.line([(526,112),(540,110),(555,114),(565,114)],fill="#94bac4")
+d.line([(544,119),(551,121),(558,121)],fill="#9dc2c7")
+for x,y in [(497,111),(510,113),(521,108),(534,112),(545,110),(555,116),(569,118)]:
+    d.line([(x-1,y),(x+1,y),(x+2,y-1)],fill="#486b86")
+    d.point((x+1,y+1),fill="#aac9d0")
+
+# Angular rock strata widen into separate shoulders. The northern shoulder
+# is raised in projection, while the near lip casts a low floor shadow.
+d.polygon([(510,76),(518,67),(527,64),(542,70),(557,75),(566,84),
+           (561,90),(552,94),(529,92),(518,98),(509,97)],fill="#333d57",outline="#242c43")
+d.polygon([(510,76),(523,66),(532,67),(548,73),(560,77),(566,84),
+           (552,82),(538,76),(526,74),(518,83)],fill="#56617b")
+d.polygon([(529,74),(538,76),(537,85),(530,92),(523,96),(523,89)],fill="#414e69")
+d.line([(517,73),(526,70),(542,76),(551,78)],fill="#849aab",width=2)
+d.line([(541,86),(550,90),(557,86)],fill="#56758b")
+d.polygon([(510,124),(529,122),(552,130),(572,129),(577,128),
+           (583,134),(568,143),(551,144),(529,137),(515,134)],fill="#36445f",outline="#26344b")
+d.line([(510,124),(529,122),(549,129),(571,129)],fill="#7a93a9",width=2)
+d.line([(534,133),(546,137),(553,138)],fill="#566c86")
 floor.save(OUT/"passage.png")
 
 # The collider follows the exact painted floor edge. The eastern edge is
 # outside the map limit so it does not introduce an invisible step at the exit.
-coords=", ".join(str(value) for point in ROUTE for value in point)
+exit_wall = [(511,124),(529,122),(552,130),(572,129),(578,109),
+             (553,94),(529,92),(523,79)]
+collider = ROUTE[:ROUTE.index((510,125))]+exit_wall+ROUTE[ROUTE.index((523,79))+1:]
+coords=", ".join(str(value) for point in collider for value in point)
 (PROJECT/"icicle_cave_walls.tscn").write_text(
     '[gd_scene format=3]\n\n[node name="CaveWalls" type="StaticBody2D"]\n\n'
     '[node name="FloorEdge" type="CollisionPolygon2D" parent="."]\n'

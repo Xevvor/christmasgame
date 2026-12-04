@@ -32,5 +32,5 @@ func _draw() -> void:
 	# The only warm-green reflections come from the forest opening.
 	for i in 5:
 		var life := fposmod(time * 0.32 + i * 0.22, 1.0)
-		var point := Vector2(525 - 51 * life, 104 + sin(i * 2.2 + life * 4.5) * 5).round()
+		var point := Vector2(571 - 44 * life, 113 + sin(i * 2.2 + life * 4.5) * 5).round()
 		draw_rect(Rect2(point, Vector2.ONE), Color(0.67, 0.93, 0.83, sin(life * PI) * 0.68))

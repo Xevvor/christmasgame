@@ -10,11 +10,11 @@ var icicles: Array[Icicle] = []
 
 func _init() -> void:
 	area_title = "Varveklių ola"
-	entrances = {&"east": Vector2(604, 258), &"forest": Vector2(483, 109)}
+	entrances = {&"east": Vector2(604, 258), &"forest": Vector2(530, 109)}
 	exit_rect = Rect2(620, 233, 20, 54)
 	destination = "res://town.tscn"
 	destination_entrance = &"west"
-	secondary_exits.append({"rect": Rect2(504, 96, 17, 22),
+	secondary_exits.append({"rect": Rect2(552, 105, 18, 24),
 		"scene": "res://enchanted_forest.tscn", "entrance": &"cave"})
 
 func has_snowfall() -> bool:
