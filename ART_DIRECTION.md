@@ -65,3 +65,7 @@ Miško aikštelės mėlynai žalią apšvietimą papildo pavienės žiežirbos. 
 ## v0.0.17 · Pasakiškas eglynas
 
 Turkio taką išryškina mėtų spalvos kepurėlės, alyviniai grybai ir jų šviesa ant sniego. Indigo pakraštyje blanksta eglės ir plaukia rūko juostos. Šventovės ratą žymi seno akmens inkrustacijos ir aiškus atskiras apšvietimas. Olos slenkstyje ledo plokštuma virsta sniegu tarp dviejų uolos pečių. Kuriant šviesos kontrastą ir sluoksnius žiūrėti [Ori and the Blind Forest](https://www.orithegame.com/blind-forest/) ir [Trine 4](https://www.frozenbyte.com/games/trine-4/) pavyzdžiai. Žaidime naudojami originalūs pikselių piešiniai.
+
+## v0.0.18 · Elfas Gilius ir rogės
+
+Giliaus vyšninėje kepurėje kabo varpelis, po ja matyti smailios ausys. Žalias žieminis švarkas, trumpi batai ir auksinė sagtis atkuriami jo pikselių pozoje bei animuotame portrete. Seno medinio [muziejinio rogių pavyzdžio](https://www.horniman.ac.uk/object/1968.380/) lenktos pavažos padėjo parinkti atpažįstamą originalios raudonos rogių piktogramos siluetą. HUD kortelė ir patvirtinimo pergamentas naudoja esamas šiltas medžio ir žalvario spalvas.

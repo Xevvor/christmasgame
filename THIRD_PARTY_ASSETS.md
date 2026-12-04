@@ -23,3 +23,5 @@ v0.0.15 miško eglių, runų mūro, olos šviesos ir naujų ėjimo pozų piešin
 v0.0.16 originalūs eglių judesiai, olos pataisos, runų garsai ir vaizdo efektai parengti su DI pagalba. Naudojami esami „IBM Plex Sans“ bei projekto šukės garsas ir piešinys.
 
 v0.0.17 eglyno sniego, rūko, grybų ir olos slenksčio piešiniai, akmenų posūkio kadrai bei septyni šventovės sintezuoti WAV yra originalūs projekto ištekliai. Žaidime nenaudojami išoriniai vaizdai ar garso mėginiai.
+
+v0.0.18 Giliaus piešiniai, rogių piktograma bei pakeisti ir nauji garso efektai yra originalūs projekto ištekliai. Kuriant rogių formą žiūrėta muziejinio eksponato konstrukcija. Eksponato nuotrauka į žaidimą nepateko.

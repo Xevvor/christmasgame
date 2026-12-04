@@ -45,3 +45,10 @@ Septyni originalūs 44,1 kHz mono PCM WAV įrašai sukuriami be išorinių mėgi
 | `shrine-reveal.wav` | Šukės pasirodymo keturių tonų skambesys |
 
 Pagrindinėje scenoje ankstesni erdviniai grotuvai naudojo 2D imtuvo neturintį „SubViewport“. Patikrinta „Master“ išėjimo įrašu prieš ir po vien imtuvo įjungimo. Dabartinę seką atkuria neerdviniai grotuvai per „Shrine“ magistralę. Įrašytas tikras žaidimo miksas.
+
+## v0.0.18 · Rogių varpeliai ir aplinkos miksas
+
+- `sleigh-gift.wav` ir `sleigh-travel.wav` yra originalūs 22 050 Hz mono PCM varpelių skambesiai iš `agent-tools/cartoon/prepare-sleigh-audio.py`.
+- `rune-stone-turn.wav` naudoja trumpas sausos trinties atkarpas. `shrine-descend.wav` palieka žemą svorio dundesį ir retus nuolaužų smūgius. Juos sugeneruoja `prepare-shrine-audio.py`.
+- `cave-air.wav` – 48 s vientisa kilpa iš filtruoto oro ir nereguliarių lašų su silpnais atspindžiais. Nuo šios versijos ją atkuria `agent-tools/cartoon/prepare-cave-ambience.py`.
+- Visi pakeisti ir pridėti efektai sintezuoti be išorinių mėginių. Lygiai ir pasikartojimas palyginti iš gyvų „Master“ įrašų.

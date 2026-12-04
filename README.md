@@ -1,10 +1,10 @@
 # Shattered Star · Sudužusi žvaigždė
 
-**v0.0.17** – kalėdinio nuotykių žaidimo pradžia, kuriama konkursui „TECHIN Kalėdų vibe coding 2026“.
+**v0.0.18** – kalėdinio nuotykių žaidimo pradžia, kuriama konkursui „TECHIN Kalėdų vibe coding 2026“.
 
 Gruodžio 23-iosios naktį virš Kalėdų Senelio dirbtuvių užgeso Kelrodė žvaigždė. Grinčas ją suskaldė į dvylika šukių. Jas reikia surasti iki Kūčių vidurnakčio, kad elniai vėl rastų kelią. Ką Kalėdų Senelis padarė prieš penkiasdešimt metų, tebėra paslaptis.
 
-Žaidimas kuriamas konkurso metu. Dabar galima aplankyti penkias vietoves ir surinkti tris iš dvylikos šukių. Tab atveria žvaigždės rekonstrukciją. Surinktos šukės išlieka keliaujant, kol žaidimas nepaleidžiamas iš naujo. Istorijos pabaiga dar kuriama.
+Žaidimas kuriamas konkurso metu. Dabar galima aplankyti penkias vietoves ir surinkti tris iš dvylikos šukių. Tab atveria žvaigždės rekonstrukciją. Surinktos šukės išsaugomos vietiniame įraše. Istorijos pabaiga dar kuriama.
 
 ## Kaip atsisiųsti ir paleisti
 
@@ -19,6 +19,7 @@ Gruodžio 23-iosios naktį virš Kalėdų Senelio dirbtuvių užgeso Kelrodė ž
 | ↑ ir ↓ arba W ir S | Pasirinkti atsakymą iš sąrašo |
 | Esc | Baigti pokalbį, užverti nuorodą arba žvaigždės langą |
 | Tab | Atverti arba užverti Kelrodės žvaigždės pažangą |
+| R | Atverti kelionės į Žibintų miestelį patvirtinimą atrakinus roges |
 | F1 | Atverti arba užverti valdymo kortelę |
 | F11 | Įjungti arba išjungti viso ekrano režimą |
 
@@ -56,6 +57,8 @@ Gruodžio 23-iosios naktį virš Kalėdų Senelio dirbtuvių užgeso Kelrodė ž
 ![Varveklių olos anga](screenshots/v013-varvekliu-ola.png)
 
 ![Krintantis varveklis ir jo smūgio vieta](screenshots/v013-krintantis-varveklis.png)
+
+Surinkus šukę už Senosios eglės arba šventovėje, Elfas Gilius atneša stebuklingas roges. Paspausk R arba rogių piktogramą, kad atvertum kelionės patvirtinimą į Žibintų miestelį.
 
 ## Dokumentacija
 

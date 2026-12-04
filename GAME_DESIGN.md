@@ -55,3 +55,9 @@ Keliautojo aštuonios ėjimo pozos keičiamos kas 3,75 nueito pikselio. Šešios
 ## v0.0.17 · Šventovės atvėrimo eiga
 
 Akmenų simboliai atsinaujina posūkio viduryje, o sutapimą rodo nusistovėjusi akmens pusė. Atvėrimas trunka 7,35 s. Įsižiebimas vyksta 0,00–0,80 s, prabudimas 0,80–2,00 s, nusileidimas 2,00–5,55 s, galutinis smūgis 5,55–6,25 s, šukės pasirodymas 6,25–7,35 s. Judėjimą paryškina valdomas kameros virpėjimas ir nekintanti grindų lizdo briauna. Išspręstą būseną saugo ta pati sesija, o šukė suteikiama tik ją paėmus.
+
+## v0.0.18 · Stebuklingos rogės
+
+Elfas Gilius ir Kalėdų Senelio dovana yra originalūs „Shattered Star“ papildymai. Roges gyvai atrakina pirmoji surinkta šukė su indeksu 1 arba 2. Pokalbis vartoja esamą dialogo lentelę. Pasibaigus pokalbiui, piktograma nuskrieja į kairį HUD kraštą. R ir piktograma prašo patvirtinimo. „Keliauti“ paleidžia žiežirbas ir varpelius, paskui naudoja esamą vietovės perėjimą į miestelio aikštę. „Atšaukti“ ir Esc išlaiko dabartinę vietovę. Į miestelį atvykstama su tuo pačiu žaidėjo objektu.
+
+Vietinis įrašas laiko šukių bitų kaukę. Vieta, nepaimta šukė ir dalinės užduočių būsenos lieka sesijoje. Rogių būsena išvedama iš 1 ir 2 bitų, tad nereikia atskiro perkėlimo lauko arba būtinybės pakartoti sceną po paleidimo iš naujo.

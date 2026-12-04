@@ -1,3 +1,16 @@
+## v0.0.18 · Stebuklingų rogių ir garso patikra
+
+- Roges atrakina pirmoji iš dviejų šukių. Tinka radinys už Senosios eglės arba šukė iš Užburto eglių miško šventovės. Pasiėmus pirmą tinkamą šukę, po radinio akimirkos atsiveria kinematografinės juostos. Elfas Gilius atbėga taku, perduoda Kalėdų Senelio dovaną įprastame pokalbyje, o nauja piktograma iš centro nuskrieja į kairį ekrano kraštą.
+- Patikrintos abi surinkimo eilės naudojant tikrąsias šukes. Kiekvienoje eilėje suveikė viena scena. Patikrinti judėjimo užraktas, pokalbis, juostų atitraukimas, piktograma, paspaudimas pele ir klavišas R. Kelionė blokuojama mieste, pokalbio ir šventovės scenos metu. Pakartotinis R netvirtina kelionės. Patikrinti „Atšaukti“, Esc ir „Keliauti“.
+- Patvirtinta kelionė varpeliais, žiežirbomis ir blukimu trunka apie 1,8 s. Tas pats Keliautojas atvyksta į aikštės pietinę dalį. Vietos šukės ir kelionės būsena išlieka persikeliant.
+- `user://progress.cfg` saugo surinktų šukių kaukę. Įrašas keičiamas laikinąja byla po kiekvienos naujos šukės. Rogių prieiga nustatoma iš kaukės, todėl senas ar bandymo įrašas su viena tinkama šuke atveria mygtuką be atkartotos scenos. Išėjimas per dovanų sceną palieka atrakintas roges. Sugadinto arba neteisingo tipo įrašo atveju grąžinama pradinė būsena. v0.0.17 versija pati į diską šukių nerašė.
+- „Godot 4.7.2“ ir „Compatibility“ 1920 × 1080 raiška peržiūrėti Giliaus atėjimas, portretas, rogių perskridimas, patvirtinimas ir atvykimas. Iš žaidimo „Master“ šakos įrašytas rogių vaizdo klipas, runų galvosūkis ir abu olos fonai. Runos posūkio pikas sumažėjo maždaug 7,6 dB, šventovės nusileidimo pikas sumažėjo maždaug 6,5 dB. Aštuonių sekundžių poslinkio olos įrašų koreliacija pasikeitė nuo 0,94 iki 0,02. Aparatinių garsiakalbių klausymosi patikra neatlikta.
+- DI padėjo rengti Giliaus ir rogių piešinius, garso sintezę, programinį kodą ir patikras. Vaizdo ir garso įrašai laikomi vietinėje darbo kopijoje.
+
+### Sesijos perdavimas
+
+Rogės veža tik į Žibintų miestelį. Keliautojo padėtis diske neišsaugoma, nauja sesija prasideda miestelyje. Miško šventovė atkurta iš surinktos šukės. Neišspręstos runos ir dar nepaimtos atvertos šukės būsena po paleidimo iš naujo neatkuriamos. Ledo tarpeklis, Grinčo susitikimas ir Anglių lietus palikti vėlesniam etapui.
+
 ## v0.0.17 · Pasakiškas eglynas ir šventovės atvėrimas
 
 - Prie kaskados vietoje švytinčio paviršiaus nutapytas praeinamas uolų plyšys. Ta pati ledo plokštuma pereina į sniegą, tarp nevienodų uolos pečių matyti eglių siluetai. Pakeisti tik slenksčio susidūrimo taškai ir grįžimo vieta. Perėjimas patikrintas abiem kryptimis.

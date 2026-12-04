@@ -53,3 +53,5 @@ v0.0.15 `prepare-character-sprites.py` išlaiko 24 × 38 px celes ir kuria aštu
 v0.0.16 `prepare-enchanted-forest.py` sugeneruoja šešių pozų eglių atlasus su fiksuotomis šaknimis. `prepare-icicle-cave.py` laiko mažus varveklius ant nupieštų atbrailų ir paišo apšviestą miško slenkstį. `prepare-forest-audio.py` sintetina akmens gremžimą ir šventovės dundesį.
 
 v0.0.17 `prepare-enchanted-forest.py` tapo lokalias sniego šviesas, grybų kolonijas, rūko celes ir aštuonių pozų akmens posūkį. `prepare-icicle-cave.py` piešia praeinamą uolų plyšį ir tame pačiame šaltinyje atnaujina slenksčio susidūrimo kontūrą. `prepare-shrine-audio.py` atkuria visus septynis šventovės garso efektus.
+
+v0.0.18 `prepare-sleigh-art.py` kuria rogių piktogramą, aštuonių krypčių elfo atlasus ir animuoto portreto sluoksnius. `prepare-sleigh-audio.py` sintetina varpelius, o `prepare-cave-ambience.py` kuria ilgą olos foną.

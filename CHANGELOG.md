@@ -1,5 +1,11 @@
 # Pakeitimų žurnalas
 
+## v0.0.18 · Stebuklingos rogės
+
+- Elfas Gilius pristato Kalėdų Senelio roges po pirmosios šukės už Senosios eglės arba miško šventovėje. Paspaudus R ar rogių piktogramą, galima patvirtinti kelionę į Žibintų miestelį.
+- Surinktos šukės dabar išsaugomos vietiniame įraše. Rogių prieiga atkuriama iš šukių.
+- Runos pasukimas pritylintas ir skamba kaip trumpa šiurkšti akmens trintis. Šventovės nusileidimą lydi atskiras gilus dundesys. Oloje girdėti ilgesnis, nereguliariai lašantis oro fonas.
+
 ## v0.0.17 · Eglyno šviesa ir šventovės atvėrimas
 
 - Iš olos į eglyną veda ledo ir sniego takas tarp natūraliai įrėmintų uolų.
