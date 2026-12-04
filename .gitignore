@@ -15,3 +15,13 @@ agent-tools/audio-previews/bak/
 # Vietiniai etalonai ir peržiūros medžiaga
 agent-tools/Ref/
 agent-tools/cartoon/v*-local/
+
+# Vietinės darbo ir patikrų bylos
+/agent-tools/Ref/
+/agent-tools/Issues for prompt/
+/agent-tools/prompt.md
+/agent-tools/cartoon/verification-v*/
+/agent-tools/cartoon/verification-publication/
+*.log
+progress.cfg
+progress.cfg.tmp

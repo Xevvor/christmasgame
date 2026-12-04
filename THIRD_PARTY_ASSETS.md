@@ -25,3 +25,5 @@ v0.0.16 originalūs eglių judesiai, olos pataisos, runų garsai ir vaizdo efekt
 v0.0.17 eglyno sniego, rūko, grybų ir olos slenksčio piešiniai, akmenų posūkio kadrai bei septyni šventovės sintezuoti WAV yra originalūs projekto ištekliai. Žaidime nenaudojami išoriniai vaizdai ar garso mėginiai.
 
 v0.0.18 Giliaus piešiniai, rogių piktograma bei pakeisti ir nauji garso efektai yra originalūs projekto ištekliai. Kuriant rogių formą žiūrėta muziejinio eksponato konstrukcija. Eksponato nuotrauka į žaidimą nepateko.
+
+v0.0.19–v0.0.21 Giliaus portretas ir judesiai, rogių rėmas, snaigės bei žiežirbos yra originali projekto pikselių grafika, kurta su DI pagalba. README vaizdai užfiksuoti veikiančiame žaidime. Vietiniai vaizdiniai pavyzdžiai neplatinami. Atskiro trečiųjų šalių muzikos takelio nėra. Įtrauktas [Godot AI priedas](GodotFiles/shattered-star/addons/godot_ai/README.md) turi [MIT licenciją](GodotFiles/shattered-star/addons/godot_ai/LICENSE).
