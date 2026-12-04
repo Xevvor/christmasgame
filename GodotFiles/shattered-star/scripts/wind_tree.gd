@@ -6,7 +6,7 @@ var canopy: Sprite2D
 var phase := 0.0
 var wind_rate := 1.0
 
-func plant(texture: Texture2D, frames := 6) -> void:
+func plant(texture: Texture2D, frames := 6, solid := true) -> void:
 	canopy = Sprite2D.new()
 	canopy.texture = texture
 	canopy.hframes = frames
@@ -17,6 +17,8 @@ func plant(texture: Texture2D, frames := 6) -> void:
 	set_process(frames > 1)
 	add_child(canopy)
 
+	if not solid:
+		return
 	var feet := CollisionShape2D.new()
 	var shape := CircleShape2D.new()
 	shape.radius = 6.0

@@ -245,7 +245,7 @@ func add_ground_detail(parent: Node2D, extent: int, lantern := false) -> void:
 	detail.lantern = lantern
 	parent.add_child(detail)
 
-func barrier(point: Vector2, dimensions: Vector2) -> void:
+func barrier(point: Vector2, dimensions: Vector2) -> StaticBody2D:
 	var body := StaticBody2D.new()
 	body.position = point
 	var hitbox := CollisionShape2D.new()
@@ -254,6 +254,7 @@ func barrier(point: Vector2, dimensions: Vector2) -> void:
 	hitbox.shape = shape
 	body.add_child(hitbox)
 	add_child(body)
+	return body
 
 func build_interface() -> void:
 	hud.mouse_filter = Control.MOUSE_FILTER_IGNORE

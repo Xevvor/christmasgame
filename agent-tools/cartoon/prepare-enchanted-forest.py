@@ -29,17 +29,20 @@ trail = mask(PACKED)
 floor = Image.new("RGB", SIZE)
 for y in range(SIZE[1]):
     for x in range(SIZE[0]):
-        clearing = exp(-((x-377)/158)**2-((y-182)/103)**2)
+        clearing = exp(-((x-377)/142)**2-((y-182)/85)**2)
+        moonlight = exp(-((x-382)/96)**2-((y-186)/59)**2)
         band = sin(x*.027+y*.063)+sin(x*.066-y*.045)
         patch = sin(x*.007+y*.038)
         if trail.getpixel((x,y)):
-            base = (93,124,145)
+            base = (79,112,137)
         elif lawn.getpixel((x,y)):
-            base = (73,104,125)
+            base = (64,96,123)
         else:
-            base = (36,58,79)
+            base = (30,49,74)
         bright = int(11*clearing + band*2 + patch*3)
-        floor.putpixel((x,y),tuple(c+bright for c in base))
+        floor.putpixel((x,y),(base[0]+bright+round(10*moonlight),
+                              base[1]+bright+round(20*moonlight),
+                              base[2]+bright+round(23*moonlight)))
 
 def snowbank(d,x,y,rx,ry,palette):
     points=[]
@@ -127,7 +130,16 @@ def paint_fir(index, width, height, tiers, palette):
             d.line([(x+7,bottom-9),(right-6,bottom-6),(right-10,bottom-5)],fill=white)
     d.line((x-9,foot,x-3,foot-2),fill=snow,width=2)
     d.line((x+3,foot-1,x+8,foot),fill=white)
-    im.save(OUT/f"fir-{index}.png")
+    # Six whole-pixel canopy bends. The bottom quarter and root cells stay
+    # fixed. Each snow-covered tier responds along the same bend curve.
+    cell_width = width+8
+    atlas = Image.new("RGBA",(cell_width*6,height))
+    for frame,bend in enumerate((-3,-2,-1,0,1,2)):
+        for y in range(height):
+            height_factor = max(0,1-y/(height*.76))
+            x_shift = round(bend * height_factor**1.4)
+            atlas.paste(im.crop((0,y,width,y+1)), (frame*cell_width+4+x_shift,y))
+    atlas.save(OUT/f"fir-{index}.png")
 
 
 paint_fir(0,49,71,4,("#182e40","#25505a","#39706f","#7195ab","#a2bccb"))

@@ -10,6 +10,7 @@ const VALID_MASK := (1 << TOTAL) - 1
 
 # Stable bit indices are the save payload. A new play session starts with zero.
 var _mask: int
+var forest_shrine_open := false
 
 func _init(saved_mask := 0) -> void:
 	_mask = saved_mask & VALID_MASK

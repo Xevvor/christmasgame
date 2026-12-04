@@ -42,6 +42,34 @@ def chime(t):
         .22*sin(tau*523.25*t) + .065*sin(tau*1048*t) + .024*sin(tau*1582*t))
 
 
+def stone_texture(seed, samples, memory):
+    random = Random(seed)
+    value = 0.0
+    result = []
+    for _ in range(samples):
+        value = memory*value + (1-memory)*random.uniform(-1,1)
+        result.append(value)
+    return result
+
+
+grit = stone_texture(187, RATE, .62)
+bed = stone_texture(26, RATE*2, .92)
+
+
+def grind(t):
+    envelope=min(1,t/.025)*max(0,1-t/.33)**.6
+    grain=.57+.23*sin(tau*22*t)+.18*sin(tau*51*t)
+    return envelope*(grit[int(t*RATE)]*.43*grain+.047*sin(tau*(93*t-34*t*t)))
+
+
+def rumble(t):
+    envelope=min(1,t/.06)*min(1,(1.48-t)/.37)
+    pulse=.62+.38*cos(tau*7*t)
+    return envelope*(bed[int(t*RATE)]*.28+.095*sin(tau*(58*t-7*t*t))*pulse)
+
+
 if __name__ == "__main__":
     save("cave-air.wav", 8, ambience)
     save("rune-touch.wav", .48, chime)
+    save("rune-grind.wav", .33, grind)
+    save("shrine-rumble.wav", 1.48, rumble)
