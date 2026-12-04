@@ -50,7 +50,6 @@ func _physics_process(delta: float) -> void:
 	if foot_snow.visible:
 		snow_step = fmod(snow_step + motion.length() * 0.16, 1.0) if motion.length_squared() > 0.025 else 0.0
 		foot_snow.queue_redraw()
-	sprite.speed_scale = terrain_factor if motion.length_squared() > 0.025 else 1.0
 	animate(motion if motion.length_squared() > 0.025 else Vector2.ZERO)
 
 func face_speaker(point: Vector2) -> void:

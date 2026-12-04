@@ -42,11 +42,12 @@ func _physics_process(delta: float) -> void:
 		stop(State.BLOCKED, RETRY_DELAY)
 		return
 
+	var previous_position := position
 	move_and_collide(motion)
 	velocity = motion / delta
 	state = State.WALKING
 	blocked_time = 0.0
-	animate(velocity)
+	animate(position - previous_position)
 
 func try_other_waypoint(delta: float) -> void:
 	for step in range(1, route.size()):

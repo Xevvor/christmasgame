@@ -188,7 +188,7 @@ func build_player() -> void:
 	player = Player.new()
 	player.name = "Player"
 	player.position = entrances[entrance]
-	player.dress(PLAYER_ART, PLAYER_DIAGONALS, 11.0)
+	player.dress(PLAYER_ART, PLAYER_DIAGONALS)
 	add_ground_detail(player, 5)
 	world.add_child(player)
 	var camera := Camera2D.new()
