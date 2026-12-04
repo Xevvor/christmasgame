@@ -10,6 +10,7 @@ var span := 19.0
 
 func _ready() -> void:
 	legend.text = InteractionKey.binding()
+	# Measure the existing keycap with its original font metrics.
 	Typography.apply(legend, GLYPH_SIZE)
 	legend.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	legend.add_theme_color_override("font_color", Color("#ffe4aa"))
@@ -17,6 +18,11 @@ func _ready() -> void:
 	var label_width := ceilf(legend.get_minimum_size().x)
 	span = maxf(span, label_width + 13.0)
 	legend.position = Vector2(4, roundf(3.0 - font.get_ascent(GLYPH_SIZE)))
+
+	# The plaque is drawn on the canvas-items overlay, so this label can
+	# rasterize at display scale and sample the glyph with linear filtering.
+	legend.add_theme_font_override("font", Typography.FONT)
+	legend.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	add_child(legend)
 
 func _draw() -> void:
