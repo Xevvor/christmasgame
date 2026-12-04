@@ -17,3 +17,5 @@ Miestelio pastatai, tvoros, eglės kadrai, Rūtos piešiniai, dangaus žurnalas 
 v0.0.13 olos, varveklių, veikėjų, portretų ir sąsajos piešiniai bei nauji garsai parengti šiam projektui. Žaidimo ekrano vaizdai užfiksuoti iš veikiančio projekto. Išoriniai vaizdiniai pavyzdžiai naudoti analizei ir į saugyklą neįtraukti. Kuriant originalius išteklius naudoti DI įrankiai.
 
 v0.0.14 originalios ėjimo pozos ir Varveklių olos dekoracijų pataisos rengtos su DI pagalba. Judesio atskaitai naudotos [Slynyrd aštuonių krypčių animacijos studijos](https://www.slynyrd.com/blog/2025/3/24/pixelblog-55-top-down-character-animation) ir [„Moonlighter“ oficialus žaidimo pristatymas](https://www.youtube.com/watch?v=81FJurvZuOg). Žaidime naudojami originalūs projekto piešiniai.
+
+v0.0.15 miško eglių, runų mūro, olos šviesos ir naujų ėjimo pozų piešiniai bei du nauji garsai yra originalūs šio projekto ištekliai, parengti su DI pagalba. Natūralaus lašėjimo pavyzdžiai žiūrėti [JAV nacionalinių parkų tarnybos medžiagoje](https://www.nps.gov/articles/cave-geology-in-depth.htm).

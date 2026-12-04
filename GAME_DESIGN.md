@@ -39,3 +39,9 @@ Vakarinis Žibintų miestelio takas ir rytinė olos anga sudaro abipusį perėji
 ## v0.0.14 · Ėjimo ritmas
 
 Šešios kiekvienos krypties pozos keičiamos pagal tikrą veikėjo poslinkį po susidūrimų, kas šešis nueitus pikselius. Posūkis einant išlaiko žingsnio fazę. Sustojus rodoma ramybės animacija.
+
+## v0.0.15 · Užburto eglių miško aikštelė
+
+Tolimajame olos take, į rytus nuo užšalusios kaskados, melsvos angos slenkstis perkelia į mišką. Miško takas grįžta prie kaskados. Anga panaudoja esamo tako galą. Olos sienų susidūrimų kontūras ir šešios varveklių iškyšos išlaiko v0.0.14 išdėstymą.
+
+Pirmoji miško aikštelė, šventovė ir galvosūkis yra originalūs „Shattered Star“ papildymai oficialioje Užburto eglių miško vietovėje. Ant šventovės iškalta mėnulio, eglės ir žvaigždės eilė. Rodyklės veda iš kairės į dešinę. Tie patys ženklai išraižyti trijuose aplink šventovę stovinčiuose akmenyse. Prie akmens spaudžiamas įprastas sąveikos klavišas. Teisingą prisilietimą žymi auksinis ženklas ir kylantis skambesys. Klaida užgesina seką ir suskamba žemesniu tonu. Trečias teisingas prisilietimas įrašo šukę į esamą žurnalą ir palieka šventovę įžiebtą iki sesijos pabaigos. Išėjus dar neišsprendus galvosūkio, dalinė seka atstatoma.

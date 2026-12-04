@@ -51,3 +51,9 @@ Dialogo portretai atkartoja veikėjų veidus ir aprangą. Esamas portreto mechan
 ## Varveklių ola
 
 Melsvas ledas ir skalūno atspalvio uolų sluoksniai kuria šaltesnę aplinką nei lauke. Sniegas prie angos pereina į sutrūkinėjusį ledą. Uolų kyšuliai laiko aktyvius varveklius, o maži nejudantys varvekliai ir mineralai žymi tako pakraštį. Tolimiausiame vingyje takas baigiasi prie užšalusios kaskados. Vietiniai pavyzdžiai padėjo išnagrinėti uolų sluoksnius ir skaitomus ledo takus. Piešiniai sukurti šiam žaidimui.
+
+v0.0.15 ola išlaiko skalūno ir melsvo ledo paletę. Atokios uolos patamsintos, o šviesą ant tako skaido drėgni ruožai. Tylūs lašai ir trumpi kristalų žybsniai matomi už takui svarbių ženklų.
+
+## Užburtas eglių miškas
+
+Melsvas sniegas ir tamsiai žalsvos eglės supa pasagos formos aikštelę. Trys originalūs eglių siluetai sudėti sluoksniais, paliekant atvirą kelią nuo olos angos iki šalčio aptrauktos šventovės. Pasiekus šventovę, vėsias žalsvas žiežirbas pamažu pakeičia auksinė runų šviesa.

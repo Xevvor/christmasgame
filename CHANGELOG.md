@@ -1,5 +1,11 @@
 # Pakeitimų žurnalas
 
+## v0.0.15 · Užburtas eglių miškas
+
+- Keliautojas žengia trumpesnės formos žingsniais, ryškiau pakeldamas kulną. Rūta, Elė ir Mikas turi ramesnes ėjimo pozas, su žemu pėdos pakėlimu ir menkais rankų mostais.
+- Varveklių oloje patamsintos atokios uolos. Ant ledo matyti drėgni atspindžiai ir kristalų žybsniai, girdėti tylūs lašai.
+- Prie kaskados atsivėrė takas į pirmąją Užburto eglių miško aikštelę. Šventovės raižiniai padeda įminti trijų runų galvosūkį ir gauti trečiąją šukę.
+
 ## v0.0.14 · Ėjimo, dialogo ženklo ir olos apdaila
 
 - Perpieštos Keliautojo, Rūtos, Elės ir Miko ėjimo pozos visomis aštuoniomis kryptimis. Atraminis batas remiasi į žemę, o priešinga ranka juda kartu su žingsniu. Animacijos tempą lemia nueitas atstumas, tad pusnyse sulėtėja ir žingsniai.

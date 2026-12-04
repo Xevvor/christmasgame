@@ -1,10 +1,10 @@
 # Shattered Star · Sudužusi žvaigždė
 
-**v0.0.14** – kalėdinio nuotykių žaidimo pradžia, kuriama konkursui „TECHIN Kalėdų vibe coding 2026“.
+**v0.0.15** – kalėdinio nuotykių žaidimo pradžia, kuriama konkursui „TECHIN Kalėdų vibe coding 2026“.
 
 Gruodžio 23-iosios naktį virš Kalėdų Senelio dirbtuvių užgeso Kelrodė žvaigždė. Grinčas ją suskaldė į dvylika šukių. Jas reikia surasti iki Kūčių vidurnakčio, kad elniai vėl rastų kelią. Ką Kalėdų Senelis padarė prieš penkiasdešimt metų, tebėra paslaptis.
 
-Žaidimas kuriamas konkurso metu. Dabar galima aplankyti keturias vietoves ir surinkti dvi iš dvylikos šukių. Tab atveria žvaigždės rekonstrukciją. Surinktos šukės išlieka keliaujant, kol žaidimas nepaleidžiamas iš naujo. Istorijos pabaiga dar kuriama.
+Žaidimas kuriamas konkurso metu. Dabar galima aplankyti penkias vietoves ir surinkti tris iš dvylikos šukių. Tab atveria žvaigždės rekonstrukciją. Surinktos šukės išlieka keliaujant, kol žaidimas nepaleidžiamas iš naujo. Istorijos pabaiga dar kuriama.
 
 ## Kaip atsisiųsti ir paleisti
 
@@ -15,7 +15,7 @@ Gruodžio 23-iosios naktį virš Kalėdų Senelio dirbtuvių užgeso Kelrodė ž
 | Klavišai | Veiksmas |
 | --- | --- |
 | WASD arba rodyklės | Judėti |
-| E arba tarpo klavišas | Kalbėti, tęsti, patvirtinti atsakymą arba perskaityti nuorodą |
+| E arba tarpo klavišas | Kalbėti, tęsti, patvirtinti atsakymą arba perskaityti nuorodą arba paliesti runų akmenį |
 | ↑ ir ↓ arba W ir S | Pasirinkti atsakymą iš sąrašo |
 | Esc | Baigti pokalbį, užverti nuorodą arba žvaigždės langą |
 | Tab | Atverti arba užverti Kelrodės žvaigždės pažangą |
@@ -29,7 +29,8 @@ Gruodžio 23-iosios naktį virš Kalėdų Senelio dirbtuvių užgeso Kelrodė ž
 | Žibintų miestelis | Čia prasideda kelionė. Aikštėje pasikalbėk su Rūta. Ji pasiūlys pirmąją šukę. |
 | Žiemos kryžkelė | Eik į rytus iš miestelio. Kryžkelėje sutiksi Elę ir Miką, o lentelės parodys kelią toliau. |
 | Labanoro girios pakraštys | Už kryžkelės rinkis šiaurinį arba pietinį taką. Antroji šukė slepiasi girios pakraštyje. |
-| Varveklių ola | Iš miestelio eik vakarų (kairiuoju) taku. Ola vingiuoja iki užšalusios kaskados. Grįžk pro tą pačią angą. |
+| Varveklių ola | Iš miestelio eik vakarų (kairiuoju) taku. Ola vingiuoja iki užšalusios kaskados. Prie jos melsva anga veda į mišką. |
+| Užburtas eglių miškas | Sek snieguotu taku iki šventovės. Raižiniai padės įminti trijų akmenų galvosūkį ir gauti trečiąją šukę. |
 
 ## Grinčo trukdžiai
 

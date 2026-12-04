@@ -1,3 +1,15 @@
+## v0.0.15 · Ėjimas, olos atmosfera ir pirmasis miško galvosūkis
+
+- Keliautojo atlasuose yra aštuonios ėjimo pozos kiekvienai krypčiai. Sutraukta žingsnio forma, ryškesnis kulno pakėlimas, minkštesnis svorio perkėlimas ir priešingos rankos judesys. Vienas ciklas tebeatitinka 36 nueitus pikselius. Miestelėnai turi savas šešias žemesnio žingsnio pozas, su mažesniais rankų mostais ir ne tokiu ryškiu svorio perkėlimu. Miko patrulis įveikia 24 pikselius per animacijos ciklą.
+- Olos atokios uolos patamsintos, prie ledo kraštų įpiešti drėgni ruožai. Ant jų vis pasirodo lašų žybsniai. Originalus garso sluoksnis kartojasi oloje. Prie kaskados melsvas slenkstis veda į mišką ir atgal. Olos sienų kontūras, varveklių iškyšų vietos, kritimo kodas, įspėjimo ir dūžio ištekliai sutampa su v0.0.14.
+- Miško aikštelėje trys originalios eglės, šventovė, trys runų akmenys ir snieguotas takas. Raižiniai rodo aktyvavimo eilę. Iš pradžių bandyme padaryta klaida, tada prisilietimais teisinga eilės tvarka surinkta trečioji šukė. Patikrinta, kad šukė žurnale įskaičiuojama kartą, šventovė lieka įžiebta grįžus į mišką ir galvosūkis nesuteikia pakartotinio atlygio.
+- Su „Godot 4.7.2“ ir „Compatibility“ 1920 × 1080 raiška peržiūrėtos Keliautojo įstrižos pozos šalia v0.0.14 įrašų ir Miko patrulis. Išbandytos aštuonios kryptys, posūkis, sustojimas, pakartotinis startas, 76 px/s ant įprasto tako, 38 px/s pusnyje ir 25 px/s Miko maršrute. Patikrintos 304 vientisos celės, iš jų 96 ramybės celės sutampa su v0.0.14. Patikrintos abi ankstesnės šukės.
+- Bandymas tikrino visų šešių varveklių 60 fizikos žingsnių perspėjimą, smūgį, penkis išvengimus ir judėjimo atkūrimą. Atskirame maršrute žaidimo judėjimo veiksmais pereita visa ola, miško takas ir slenkstis abiem kryptimis. Greičio, ankstesnės girios šukės ir atskirų varveklių bandymams naudoti paruošti pradžios taškai. Garsų paleidimas patikrintas techniškai. DI padėjo rengti originalius vaizdus, garsus, kodą bei patikras.
+
+### Sesijos perdavimas
+
+Miškas baigiasi pirmąja šventovės aikštele. Miško tęsinys, ežerai, tiltai ir kitos šukės palikti vėlesnėms versijoms. Šukės ir išspręsta šventovė išlieka kol veikia žaidimas. Nauja sesija prasideda iš naujo. Peržiūros vaizdai laikomi vietinėje darbo kopijoje.
+
 ## v0.0.14 · Vaizdo apdailos patikra
 
 - Ankstesnė ėjimo animacija naudojo pastovų kadrų dažnį, o įstrižų batų eiga nesutapo su poslinkiu. Šešios kiekvienos krypties pozos dabar keičiamos kas šešis nueitus pikselius. Perpieštos atramos, keliai, rankų mostai ir batų kontūrai. Keičiant kryptį išlaikoma žingsnio fazė, sustojus grįžtama į esamą ramybės animaciją. Patikrintos 288 vientisos celės ir patvirtinta, kad 96 ramybės celės pikseliais sutampa su v0.0.13.

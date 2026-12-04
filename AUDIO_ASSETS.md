@@ -19,3 +19,9 @@ Abu garsus galima sugeneruoti komanda `uv run --no-project --with pillow python 
 ## Varveklių ola
 
 `icicle-warning.wav` sudaro penki dažnėjantys trapūs ledo garsai. `icicle-shatter.wav` sluoksniuoja slopstančius tonus ir trumpą triukšmo impulsą. Abu originalius 22 050 Hz mono įrašus sintetina `agent-tools/cartoon/prepare-icicle-cave.py`. Išoriniai garso įrašai nenaudoti.
+
+## Olos aplinka ir miško runos (v0.0.15)
+
+- `cave-air.wav` – aštuonių sekundžių periodinis duslaus oro ir slopstančių lašų sluoksnis. Skamba oloje per vietinį, kilpą sukantį grotuvą.
+- `rune-touch.wav` – originalus 480 ms tonuotas efektas. Teisingi prisilietimai kyla tonu, klaida suskamba žemai, o užbaigimą pažymi esamas šukės skambesys.
+- Abu WAV yra 22 050 Hz mono PCM, sintetinti su `agent-tools/cartoon/prepare-forest-audio.py`.
