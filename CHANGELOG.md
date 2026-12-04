@@ -1,5 +1,11 @@
 # Pakeitimų žurnalas
 
+## v0.0.20 · Gilius ir rogių dovanos žiežirbos
+
+- Perpieštas Elfas Gilius. Apvalesnį veidą, lenktą avietinę kepurę, žalią paltą ir pasiuntinio krepšį atpažinsi žaidimo vaizde bei animuotame portrete.
+- Rogių rėmelis suplonintas, o R klavišo žyma priglausta prie rėmo. Patvirtinimo lange tekstas rastruojamas žaidimo pikselių dydžiu, nuo antraštės nuimti du papuošimai.
+- Dovaną nušviečia auksinė šviesa, ranka išdėliotos žiežirbos ir lengvas dulkių pėdsakas iki HUD.
+
 ## v0.0.19 · Rogių sąsaja ir garso apdaila
 
 - Kairėje ekrano pusėje įtaisytas mažesnis rogių rėmelis be žvaigždės, su atskiru R klavišo ženklu. Kelionės patvirtinimas gavo medinį rėmą, pergamentą ir du aiškiai atskirtus pasirinkimus.

@@ -1,5 +1,9 @@
 # Grafikos ir garso parengimas
 
+## v0.0.20 Gilius and sleigh effects
+
+`prepare-sleigh-art.py` draws Gilius's new directional sprites and original expression layers within the existing dialogue atlas. `prepare-sleigh-ui.py` draws the slimmer dock and three five-frame sparkle sequences, plus their warm light behind the sleigh. Local references guided the shapes, uneven spacing and decay of the sparkle frames. The original, AI-assisted pixel artwork was drawn for this project.
+
 ## v0.0.19 sleigh interface
 
 `prepare-sleigh-ui.py` draws the original native-resolution sleigh frame states, separate keycap, warm wood and parchment panel, and choice button strips. `prepare-sleigh-art.py` makes the unstarred sleigh body. The reference images guided compact HUD framing, prompt spacing, focused choices and corner treatment. Their pixels are absent from game assets. AI assistance was used for the drawing code, palette exploration and game review.

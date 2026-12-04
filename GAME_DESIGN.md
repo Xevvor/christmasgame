@@ -67,3 +67,7 @@ Vietinis įrašas laiko šukių bitų kaukę. Vieta, nepaimta šukė ir dalinės
 Gilius ateina iš už vakarinio kadro krašto esamu taku. Už Senosios eglės jis apeina ją pietine proskyna. Eglyne jis ateina nuo olos link šventovės. Pirma jo eilutė tiesiai įvardija Kalėdų Senelio dovaną. Po dialogo rogių piktograma išryškėja per 0,46 s, centre lieka 0,76 s, per 1,02 s lanku nuskrieja kairėn ir per 0,36 s nusistovi rėmelyje. Po to pasitraukia kinematografinės juostos. Kelionės patvirtinimas išlaiko atskirus „Keliauti“ ir „Atšaukti“ veiksmus. Atvėrus langą, parenkamas „Atšaukti“.
 
 Derinimo versijoje Alt + R parodo įspėjimą. Antras atskiras paspaudimas per dvi sekundes įrašo tuščią šukių kaukę ir iš naujo paleidžia pagrindinę sceną. Išvalomos visos šukės ir iš jų išvedama rogių prieiga. Nauja sesija atkuria pradines runas, užvertą šventovę, pradinius dialogus, vietovę ir Keliautojo padėtį. Nustatymai nepriklauso pažangos įrašui. Palaikytas klavišas antro paspaudimo nesukuria.
+
+## v0.0.20 · Giliaus ir rogių meninė apdaila
+
+Gilių sieja lenkta kepurė, vario spalvos plaukai, žalias paltas ir pasiuntinio krepšys. Pokalbio portretas išlaiko atskiras atmerktų akių, mirksnio, žvilgsnio ir lūpų pozas. Dovaną atidengia netolygios auksinės žiežirbos, o jos skrydžio lanką trumpai seka dulkės. Ankstesnė atvėrimo ir nusistovėjimo trukmė bei atrakinimo eiga išlaikytos.

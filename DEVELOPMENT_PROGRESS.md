@@ -1,3 +1,15 @@
+## v0.0.20 · Gilius ir rogių dovana
+
+- Perpieštos visos Giliaus stovėjimo ir ėjimo kryptys, portretas, akių ir burnos sluoksniai. Avietinė kepurė, žalias paltas, šiltas veidas ir pasiuntinio krepšys sutampa žaidime ir portrete.
+- Rogių ženklo rėmas suplonintas, R klavišo žyma sujungta su jo siluetu. Patvirtinimo teksto pikseliai rastruojami naudojant tą pačią IBM Plex Sans šeimą kaip ir kitur. Iš antraštės pašalinti du papuošimai.
+- Dovanos žiedus pakeitė trijų rūšių pieštos žiežirbos, šiltas pašvietimas ir skrendančias roges sekantis dulkių pėdsakas. Garsas, skrydžio trajektorija ir scenos laikas perimti iš ankstesnės versijos.
+- Godot 4.7.2 „Compatibility“ 1280 × 720 bandyme pereiti abu atrakinimo keliai. Patikrinti dialogas, judesio užraktas, vienkartinė scena ir išsaugota būsena, pele bei R atveriamas patvirtinimas, Esc, atšaukimas, kelionė ir Alt + R. Peržiūrėti Giliaus portretas, rogių animacijos kadrai ir HUD miestelyje, oloje bei eglyne. Vaizdo įrašas su žaidimo garsu iššifruotas. Šiame etape garso įrašai neperkurti.
+- DI padėjo rengti piešimo kodą, pikselių animaciją ir patikras. Vaizdai bei įrašai laikomi vietinėje darbo kopijoje.
+
+### Sesijos perdavimas
+
+v0.0.20 apsiriboja rogių apdaila. Ledo tarpeklis, Grinčo susitikimas ir Anglių lietus palikti vėliau. Perstatymo bandymui naudoti laikinieji įrašai, žaidėjo pažangos failas išlaikytas.
+
 ## v0.0.19 · Rogių sąsaja ir garso patikra
 
 - Rogių HUD turi 30 × 26 px pieštą rėmelį, atskirą R ženklą ir įprastą, užvedimo, paspaudimo bei išjungtą būsenas. Patvirtinimui panaudota medžio ir pergamento lentelė, ryškesnis pavadinimas ir du vienodo pločio pasirinkimai. Referencijos padėjo nuspręsti proporcijas ir hierarchiją. Žaidime naudojami originalūs pikselių piešiniai.
