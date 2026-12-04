@@ -57,3 +57,7 @@ v0.0.15 ola išlaiko skalūno ir melsvo ledo paletę. Atokios uolos patamsintos,
 ## Užburtas eglių miškas
 
 Melsvas sniegas ir tamsiai žalsvos eglės supa pasagos formos aikštelę. Trys originalūs eglių siluetai sudėti sluoksniais, paliekant atvirą kelią nuo olos angos iki šalčio aptrauktos šventovės. Pasiekus šventovę, vėsias žalsvas žiežirbas pamažu pakeičia auksinė runų šviesa.
+
+## v0.0.16 · Siūbuojančios lajos ir drėgna ola
+
+Miško aikštelės mėlynai žalią apšvietimą papildo pavienės žiežirbos. Lajos svyra per šešias pikselių pozas, o kamienas ir susidūrimų taškas lieka vietoje. Smulkų olos ledą laiko uolų briaunų šerkšnas. Miško kryptį išryškina melsvas šviesos ruožas, pėdsakai ir nedidelės žiežirbos.

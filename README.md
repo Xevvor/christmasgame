@@ -1,6 +1,6 @@
 # Shattered Star · Sudužusi žvaigždė
 
-**v0.0.15** – kalėdinio nuotykių žaidimo pradžia, kuriama konkursui „TECHIN Kalėdų vibe coding 2026“.
+**v0.0.16** – kalėdinio nuotykių žaidimo pradžia, kuriama konkursui „TECHIN Kalėdų vibe coding 2026“.
 
 Gruodžio 23-iosios naktį virš Kalėdų Senelio dirbtuvių užgeso Kelrodė žvaigždė. Grinčas ją suskaldė į dvylika šukių. Jas reikia surasti iki Kūčių vidurnakčio, kad elniai vėl rastų kelią. Ką Kalėdų Senelis padarė prieš penkiasdešimt metų, tebėra paslaptis.
 
@@ -15,7 +15,7 @@ Gruodžio 23-iosios naktį virš Kalėdų Senelio dirbtuvių užgeso Kelrodė ž
 | Klavišai | Veiksmas |
 | --- | --- |
 | WASD arba rodyklės | Judėti |
-| E arba tarpo klavišas | Kalbėti, tęsti, patvirtinti atsakymą arba perskaityti nuorodą arba paliesti runų akmenį |
+| E arba tarpo klavišas | Kalbėti, tęsti, patvirtinti atsakymą arba perskaityti nuorodą arba pasukti runų akmenį |
 | ↑ ir ↓ arba W ir S | Pasirinkti atsakymą iš sąrašo |
 | Esc | Baigti pokalbį, užverti nuorodą arba žvaigždės langą |
 | Tab | Atverti arba užverti Kelrodės žvaigždės pažangą |
@@ -30,7 +30,7 @@ Gruodžio 23-iosios naktį virš Kalėdų Senelio dirbtuvių užgeso Kelrodė ž
 | Žiemos kryžkelė | Eik į rytus iš miestelio. Kryžkelėje sutiksi Elę ir Miką, o lentelės parodys kelią toliau. |
 | Labanoro girios pakraštys | Už kryžkelės rinkis šiaurinį arba pietinį taką. Antroji šukė slepiasi girios pakraštyje. |
 | Varveklių ola | Iš miestelio eik vakarų (kairiuoju) taku. Ola vingiuoja iki užšalusios kaskados. Prie jos melsva anga veda į mišką. |
-| Užburtas eglių miškas | Sek snieguotu taku iki šventovės. Raižiniai padės įminti trijų akmenų galvosūkį ir gauti trečiąją šukę. |
+| Užburtas eglių miškas | Sek snieguotu taku iki šventovės. Pasuk tris akmenis pagal šventovės raižinius ir priėjęs paimk atidengtą šukę. |
 
 ## Grinčo trukdžiai
 

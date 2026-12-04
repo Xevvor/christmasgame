@@ -1,5 +1,12 @@
 # Pakeitimų žurnalas
 
+## v0.0.16 · Besisukantys akmenys ir pavojingesnė ola
+
+- Užburto eglių miško galvosūkyje pasuk kiekvieną akmenį pagal šventovės ženklus. Sutapus trims runoms šventovė sudreba, nusileidžia ir atidengia šukę.
+- Eglių lajos siūbuoja, o aikštelėje plevena pavienės šaltos žiežirbos.
+- Olos smulkus ledas sujungtas su uolų briaunomis, o kelią į mišką išryškina melsva anga ir naujos nuorodos. Varvekliai perspėja anksčiau, krinta greičiau ir dengia platesnę zoną.
+- Keliautojo žingsniai kompaktiškesni, miestelėnų eisena lygesnė ir ramesnė.
+
 ## v0.0.15 · Užburtas eglių miškas
 
 - Keliautojas žengia trumpesnės formos žingsniais, ryškiau pakeldamas kulną. Rūta, Elė ir Mikas turi ramesnes ėjimo pozas, su žemu pėdos pakėlimu ir menkais rankų mostais.

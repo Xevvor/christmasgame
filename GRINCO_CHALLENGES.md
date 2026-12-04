@@ -30,3 +30,7 @@ Iš Žibintų miestelio eik vakariniu taku į **Varveklių olą**. Prie tako kab
 Su „Godot 4.7.2“ nuo drebėjimo pradžios iki kritimo visiems šešiems varvekliams išmatuota **60 fizikos žingsnių esant 60 Hz (1,000 s)**. Patikrinta smūgio zona, išvengimas, judesio atgavimas, kelias iki kaskados, grįžimas ir pakartotinis įėjimas.
 
 [Trukdžio įrašas](https://github.com/Xevvor/christmasgame/commit/1a9ad5e) · [Varveklio kodas](GodotFiles/shattered-star/scripts/falling_icicle.gd) · [Olos scena](GodotFiles/shattered-star/icicle_cave.tscn) · [Olos išdėstymas](GodotFiles/shattered-star/scripts/icicle_cave.gd)
+
+### v0.0.16 · Varveklių įtampa
+
+Perspėjimas tebetrunka vieną sekundę. Varvekliai suveikia už 70–75 px. Kritimo trukmė 0,15 s, smūgio spindulys 19 px, sustingimas 0,55 s. Augantis vidinis žiedas išryškina artėjantį smūgį. Išbandytas smūgis einant tiesiai ir išvengimas tiek anksti, tiek vėlai pasitraukus.

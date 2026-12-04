@@ -25,3 +25,7 @@ Abu garsus galima sugeneruoti komanda `uv run --no-project --with pillow python 
 - `cave-air.wav` – aštuonių sekundžių periodinis duslaus oro ir slopstančių lašų sluoksnis. Skamba oloje per vietinį, kilpą sukantį grotuvą.
 - `rune-touch.wav` – originalus 480 ms tonuotas efektas. Teisingi prisilietimai kyla tonu, klaida suskamba žemai, o užbaigimą pažymi esamas šukės skambesys.
 - Abu WAV yra 22 050 Hz mono PCM, sintetinti su `agent-tools/cartoon/prepare-forest-audio.py`.
+
+## Runų pasukimas ir šventovės nusileidimas (v0.0.16)
+
+`rune-grind.wav` (0,33 s) sintetina akmens gremžimą pasukimo metu. Jau esamas `rune-touch.wav` skamba tik runai sutapus. `shrine-rumble.wav` (1,48 s) lydi pjedestalo drebėjimą ir nusileidimą. Abu nauji garsai yra originalūs 22 050 Hz mono PCM. Juos generuoja `agent-tools/cartoon/prepare-forest-audio.py`.

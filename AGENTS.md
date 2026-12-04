@@ -10,6 +10,8 @@
 
 - Study external references for construction and artistic principles. Draw original buildings at the game’s camera angle, pixel density and palette. Orient entrances toward paths and yards, and let roof geometry govern the snow.
 
+- Add subtle, rooted wind motion to outdoor vegetation in new areas where wind makes sense. Keep collision anchors and path readability stable.
+
 ## Characters and narrative
 
 - Give every distinct speaking NPC an original sprite, recognizable face, clothing palette and matching animated portrait using the existing dialogue portrait system. Share technical templates while drawing each character individually. Recurring named characters may retain their artwork across locations.

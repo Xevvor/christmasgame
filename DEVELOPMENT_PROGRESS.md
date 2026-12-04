@@ -1,3 +1,16 @@
+## v0.0.16 · Runų posūkiai ir olos patikra
+
+- Šventovė rodo mėnulį, žvaigždę ir eglę. Kiekvienas akmuo atskirai pereina per tris simbolius. Posūkį žymi švystelėjimas, dulkės ir akmens gremžimas. Sutapęs stulpelis nušvinta auksu ir suskamba. Susiderinus visoms runoms, dunda ir virpa šventovė, trumpai sudreba vaizdas, o pjedestalas nusileidžia į grindų lizdą. Aukso žiežirbos lydi atskleistą šukę. Pasiimama priėjus.
+- Atliktas galvosūkis pradedant nuo dešiniojo akmens. Patikrinta, kad šviečia tik sutapę stulpeliai, net kai jie negretimi. Patikrintas drebėjimas, nuleidimas, kameros grįžimas ir garsų paleidimas. Atskleista šukė išlieka išėjus iki jos paėmimo. Paėmus šukę, grįžimas jos nekartoja. Žurnale patikrinta 3/12.
+- Olos trumpos ledo ataugos perrištos prie matomų uolos briaunų. Ant krašto be iškyšos pašalintas pakibęs ledas, priekyje kristalai įleisti į skalūno lentyną. Atokios uolos patamsintos, o ryškesnę miško angą žymi šviesos ruožas, pėdsakai ir tylios žiežirbos. Miestelio vakarinė lentelė rodo kelią pro olą, o lentelė prie užversto tako neberodo į rytus.
+- Visi šeši varvekliai tebedreba 60 fizikos žingsnių. Kritimas trunka 9 žingsnius, smūgio spindulys 19 px, varvekliai suveikia už 70–75 px, o smūgis sustabdo 0,55 s. Pakartoti pirmos iškyšos bandymai su įvestimi. Einant tiesiai smūgis pataikė, iškart pasukus ir vėlai pasitraukus smūgio išvengta. Patikrintas judesio atkūrimas ir visas maršrutas per olą bei grįžimas.
+- Su „Godot 4.7.2“ ir „Compatibility“ 1920 × 1080 raiška peržiūrėti olos vingiai, miško slenkstis, miško gyvybė, žingsnių ir runų sekos. Peržiūrėtas Keliautojo 30 px žingsnių ciklas ir atskiras, lygių pečių 21 px miestelėnų ciklas. Išbandytos aštuonios kryptys, posūkis, sustojimas ir judėjimas pusnyje. Patikrintas Miko patrulis. 304 veikėjų celės vientisos, 96 ramybės celės sutampa su v0.0.15. 18 eglių celių išlaiko tas pačias šaknis, o žaidime patikrintas lajos judėjimas.
+- Garso patikra apima grotuvų paleidimą ir parametrus. DI padėjo rengti originalius piešinius, garsus, kodą ir patikras. Vaizdo įrašai laikomi vietinėje darbo kopijoje.
+
+### Sesijos perdavimas
+
+Miškas baigiasi šventovės aikštele. Neišspręstų runų padėtys atstatomos sugrįžus. Atsivėrusi šventovė ir surinktos šukės išlieka iki žaidimo sesijos pabaigos. Tolesnė miško plėtra, kitos vietovės ir įrašymas į diską atidėti.
+
 ## v0.0.15 · Ėjimas, olos atmosfera ir pirmasis miško galvosūkis
 
 - Keliautojo atlasuose yra aštuonios ėjimo pozos kiekvienai krypčiai. Sutraukta žingsnio forma, ryškesnis kulno pakėlimas, minkštesnis svorio perkėlimas ir priešingos rankos judesys. Vienas ciklas tebeatitinka 36 nueitus pikselius. Miestelėnai turi savas šešias žemesnio žingsnio pozas, su mažesniais rankų mostais ir ne tokiu ryškiu svorio perkėlimu. Miko patrulis įveikia 24 pikselius per animacijos ciklą.
