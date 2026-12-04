@@ -51,3 +51,7 @@ Pirmoji miško aikštelė, šventovė ir galvosūkis yra originalūs „Shattere
 Sąveikos klavišas pasuka pasirinktą akmenį per mėnulio, eglės ir žvaigždės simbolius. Šventovės stulpeliai paryškina atitinkančius akmenis. Kairėje turi būti mėnulis, viduryje žvaigždė, dešinėje eglė. Akmenis galima sukti bet kokia tvarka. Sutapus visiems simboliams pjedestalas nusileidžia ir šukę reikia paimti priėjus. Išspręsta šventovė ir nepaimta šukė išlieka sugrįžus toje pačioje sesijoje. Kol galvosūkis neišspręstas, akmenys grįžta į pradines padėtis išėjus iš miško.
 
 Keliautojo aštuonios ėjimo pozos keičiamos kas 3,75 nueito pikselio. Šešios miestelėnų pozos keičiamos kas 3,5 pikselio. Poslinkis skaičiuojamas po susidūrimo.
+
+## v0.0.17 · Šventovės atvėrimo eiga
+
+Akmenų simboliai atsinaujina posūkio viduryje, o sutapimą rodo nusistovėjusi akmens pusė. Atvėrimas trunka 7,35 s. Įsižiebimas vyksta 0,00–0,80 s, prabudimas 0,80–2,00 s, nusileidimas 2,00–5,55 s, galutinis smūgis 5,55–6,25 s, šukės pasirodymas 6,25–7,35 s. Judėjimą paryškina valdomas kameros virpėjimas ir nekintanti grindų lizdo briauna. Išspręstą būseną saugo ta pati sesija, o šukė suteikiama tik ją paėmus.

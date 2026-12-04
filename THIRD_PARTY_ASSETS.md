@@ -21,3 +21,5 @@ v0.0.14 originalios ėjimo pozos ir Varveklių olos dekoracijų pataisos rengtos
 v0.0.15 miško eglių, runų mūro, olos šviesos ir naujų ėjimo pozų piešiniai bei du nauji garsai yra originalūs šio projekto ištekliai, parengti su DI pagalba. Natūralaus lašėjimo pavyzdžiai žiūrėti [JAV nacionalinių parkų tarnybos medžiagoje](https://www.nps.gov/articles/cave-geology-in-depth.htm).
 
 v0.0.16 originalūs eglių judesiai, olos pataisos, runų garsai ir vaizdo efektai parengti su DI pagalba. Naudojami esami „IBM Plex Sans“ bei projekto šukės garsas ir piešinys.
+
+v0.0.17 eglyno sniego, rūko, grybų ir olos slenksčio piešiniai, akmenų posūkio kadrai bei septyni šventovės sintezuoti WAV yra originalūs projekto ištekliai. Žaidime nenaudojami išoriniai vaizdai ar garso mėginiai.

@@ -1,5 +1,11 @@
 # Pakeitimų žurnalas
 
+## v0.0.17 · Eglyno šviesa ir šventovės atvėrimas
+
+- Iš olos į eglyną veda ledo ir sniego takas tarp natūraliai įrėmintų uolų.
+- Eglyną nušviečia turkio bei alyvinės grybų kolonijos. Tarp tamsių eglių slenka rūkas, o šventovės aikštelę juosia atskiras šviesos ratas.
+- Runų akmenys fiziškai pasisuka su gremžimu, dulkėmis ir atskiru sutapimo skambesiu. Šventovė atsiveria per penkias fazes, nuo įsižiebimo iki auksinio šukės pasirodymo.
+
 ## v0.0.16 · Besisukantys akmenys ir pavojingesnė ola
 
 - Užburto eglių miško galvosūkyje pasuk kiekvieną akmenį pagal šventovės ženklus. Sutapus trims runoms šventovė sudreba, nusileidžia ir atidengia šukę.

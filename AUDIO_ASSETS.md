@@ -29,3 +29,19 @@ Abu garsus galima sugeneruoti komanda `uv run --no-project --with pillow python 
 ## Runų pasukimas ir šventovės nusileidimas (v0.0.16)
 
 `rune-grind.wav` (0,33 s) sintetina akmens gremžimą pasukimo metu. Jau esamas `rune-touch.wav` skamba tik runai sutapus. `shrine-rumble.wav` (1,48 s) lydi pjedestalo drebėjimą ir nusileidimą. Abu nauji garsai yra originalūs 22 050 Hz mono PCM. Juos generuoja `agent-tools/cartoon/prepare-forest-audio.py`.
+
+## v0.0.17 · Šventovės garso režisūra
+
+Septyni originalūs 44,1 kHz mono PCM WAV įrašai sukuriami be išorinių mėginių su `agent-tools/cartoon/prepare-shrine-audio.py`. Jie yra paties projekto ištekliai ir neturi trečiųjų šalių licencijų priklausomybių.
+
+| Įrašas | Paskirtis |
+| --- | --- |
+| `rune-stone-turn.wav` | 0,52 s gremžimas su grūdėta akmens trintimi |
+| `rune-stone-match.wav` | Varpo tonas naujai sutapus runai |
+| `shrine-activate.wav` | Kylanti trijų tonų aktyvavimo seka |
+| `shrine-awaken.wav` | Prabudimo dundesys su atskirais atskylančio akmens smūgiais |
+| `shrine-descend.wav` | 3,55 s gremžimas su keliais nuolaužų smūgiais |
+| `shrine-impact.wav` | Žemas galutinis smūgis ir trumpas atgarsis |
+| `shrine-reveal.wav` | Šukės pasirodymo keturių tonų skambesys |
+
+Pagrindinėje scenoje ankstesni erdviniai grotuvai naudojo 2D imtuvo neturintį „SubViewport“. Patikrinta „Master“ išėjimo įrašu prieš ir po vien imtuvo įjungimo. Dabartinę seką atkuria neerdviniai grotuvai per „Shrine“ magistralę. Įrašytas tikras žaidimo miksas.

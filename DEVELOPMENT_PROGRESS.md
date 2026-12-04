@@ -1,3 +1,17 @@
+## v0.0.17 · Pasakiškas eglynas ir šventovės atvėrimas
+
+- Prie kaskados vietoje švytinčio paviršiaus nutapytas praeinamas uolų plyšys. Ta pati ledo plokštuma pereina į sniegą, tarp nevienodų uolos pečių matyti eglių siluetai. Pakeisti tik slenksčio susidūrimo taškai ir grįžimo vieta. Perėjimas patikrintas abiem kryptimis.
+- Užburto eglių miško pakraštys tapo sodriai indiginis, taką nušviečia mėtų bei alyvinės grybų kolonijos, o šventovę supa atskiras turkio šviesos ratas su akmenimis. Rūko juostos juda tarp lajų, kurių šaknys ir susidūrimai lieka fiksuoti. Palyginti 1920 × 1080 kadrai iš tako ir šventovės.
+- Ankstesnėse pagrindinės scenos patikrose runas aptarnavo erdviniai 2D grotuvai pasaulio „SubViewport“, kurio 2D imtuvas buvo išjungtas. Atliekant šešis pasukimus „Master“ įraše užfiksuota skaitmeninė tyla. Vien tik įjungus to polangio imtuvą, įraše atsirado ankstesni garsai. Runoms ir šventovei dabar naudojami neerdviniai grotuvai atskiroje šakoje „Shrine“, nukreiptoje į „Master“.
+- Runos akmuo per 0,52 s parodo aštuonias besisukančias akmens briaunas. Simbolis persiverčia pasukimo viduryje. Pagrindas ir susidūrimų ribos lieka vietoje. Apačioje pakyla dulkės, o naujas sutapimas įžiebia trumpą auksinį blizgesį ir skambesį.
+- Atvėrimas trunka 7,35 s. Šviesos bangos tęsiasi 0,80 s, drebėjimas 1,20 s, nusileidimas 3,55 s, smūgis ir dulkės 0,70 s, o paskutinis 1,10 s skirtas šukei ir auksinėms žiežirboms. Akmens masė juda už nekintančios grindų briaunos. Šukė pasirodo po paskutinio smūgio, ją reikia paimti.
+- Su „Godot 4.7.2“ ir „Compatibility“ atliktos pilno ekrano ir deterministinės patikros. Užfiksuotas 17,6 s žaidimo vaizdo ir „Master“ garso įrašas: šeši pasukimai, trys nauji sutapimai, visa atvėrimo seka ir šukės paėmimas. Atskirame palyginime garsų pikai buvo maždaug nuo −11 iki −5 dBFS. Įrašas dekoduotas su garsu. Aparatinių garsiakalbių klausymosi patikra neatlikta. Patikrinta, kad pakartotinė sąveika nenutraukia sekos ir grįžimas nesukuria antros šukės.
+- DI padėjo rengti originalius piešinius, garso sintezę, programinį kodą ir patikras. Nuotraukos, garso ir vaizdo įrašai laikomi vietinėje darbo kopijoje.
+
+### Sesijos perdavimas
+
+Šukė ir atverta šventovė išlieka sesijoje. Išėjus dar nepaėmus šukės, sugrįžus ji laukia atvertame lizde. Ėjimo kadrai, portretai, istorija ir krintančių varveklių taisyklės priklauso ankstesniam etapui. Pradinė v0.0.16 būsena atkurta iš vietinių šakų. Atskiros v0.0.16 žymos darbo kopijoje nebuvo.
+
 ## v0.0.16 · Runų posūkiai ir olos patikra
 
 - Šventovė rodo mėnulį, žvaigždę ir eglę. Kiekvienas akmuo atskirai pereina per tris simbolius. Posūkį žymi švystelėjimas, dulkės ir akmens gremžimas. Sutapęs stulpelis nušvinta auksu ir suskamba. Susiderinus visoms runoms, dunda ir virpa šventovė, trumpai sudreba vaizdas, o pjedestalas nusileidžia į grindų lizdą. Aukso žiežirbos lydi atskleistą šukę. Pasiimama priėjus.

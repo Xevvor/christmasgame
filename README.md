@@ -1,6 +1,6 @@
 # Shattered Star · Sudužusi žvaigždė
 
-**v0.0.16** – kalėdinio nuotykių žaidimo pradžia, kuriama konkursui „TECHIN Kalėdų vibe coding 2026“.
+**v0.0.17** – kalėdinio nuotykių žaidimo pradžia, kuriama konkursui „TECHIN Kalėdų vibe coding 2026“.
 
 Gruodžio 23-iosios naktį virš Kalėdų Senelio dirbtuvių užgeso Kelrodė žvaigždė. Grinčas ją suskaldė į dvylika šukių. Jas reikia surasti iki Kūčių vidurnakčio, kad elniai vėl rastų kelią. Ką Kalėdų Senelis padarė prieš penkiasdešimt metų, tebėra paslaptis.
 
@@ -29,7 +29,7 @@ Gruodžio 23-iosios naktį virš Kalėdų Senelio dirbtuvių užgeso Kelrodė ž
 | Žibintų miestelis | Čia prasideda kelionė. Aikštėje pasikalbėk su Rūta. Ji pasiūlys pirmąją šukę. |
 | Žiemos kryžkelė | Eik į rytus iš miestelio. Kryžkelėje sutiksi Elę ir Miką, o lentelės parodys kelią toliau. |
 | Labanoro girios pakraštys | Už kryžkelės rinkis šiaurinį arba pietinį taką. Antroji šukė slepiasi girios pakraštyje. |
-| Varveklių ola | Iš miestelio eik vakarų (kairiuoju) taku. Ola vingiuoja iki užšalusios kaskados. Prie jos melsva anga veda į mišką. |
+| Varveklių ola | Iš miestelio eik vakarų (kairiuoju) taku. Ola vingiuoja iki užšalusios kaskados. Šalia kaskados sniego takas veda pro uolų plyšį į mišką. |
 | Užburtas eglių miškas | Sek snieguotu taku iki šventovės. Pasuk tris akmenis pagal šventovės raižinius ir priėjęs paimk atidengtą šukę. |
 
 ## Grinčo trukdžiai

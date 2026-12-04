@@ -61,3 +61,7 @@ Melsvas sniegas ir tamsiai žalsvos eglės supa pasagos formos aikštelę. Trys 
 ## v0.0.16 · Siūbuojančios lajos ir drėgna ola
 
 Miško aikštelės mėlynai žalią apšvietimą papildo pavienės žiežirbos. Lajos svyra per šešias pikselių pozas, o kamienas ir susidūrimų taškas lieka vietoje. Smulkų olos ledą laiko uolų briaunų šerkšnas. Miško kryptį išryškina melsvas šviesos ruožas, pėdsakai ir nedidelės žiežirbos.
+
+## v0.0.17 · Pasakiškas eglynas
+
+Turkio taką išryškina mėtų spalvos kepurėlės, alyviniai grybai ir jų šviesa ant sniego. Indigo pakraštyje blanksta eglės ir plaukia rūko juostos. Šventovės ratą žymi seno akmens inkrustacijos ir aiškus atskiras apšvietimas. Olos slenkstyje ledo plokštuma virsta sniegu tarp dviejų uolos pečių. Kuriant šviesos kontrastą ir sluoksnius žiūrėti [Ori and the Blind Forest](https://www.orithegame.com/blind-forest/) ir [Trine 4](https://www.frozenbyte.com/games/trine-4/) pavyzdžiai. Žaidime naudojami originalūs pikselių piešiniai.

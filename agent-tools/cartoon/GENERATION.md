@@ -51,3 +51,5 @@ v0.0.14 veikėjų atlasuose celės matmenys yra 24 × 38 px. Papildoma vieta po 
 v0.0.15 `prepare-character-sprites.py` išlaiko 24 × 38 px celes ir kuria aštuonias Keliautojo bei šešias kiekvieno miestelėno ėjimo pozas kiekvienai krypčiai. `prepare-enchanted-forest.py` piešia aikštelės sniegą, tris egles, akmenis, šventovę ir olos angą. Aikštelės susidūrimo kontūras gaunamas iš tos pačios ribos kaip sniego kraštas. Gyvas runų švytėjimas piešiamas „Godot“.
 
 v0.0.16 `prepare-enchanted-forest.py` sugeneruoja šešių pozų eglių atlasus su fiksuotomis šaknimis. `prepare-icicle-cave.py` laiko mažus varveklius ant nupieštų atbrailų ir paišo apšviestą miško slenkstį. `prepare-forest-audio.py` sintetina akmens gremžimą ir šventovės dundesį.
+
+v0.0.17 `prepare-enchanted-forest.py` tapo lokalias sniego šviesas, grybų kolonijas, rūko celes ir aštuonių pozų akmens posūkį. `prepare-icicle-cave.py` piešia praeinamą uolų plyšį ir tame pačiame šaltinyje atnaujina slenksčio susidūrimo kontūrą. `prepare-shrine-audio.py` atkuria visus septynis šventovės garso efektus.
