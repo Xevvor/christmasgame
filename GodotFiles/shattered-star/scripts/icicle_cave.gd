@@ -2,12 +2,14 @@ extends "res://scripts/winter_crossing.gd"
 
 const PASSAGE := preload("res://art/cartoon/icicle-cave/passage.png")
 const WALLS := preload("res://icicle_cave_walls.tscn")
+const AMBIENCE := preload("res://art/audio/cave-air.wav")
+const Atmosphere := preload("res://scripts/cave_atmosphere.gd")
 const Icicle := preload("res://scripts/falling_icicle.gd")
 
 var icicles: Array[Icicle] = []
 
 func _init() -> void:
-	area_title = "Varveklių ola"
+	area_title = "VarvekliÅ³ ola"
 	entrances = {&"east": Vector2(604, 258)}
 	exit_rect = Rect2(620, 233, 20, 54)
 	destination = "res://town.tscn"
@@ -24,6 +26,18 @@ func populate() -> void:
 	floor_sprite.centered = false
 	floor_sprite.z_index = -2
 	add_child(floor_sprite)
+	var atmosphere := Atmosphere.new()
+	atmosphere.z_index = -2
+	add_child(atmosphere)
+	var air := AudioStreamPlayer.new()
+	air.name = "CaveAir"
+	var loop := AMBIENCE.duplicate() as AudioStreamWAV
+	loop.loop_mode = AudioStreamWAV.LOOP_FORWARD
+	loop.loop_end = roundi(loop.get_length() * loop.mix_rate)
+	air.stream = loop
+	air.volume_db = -14
+	add_child(air)
+	air.play()
 
 	# Roomy teaching lane, then two bends and the return shelf.
 	add_icicle(Vector2(536, 253), 27.0, 50.0)

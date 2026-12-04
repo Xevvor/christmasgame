@@ -155,6 +155,43 @@ d.line([(456,82),(466,85),(482,77),(493,79),(504,75)],fill="#778fa9")
 for x,y,n in [(553,268,4),(559,265,3),(557,270,2),(548,272,2)]:
     d.line((x,y,x+n,y-2),fill="#aac5d3")
     d.point((x+n,y-2),fill="#d4e5e9")
+# Darken the distant rock and let the existing ice carry the light between
+# entrances. The player's sprite and the active hazard graphics sit above it.
+for y in range(SIZE[1]):
+    for x in range(SIZE[0]):
+        red, green, blue = floor.getpixel((x,y))
+        town_light = exp(-((x-627)/94)**2-((y-258)/56)**2)
+        forest_light = exp(-((x-515)/65)**2-((y-103)/34)**2)
+        walking_surface = mask.getpixel((x,y)) > 0
+        shade = 0.87 if walking_surface else 0.79
+        light = min(1.0, shade + .25*town_light + .18*forest_light)
+        floor.putpixel((x,y), (round(red*light), round(green*light+7*forest_light),
+                              round(blue*light+10*forest_light)))
+
+# Damp shelves catch broken streaks of reflected light, away from warning rings.
+d=ImageDraw.Draw(floor)
+for x,y,width in [(572,279,15),(465,293,23),(334,236,14),(175,250,20),
+                 (113,180,13),(275,108,19),(419,130,16)]:
+    d.polygon([(x-width,y),(x-width//2,y-2),(x+width,y-1),
+               (x+width//2,y+2),(x-4,y+2)],fill="#58758e")
+    d.line([(x-7,y),(x-2,y),(x+1,y-1),(x+7,y-1)],fill="#7897ad")
+    d.line([(x+3,y+1),(x+width-4,y+1)],fill="#63839b")
+
+# A low opening just to the east of the frozen cascade. The existing collision
+# contour ends behind the travel zone, so the passage itself needs no new cut.
+d.polygon([(514,89),(525,86),(532,90),(538,99),(534,114),(524,120),
+           (513,117),(512,109)],fill="#1f2b40")
+d.polygon([(518,96),(526,92),(531,95),(533,104),(530,113),
+           (520,115),(515,112)],fill="#486c7d")
+d.polygon([(518,101),(524,98),(527,100),(529,109),(522,113),
+           (515,111)],fill="#90b5c5")
+d.polygon([(520,107),(525,108),(521,113),(509,117),(489,118),
+           (499,114),(507,107)],fill="#83a6b6")
+d.line([(497,116),(511,113),(520,112)],fill="#a6c5ce")
+d.polygon([(514,89),(525,86),(532,90),(537,98),(531,98),
+           (526,92),(518,96),(514,103)],fill="#47516a",outline="#2d3650")
+d.line([(516,92),(525,89),(530,91)],fill="#71829b")
+d.line([(515,104),(513,111),(511,114)],fill="#5d778d")
 floor.save(OUT/"passage.png")
 
 # The collider follows the exact painted floor edge. The eastern edge is
