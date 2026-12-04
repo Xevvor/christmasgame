@@ -163,6 +163,8 @@ func travel(destination: String, entrance: StringName, magical := false) -> void
 	area.travel_requested.connect(travel)
 	old.queue_free()
 	scroll.arrive(area.area_title)
+	if magical:
+		sleigh.show_travel_arrival()
 	await create_tween().tween_property(fade, "modulate:a", 0.0, 0.55 if magical else 0.20).finished
 	area.transitioning = false
 	area.player.input_locked = false

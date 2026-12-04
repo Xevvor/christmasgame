@@ -12,6 +12,7 @@ const GIFT_GLOW := preload("res://art/cartoon/sleigh-gift-glow.png")
 const ELF := preload("res://art/cartoon/elf-messenger.png")
 const ELF_DIAGONAL := preload("res://art/cartoon/elf-messenger-diagonal.png")
 const PORTRAIT := preload("res://art/dialogue/elf-messenger-portrait.png")
+const TravelFx := preload("res://scripts/sleigh_travel_fx.gd")
 const Actor := preload("res://scripts/winter_actor.gd")
 const Text := preload("res://scripts/ui_type.gd")
 const Progress := preload("res://scripts/shard_progress.gd")
@@ -51,6 +52,7 @@ var sparkle_random := RandomNumberGenerator.new()
 var trail_origin := Vector2.ZERO
 var flight_started := false
 var audio := AudioStreamPlayer.new()
+var travel_fx := TravelFx.new()
 
 func _ready() -> void:
 	hud.name = "SleighButton"
@@ -59,7 +61,6 @@ func _ready() -> void:
 	hud.size = HUD_SIZE
 	hud.pivot_offset = DOCK_CENTER - DOCK
 	hud.focus_mode = Control.FOCUS_NONE
-	hud.tooltip_text = "Stebuklingos rogės"
 	style_button(hud, HUD_STATES, HUD_SIZE)
 	hud_art = texture_rect(DOCK_ICON, Vector2(3, 3))
 	hud.add_child(hud_art)
@@ -93,6 +94,9 @@ func _ready() -> void:
 	add_child(gift_caption)
 	build_confirmation()
 	add_child(audio)
+	travel_fx.viewport = display.viewport
+	travel_fx.fade = display.fade
+	add_child(travel_fx)
 
 func configure_bar(bar: ColorRect, point: Vector2) -> void:
 	bar.position = point
@@ -121,7 +125,7 @@ func texture_rect(texture: Texture2D, point: Vector2) -> TextureRect:
 
 func style_button(button: Button, atlas: Texture2D, tile: Vector2) -> void:
 	button.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	button.add_theme_font_override("font", Text.raster(1.0, 1.0))
+	button.add_theme_font_override("font", Text.raster())
 	button.add_theme_font_size_override("font_size", 11)
 	for state in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
 		button.add_theme_color_override(state, Color("#fff0cf"))
@@ -159,7 +163,7 @@ func build_confirmation() -> void:
 		["Į šią vietą turėsi sugrįžti pats.", 10, 55, Color("#6a4647")],
 	]:
 		var label := make_label(row[0], row[1], row[3])
-		label.add_theme_font_override("font", Text.raster(1.0, 1.0))
+		label.add_theme_font_override("font", Text.raster())
 		label.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		label.position = Vector2(0, row[2])
@@ -389,19 +393,24 @@ func confirm_travel() -> void:
 		return
 	stage = Stage.TRAVEL
 	modal.hide()
-	var screen_point: Vector2 = display.viewport.get_canvas_transform() * shown_area.player.global_position
-	show_magic(screen_point - Vector2(0, 13), BELLS)
+	travel_fx.play(shown_area.player, false)
+	play_sound(BELLS)
 	await get_tree().create_timer(0.73).timeout
-	clear_magic()
 	await display.travel(TOWN, &"sleigh", true)
 	lock_area(display.area, false)
 	shown_area = null
 	stage = Stage.READY
 
+func show_travel_arrival() -> void:
+	travel_fx.play(display.area.player, true)
+
 func show_magic(point: Vector2, stream: AudioStream) -> void:
 	gift.position = point
 	sparkle_clock = 0.0
 	shine = 1.0
+	play_sound(stream)
+
+func play_sound(stream: AudioStream) -> void:
 	audio.stream = stream
 	audio.volume_db = -6
 	audio.play()
@@ -413,21 +422,3 @@ func clear_magic() -> void:
 func _draw() -> void:
 	if stage == Stage.GIFT or not gift_dust.is_empty():
 		draw_gift_magic()
-	if stage != Stage.TRAVEL or shine <= 0.0:
-		return
-	var radius := 20.0 + 12.0 * sin(minf(sparkle_clock, 1.0) * PI)
-	for rim in [0.7, 0.92, 1.16]:
-		draw_circle(gift.position, radius * float(rim), Color(0.94, 0.76, 0.48, 0.044))
-	for i in 3:
-		var start := sparkle_clock * 3.2 + i * TAU / 3.0
-		draw_arc(gift.position + Vector2(0, i - 1), radius + i,
-			start, start + PI * 0.40, 14, Color(0.96, 0.83, 0.52, 0.48 * shine), 1.0)
-	for i in 16:
-		var age := fposmod(sparkle_clock * 1.35 + i * 0.17, 1.0)
-		var orbit := Vector2.from_angle(i * 2.4 + age * 1.8) * (12.0 + 32.0 * age)
-		var point := (gift.position + orbit).round()
-		var tint := Color(1.0, 0.86, 0.56, sin(age * PI) * 0.92 * shine)
-		draw_rect(Rect2(point, Vector2.ONE), tint)
-		if i % 3 == 0:
-			draw_rect(Rect2(point - Vector2(2, 0), Vector2(5, 1)), Color(tint, tint.a * 0.65))
-			draw_rect(Rect2(point - Vector2(0, 2), Vector2(1, 5)), Color(tint, tint.a * 0.65))

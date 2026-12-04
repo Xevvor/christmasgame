@@ -113,6 +113,19 @@ for row, frames in enumerate(sparkles):
                            tuple(bytes.fromhex(color[1:])) + (255,))
 atlas.save(ART / "sleigh-sparkles.png")
 
+# A frosty companion palette for snow swept up during travel.
+snow = atlas.copy()
+ice_colors = {amber: "#6d9fc6", gold: "#b3dff0", cream: "#f6fbf2"}
+palette = {tuple(bytes.fromhex(warm[1:])): tuple(bytes.fromhex(cool[1:]))
+           for warm, cool in ice_colors.items()}
+for y in range(snow.height):
+    for x in range(snow.width):
+        r, g, b, alpha = snow.getpixel((x, y))
+        if alpha:
+            snow.putpixel((x, y), palette[(r, g, b)] + (alpha,))
+snow.save(ART / "sleigh-snow.png")
+
+
 # Uneven, stepped pools of light tucked behind the sleigh, with transparent edges.
 glow = Image.new("RGBA", (88, 62))
 for y in range(62):
