@@ -103,26 +103,41 @@ for x0,y0,rx,ry in [(642,263,55,25),(613,257,31,20),(588,248,14,9),(577,275,17,8
 floor.paste(inside,(0,0),mask)
 
 d=ImageDraw.Draw(floor)
-# Sparse short icicles on the exposed ledge, distinct from the active traps.
+# Short icicles wrap over the highlighted lip of the back-wall rock.
+# Reuse the same depth and interpolation as the exposed wall faces above.
 for i,(a,b) in enumerate(zip(ROUTE,ROUTE[1:])):
     if b[0]>a[0] or i%3==0:
         continue
+    depth=[20,28,21,34,25,30][i%6]
     for frac in (.15,.26,.38):
-        x=round(a[0]+(b[0]-a[0])*frac); y=round(a[1]+(b[1]-a[1])*frac)-3
         h=rng.randrange(5,12)
-        d.polygon([(x-2,y),(x+3,y-1),(x+1,y+h),(x,y+h+1)],
+        x=round(a[0]+(b[0]-a[0])*frac)-3
+        y=round(a[1]+(b[1]-a[1])*frac)-depth+5
+        d.polygon([(x-3,y),(x-1,y-2),(x+3,y-1),(x+3,y+3),
+                   (x+1,y+h),(x,y+h+1),(x-1,y+4)],
                   fill="#628ba6",outline="#364a67")
-        d.line((x-1,y,x,y+h-3),fill="#afd3dc")
+        d.line([(x-1,y),(x+1,y),(x,y+3),(x,y+h-2)],fill="#afd3dc")
+        d.point((x-2,y),fill="#8eaabe")
 
-for x,y in [(592,224),(434,236),(309,219),(174,210),(150,111),(307,78),(496,70),(484,319)]:
-    # Compact crystal fans sit outside the walking lane.
-    d.polygon([(x-9,y+8),(x+9,y+10),(x+13,y+4),(x+5,y+1)],fill="#333a57")
-    for ox,dy,h in [(-5,5,11),(0,7,18),(6,7,9)]:
+# Give each fan a fractured ice apron where its facets meet the ground.
+# The seven back-wall fans grow at the toe of the wall, on the edge of the
+# floor. The foreground fan sits on a dark slab just outside the corridor.
+for x,y,width,height in [(592,225,10,14),(434,246,9,17),(309,226,11,16),
+                         (174,219,8,13),(150,135,9,16),(307,84,10,12),
+                         (496,133,8,11),(484,319,11,18)]:
+    d.polygon([(x-width,y),(x-4,y-3),(x+6,y-2),(x+width,y+1),
+               (x+4,y+4),(x-5,y+3)],fill="#49566f")
+    d.polygon([(x-width+1,y),(x-4,y-2),(x+4,y-1),(x+width-2,y+1),
+               (x+3,y+3),(x-5,y+2)],fill="#68849b")
+    d.line([(x-width+1,y),(x-5,y+1),(x-3,y)],fill="#8aa7b8")
+    for ox,dy,h in [(-4,-1,height*2//3),(0,0,height),(5,1,height//2)]:
         px=x+ox; py=y+dy
-        d.polygon([(px-3,py),(px-3,py-h+4),(px,py-h),(px+4,py-h+5),(px+3,py+1)],
+        d.polygon([(px-3,py),(px-3,py-h+4),(px,py-h),(px+3,py-h+4),
+                   (px+2,py-2),(px+4,py),(px+1,py+1)],
                   fill="#608da9",outline="#27364f")
-        d.line((px-1,py-2,px-1,py-h+5),fill="#bad6df")
-        d.point((px,py-h+2),fill="#e1edee")
+        d.line([(px-1,py-1),(px-1,py-h+5),(px,py-h+2)],fill="#bad6df")
+        d.line([(px-2,py),(px,py+1),(px+2,py)],fill="#789aae")
+    d.point((x+width-2,y+1),fill="#a0b7c4")
 # The blind end terminates at a frozen cascade with a compact overlook.
 d.polygon([(431,74),(450,56),(462,35),(470,28),(484,33),(498,26),(514,35),
            (521,56),(515,70),(503,79),(485,82),(467,90),(455,85)],fill="#27354e")
