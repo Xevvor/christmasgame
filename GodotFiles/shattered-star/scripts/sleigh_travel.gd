@@ -7,6 +7,8 @@ const TRAVEL_STATES := preload("res://art/cartoon/sleigh-travel-states.png")
 const CANCEL_STATES := preload("res://art/cartoon/sleigh-cancel-states.png")
 const PANEL := preload("res://art/cartoon/sleigh-confirmation-panel.png")
 const KEYCAP := preload("res://art/cartoon/sleigh-keycap.png")
+const SPARKLES := preload("res://art/cartoon/sleigh-sparkles.png")
+const GIFT_GLOW := preload("res://art/cartoon/sleigh-gift-glow.png")
 const ELF := preload("res://art/cartoon/elf-messenger.png")
 const ELF_DIAGONAL := preload("res://art/cartoon/elf-messenger-diagonal.png")
 const PORTRAIT := preload("res://art/dialogue/elf-messenger-portrait.png")
@@ -44,21 +46,27 @@ var elf: Actor
 var shown_area: Node
 var shine := 0.0
 var sparkle_clock := 0.0
+var gift_dust: Array[Dictionary] = []
+var sparkle_random := RandomNumberGenerator.new()
+var trail_origin := Vector2.ZERO
+var flight_started := false
 var audio := AudioStreamPlayer.new()
 
 func _ready() -> void:
 	hud.name = "SleighButton"
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	hud.position = DOCK
 	hud.size = HUD_SIZE
 	hud.pivot_offset = DOCK_CENTER - DOCK
 	hud.focus_mode = Control.FOCUS_NONE
 	hud.tooltip_text = "Stebuklingos rogės"
 	style_button(hud, HUD_STATES, HUD_SIZE)
-	hud_art = texture_rect(DOCK_ICON, Vector2(3, 4))
+	hud_art = texture_rect(DOCK_ICON, Vector2(3, 3))
 	hud.add_child(hud_art)
-	hud_keycap = texture_rect(KEYCAP, Vector2(9, 28))
+	hud_keycap = texture_rect(KEYCAP, Vector2(9, 22))
 	hud.add_child(hud_keycap)
 	var key := make_label("R", 8, Color("#50323d"))
+	Text.apply(key, 8)
 	key.position = Vector2(0, -2)
 	key.size.x = 13
 	key.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -113,7 +121,7 @@ func texture_rect(texture: Texture2D, point: Vector2) -> TextureRect:
 
 func style_button(button: Button, atlas: Texture2D, tile: Vector2) -> void:
 	button.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	button.add_theme_font_override("font", Text.FONT)
+	button.add_theme_font_override("font", Text.raster(1.0, 1.0))
 	button.add_theme_font_size_override("font_size", 11)
 	for state in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
 		button.add_theme_color_override(state, Color("#fff0cf"))
@@ -151,6 +159,8 @@ func build_confirmation() -> void:
 		["Į šią vietą turėsi sugrįžti pats.", 10, 55, Color("#6a4647")],
 	]:
 		var label := make_label(row[0], row[1], row[3])
+		label.add_theme_font_override("font", Text.raster(1.0, 1.0))
+		label.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		label.position = Vector2(0, row[2])
 		label.size.x = 230
@@ -182,6 +192,12 @@ func _process(delta: float) -> void:
 	if shine > 0.0:
 		sparkle_clock += delta
 		queue_redraw()
+	elif not gift_dust.is_empty():
+		sparkle_clock += delta
+		queue_redraw()
+	for i in range(gift_dust.size() - 1, -1, -1):
+		if sparkle_clock >= gift_dust[i].start + gift_dust[i].life:
+			gift_dust.remove_at(i)
 
 func handle_input(event: InputEvent) -> bool:
 	if event.is_action_pressed("fullscreen"):
@@ -269,6 +285,7 @@ func slide_bars(entering: bool) -> Tween:
 func show_gift() -> void:
 	stage = Stage.GIFT
 	show_magic(CENTER, REWARD)
+	prepare_gift_dust()
 	gift.position = CENTER
 	gift.scale = Vector2.ONE * 0.35
 	gift.modulate.a = 1.0
@@ -279,6 +296,8 @@ func show_gift() -> void:
 	await appear.finished
 	await get_tree().create_timer(0.76).timeout
 	gift_caption.hide()
+	flight_started = true
+	trail_origin = CENTER
 	var fly := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	fly.tween_method(fly_gift, 0.0, 1.0, 1.02)
 	await fly.finished
@@ -305,6 +324,48 @@ func fly_gift(progress: float) -> void:
 	gift.position = CENTER.bezier_interpolate(Vector2(143, 48), Vector2(57, 55), DOCK_CENTER, progress)
 	gift.scale = Vector2.ONE * lerpf(1.8, 0.58, progress)
 	shine = lerpf(1.0, 0.25, progress)
+	if trail_origin.distance_squared_to(gift.position) >= 38.0:
+		for i in 3:
+			var offset := Vector2(sparkle_random.randf_range(-6, 8), sparkle_random.randf_range(-8, 8))
+			add_gift_dust(trail_origin + offset, Vector2(7, -9), sparkle_clock,
+				sparkle_random.randf_range(0.24, 0.51), 1 if i == 0 else 2)
+		trail_origin = gift.position
+
+func prepare_gift_dust() -> void:
+	sparkle_random.seed = 42020
+	flight_started = false
+	gift_dust.clear()
+	# Stagger lopsided groups just outside the body and runners.
+	var clusters := [Vector2(-28, -1), Vector2(27, -10), Vector2(14, 17), Vector2(-4, -26)]
+	for group in clusters.size():
+		for i in 10:
+			var offset := Vector2(sparkle_random.randf_range(-10, 10), sparkle_random.randf_range(-7, 7))
+			var origin: Vector2 = CENTER + clusters[group] + offset
+			var drift := (origin - CENTER).normalized() * sparkle_random.randf_range(4, 17)
+			drift.y -= sparkle_random.randf_range(6, 17)
+			var delay := group * 0.09 + sparkle_random.randf_range(0.02, 0.35)
+			add_gift_dust(origin, drift, delay, sparkle_random.randf_range(0.4, 0.86),
+				0 if i < 2 else 1 if i < 5 else 2)
+
+func add_gift_dust(origin: Vector2, drift: Vector2, start: float, life: float, row: int) -> void:
+	gift_dust.append({"origin": origin, "drift": drift, "start": start, "life": life, "row": row})
+
+func draw_gift_magic() -> void:
+	if stage == Stage.GIFT:
+		var size := GIFT_GLOW.get_size() * (0.62 if flight_started else lerpf(0.6, 1.0, minf(sparkle_clock * 3.0, 1.0)))
+		draw_texture_rect(GIFT_GLOW, Rect2((gift.position - size / 2.0).round(), size.round()),
+			false, Color(1.0, 1.0, 1.0, shine))
+	for particle in gift_dust:
+		var elapsed := sparkle_clock - float(particle.start)
+		var phase := elapsed / float(particle.life)
+		if phase < 0.0 or phase >= 1.0:
+			continue
+		var point: Vector2 = particle.origin + particle.drift * elapsed
+		point.x += sin(elapsed * 9.0 + point.y) * 1.6
+		var frame := mini(4, int(phase * 5.0))
+		var opacity := smoothstep(0.0, 0.14, phase) * (1.0 - smoothstep(0.52, 1.0, phase))
+		draw_texture_rect_region(SPARKLES, Rect2(point.round() - Vector2(4, 4), Vector2(9, 9)),
+			Rect2(frame * 9, int(particle.row) * 9, 9, 9), Color(1.0, 1.0, 1.0, opacity))
 
 func open_confirmation() -> void:
 	if not available():
@@ -350,7 +411,9 @@ func clear_magic() -> void:
 	queue_redraw()
 
 func _draw() -> void:
-	if shine <= 0.0:
+	if stage == Stage.GIFT or not gift_dust.is_empty():
+		draw_gift_magic()
+	if stage != Stage.TRAVEL or shine <= 0.0:
 		return
 	var radius := 20.0 + 12.0 * sin(minf(sparkle_clock, 1.0) * PI)
 	for rim in [0.7, 0.92, 1.16]:
