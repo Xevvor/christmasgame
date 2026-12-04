@@ -130,12 +130,12 @@ func plant_trees(points: Array[Vector2], distant: bool) -> void:
 		var tree := WindTree.new()
 		tree.position = points[i]
 		tree.phase = i * 0.73 + (0.9 if distant else 0.0)
-		tree.wind_rate = 0.76 + float(i % 5) * 0.07
+		tree.wind_rate = 0.69 + float((i * 13 + 5) % 17) / 37.0
 		tree.plant(FIR_ART[(i * 5 + floori(i / 3.0)) % FIR_ART.size()], 6, not distant)
 		world.add_child(tree)
 		if distant:
 			tree.z_index = -1
-			tree.modulate = Color("#628798")
+			tree.modulate = Color("#625f88")
 
 func nearest_rune() -> int:
 	if opening or shards.forest_shrine_open or shards.has_shard(ShardProgress.FOREST_SHRINE) or player.input_locked:

@@ -24,25 +24,46 @@ def mask(points):
     return out
 
 
+# Cool mint clusters guide the packed path. Lilac shelves recede into
+# darkness. The shrine has a broad turquoise pool with a violet perimeter.
+CLUSTERS = [
+    (22,230,0,8),(58,262,0,7),(82,212,1,7),(114,240,0,8),(143,186,0,8),
+    (164,247,1,9),(187,172,0,7),(213,203,0,8),(237,135,1,9),(266,177,0,7),
+    (275,233,1,9),(305,171,0,8),(326,137,1,10),(449,142,1,10),
+    (477,184,0,9),(470,233,0,9),(427,267,1,10),(365,260,0,8),(316,252,1,8),
+    (500,260,1,8),(514,143,1,9),(205,290,1,10),(505,77,1,9),
+]
 lawn = mask(WALKABLE)
 trail = mask(PACKED)
 floor = Image.new("RGB", SIZE)
 for y in range(SIZE[1]):
     for x in range(SIZE[0]):
-        clearing = exp(-((x-377)/142)**2-((y-182)/85)**2)
-        moonlight = exp(-((x-382)/96)**2-((y-186)/59)**2)
-        band = sin(x*.027+y*.063)+sin(x*.066-y*.045)
-        patch = sin(x*.007+y*.038)
+        clearing = exp(-((x-379)/120)**2-((y-189)/69)**2)
+        moonlight = exp(-((x-378)/78)**2-((y-185)/42)**2)
+        violet = exp(-((x-419)/143)**2-((y-110)/75)**2)
+        wave = sin(x*.027+y*.063)+sin(x*.066-y*.045)+sin(x*.007+y*.038)
         if trail.getpixel((x,y)):
-            base = (79,112,137)
+            base = (48,76,108)
         elif lawn.getpixel((x,y)):
-            base = (64,96,123)
+            base = (35,52,87)
         else:
-            base = (30,49,74)
-        bright = int(11*clearing + band*2 + patch*3)
-        floor.putpixel((x,y),(base[0]+bright+round(10*moonlight),
-                              base[1]+bright+round(20*moonlight),
-                              base[2]+bright+round(23*moonlight)))
+            base = (22,25,55)
+        aqua = 0.0
+        lilac = 0.0
+        for cx,cy,hue,height in CLUSTERS:
+            dx=(x-cx)/(height*2.7)
+            dy=(y-cy)/(height*1.35)
+            if abs(dx)<2 and abs(dy)<2:
+                bright = exp(-dx*dx-dy*dy)
+                if hue:
+                    lilac=max(lilac,bright)
+                else:
+                    aqua=max(aqua,bright)
+        # Light is quantized in the floor palette, with no runtime texture blur.
+        r=base[0]+34*clearing+9*moonlight+20*violet+9*aqua+38*lilac+wave
+        g=base[1]+35*clearing+27*moonlight+2*violet+35*aqua+9*lilac+wave
+        b=base[2]+31*clearing+24*moonlight+13*violet+25*aqua+35*lilac+wave
+        floor.putpixel((x,y),tuple(round(channel/3)*3 for channel in (r,g,b)))
 
 def snowbank(d,x,y,rx,ry,palette):
     points=[]
@@ -56,7 +77,7 @@ def snowbank(d,x,y,rx,ry,palette):
 
 d=ImageDraw.Draw(floor)
 rim = ImageChops.subtract(lawn,lawn.filter(ImageFilter.MinFilter(13)))
-floor.paste("#436477",(0,0,*SIZE),rim)
+floor.paste("#333958",(0,0,*SIZE),rim.point(lambda p:p//2))
 d = ImageDraw.Draw(floor)
 for i in range(330):
     x,y=rng.randrange(640),rng.randrange(384)
@@ -64,12 +85,12 @@ for i in range(330):
         continue
     ice = lawn.getpixel((x,y))
     snowbank(d,x,y,rng.randrange(3,14),rng.randrange(1,5),
-             ("#466579","#66899b","#7c9eac") if ice else
-             ("#263e55","#36556d","#47677d"))
+             ("#334664","#4b6385","#687da0") if ice else
+             ("#222744","#2b3157","#44446c"))
 for i in range(680):
     x,y=rng.randrange(640),rng.randrange(384)
     if trail.getpixel((x,y)):
-        d.line((x,y,x+rng.choice((1,2,4)),y),fill=rng.choice(("#7998aa","#6d8fa2","#688797")))
+        d.line((x,y,x+rng.choice((1,2,4)),y),fill=rng.choice(("#6e9eb3","#627f9e","#556e91")))
 
 # Weathered approach stones disappear into the snow between mouth and glade.
 for x,y,w in [(28,246,13),(66,242,10),(102,225,12),(140,220,10),
@@ -95,6 +116,58 @@ for y in (220,225,264,271):
     for x in (4,13,23):
         snowbank(d,x,y+rng.randrange(-2,3),rng.randrange(6,13),rng.randrange(2,5),
                  ("#58758c","#7e9cad","#adc1ce"))
+# Worn inlaid channels and six pieces of carved snow-covered masonry make
+# the central light read as a place, even when every mote is stationary.
+d.arc((311,149,450,223), 4, 176, fill="#7cacbb", width=1)
+d.arc((314,151,446,221), 10, 168, fill="#4a7995", width=1)
+for x,y,n in [(313,187,1),(342,155,-1),(415,155,1),(447,187,-1),
+              (422,233,-1),(339,232,1)]:
+    d.polygon([(x-8,y+2),(x-5,y-7),(x+3,y-9),(x+7,y-5),
+               (x+8,y+1),(x+4,y+5),(x-4,y+5)],fill="#374664",outline="#242e51")
+    d.polygon([(x-5,y-6),(x+2,y-9),(x+6,y-5),(x+3,y-3),
+               (x-2,y-4),(x-5,y-3)],fill="#9ac8cf")
+    d.line([(x-2*n,y+2),(x+n,y-1),(x+3*n,y+1)],fill="#70c3c4")
+    d.point((x+n,y-1),fill="#d3f0da")
+
+# Lantern-cap mushrooms. Saturated undersides and snow reflections identify
+# physical light sources, while each colony follows its own bent stems.
+for patch,c in enumerate(CLUSTERS):
+    cx,cy,hue,size=c
+    colors=(("#425577","#386d88","#74c7bf","#b5f2d9","#294455") if not hue else
+            ("#514269","#725589","#bd83cb","#f0bce5","#37374f"))
+    shade,stem,cap,gills,outline=colors
+    d.polygon([(cx-13,cy+1),(cx-8,cy-3),(cx+7,cy-3),(cx+13,cy+1),
+               (cx+8,cy+4),(cx-8,cy+4)],fill=shade)
+    forms=[(-7,1,size//2,4,-2),(0,-patch%2,size,6,2),(7,2,size*2//3,4,0)]
+    if patch%4==0:
+        forms=forms[:2]
+    if patch%5==1:
+        forms.append((10,4,4,3,-1))
+    for ox,dy,h,w,bend in forms:
+        if patch%2:
+            ox,bend=-ox,-bend
+        width=w+1 if hue else w
+        x,y=cx+ox,cy+dy
+        cap_x=x+bend
+        w=width
+        d.line([(x,y),(x,y-h//2),(cap_x,y-h)],fill=outline,width=3)
+        d.line([(x,y-1),(x,y-h//2),(cap_x,y-h+1)],fill=stem,width=2)
+        d.polygon([(cap_x-w,y-h),(cap_x-w+2,y-h-3),(cap_x-1,y-h-5),
+                   (cap_x+3,y-h-4),(cap_x+w,y-h-1),(cap_x+w,y-h+1),
+                   (cap_x+2,y-h+2),(cap_x-3,y-h+2)],fill=cap,outline=outline)
+        d.line([(cap_x-w+1,y-h),(cap_x-2,y-h+1),(cap_x+2,y-h+1),
+                (cap_x+w-1,y-h)],fill=gills)
+        d.point((cap_x-1,y-h-3),fill=gills)
+        d.line([(x-2,y+2),(x+1,y+1),(x+3,y+1)],fill=stem)
+
+# Unlit winter grasses break up the blue snow at the violet forest edge.
+for i in range(150):
+    x,y=rng.randrange(640),rng.randrange(384)
+    if trail.getpixel((x,y)) or not lawn.getpixel((x,y)):
+        continue
+    tint=rng.choice(("#526188","#645d82","#6f6790"))
+    d.line([(x-1,y-4),(x+1,y),(x+3,y-6)],fill=tint)
+    d.point((x+3,y-6),fill="#9b7fa8")
 floor.save(OUT/"clearing.png")
 
 
@@ -142,9 +215,9 @@ def paint_fir(index, width, height, tiers, palette):
     atlas.save(OUT/f"fir-{index}.png")
 
 
-paint_fir(0,49,71,4,("#182e40","#25505a","#39706f","#7195ab","#a2bccb"))
-paint_fir(1,55,83,5,("#192f40","#28555e","#3c7674","#729cac","#abc7d0"))
-paint_fir(2,71,105,5,("#203344","#305963","#477f7a","#88adbb","#b9cfd9"))
+paint_fir(0,49,71,4,("#172339","#314368","#566085","#688fac","#a3b6d2"))
+paint_fir(1,55,83,5,("#122b44","#235564","#3b8f89","#67a5ad","#a9d8d1"))
+paint_fir(2,71,105,5,("#19273e","#3c4871","#696998","#8ba0c0","#c5c6e1"))
 
 def rune_stone(index, shape):
     im=Image.new("RGBA",(30,33))
@@ -198,3 +271,15 @@ coords=", ".join(str(value) for point in WALKABLE for value in point)
     '[gd_scene format=3]\n\n[node name="ForestEdge" type="StaticBody2D"]\n\n'
     '[node name="ClearingEdge" type="CollisionPolygon2D" parent="."]\n'
     f'build_mode = 1\npolygon = PackedVector2Array({coords})\n', encoding="utf-8")
+
+# Low, cutout mist sheet. Keep the dense sprite pixels off the main path.
+mist = Image.new("RGBA",(152,26))
+for y in range(mist.height):
+    for x in range(mist.width):
+        envelope = sin(x/(mist.width-1)*3.14159)**2
+        center = 13+2.6*sin(x*.081)+1.4*sin(x*.21)
+        density = envelope*exp(-((y-center)/4.2)**2)*(0.65+0.35*sin(x*.115+y*.22)**2)
+        level = min(5,round(density*6))
+        if level:
+            mist.putpixel((x,y),(104,129,174,level*8))
+mist.save(OUT/"ground-mist.png")
