@@ -1,4 +1,4 @@
-"""Original long cave ambience, synthesized without samples."""
+"""Original 72-second cave air loop, synthesized without samples."""
 from math import cos, exp, sin, tau
 from pathlib import Path
 from random import Random
@@ -7,48 +7,45 @@ import wave
 
 ART = Path(__file__).resolve().parents[2] / "GodotFiles/shattered-star/art/audio"
 RATE = 22050
+DURATION = 72
+COUNT = RATE * DURATION
+rng = Random(1907)
+
+# Pre-roll the filters from the end of the same noise sequence to join the loop.
+noise = [rng.uniform(-1, 1) for _ in range(COUNT)]
+low, air = 0.0, 0.0
+for sample in noise[-20000:]:
+    low += .0028 * (sample - low)
+    air += .023 * (sample - air)
+flow = []
+breath = []
+for sample in noise:
+    low += .0028 * (sample - low)
+    air += .023 * (sample - air)
+    flow.append(low)
+    breath.append(air - low)
+
+SEEPAGE = ((7.3, .017), (22.81, .012), (24.3, .008), (39.63, .014),
+           (52.19, .011), (66.1, .013))
 
 
-def save(name, seconds, sample):
-    with wave.open(str(ART / name), "wb") as stream:
-        stream.setparams((1,2,RATE,0,"NONE","not compressed"))
-        frames = bytearray()
-        for i in range(round(RATE*seconds)):
-            frames.extend(pack("<h",round(32767*sample(i/RATE, i))))
-        stream.writeframes(frames)
+def cave(t, i):
+    phase = tau * t / DURATION
+    hollow = .74 + .15 * cos(phase + .3) + .09 * sin(phase * 3)
+    draft = .52 + .16 * sin(phase * 2 + 1.1) + .1 * cos(phase * 5 + .4)
+    sample = 2.45 * flow[i] * hollow + .39 * breath[i] * draft
+    for onset, gain in SEEPAGE:
+        age = t - onset
+        if 0 <= age < .5:
+            for delay, reflection in ((0, 1.0), (.061, .27), (.147, .12)):
+                wet_age = age - delay
+                if wet_age >= 0:
+                    swatch = int(wet_age * RATE) + int(onset * 173)
+                    sample += (3 * breath[swatch] + flow[swatch]) * gain * reflection * (
+                        exp(-wet_age * 22) * min(wet_age * 420, 1.0))
+    return sample
 
 
-# A seamless 48-second damp air bed. Shape the noise in two broad bands,
-# then add a handful of irregular wet ticks with short filtered reflections.
-rng = Random(1807)
-duration = 48
-count = RATE*duration
-noise = [rng.uniform(-1,1) for _ in range(count)]
-l,m=0.0,0.0
-for n in noise[-18000:]:
-    l=.996*l+.004*n
-    m=.947*m+.053*n
-damp=[]
-for n in noise:
-    l=.996*l+.004*n
-    m=.947*m+.053*n
-    damp.append(2.15*l+.24*m)
-ticks=((2.7,.020),(8.44,.012),(17.9,.021),(19.17,.010),
-       (29.48,.018),(36.08,.015),(43.61,.011))
-
-
-def cave(t,i):
-    room=.68+.16*cos(tau*t/16)+.10*sin(tau*t/24)+.07*sin(tau*t/9.6)
-    air=damp[i]*room*.7 + .016*sin(tau*46*t)*(.62+.16*cos(tau*t/24))
-    for onset,gain in ticks:
-        age=t-onset
-        if 0<=age<.56:
-            for delay,reflection in ((0,1.0),(.076,.29),(.173,.15)):
-                tt=age-delay
-                if tt>=0:
-                    wet = damp[(int(tt*RATE)+12833)%count]*4.7
-                    air+=gain*reflection*wet*exp(-tt*21)*min(tt*950,1.0)
-    return air
-
-
-save("cave-air.wav",duration,cave)
+with wave.open(str(ART / "cave-air.wav"), "wb") as stream:
+    stream.setparams((1, 2, RATE, 0, "NONE", "not compressed"))
+    stream.writeframes(b"".join(pack("<h", round(32767 * cave(i / RATE, i))) for i in range(COUNT)))

@@ -64,7 +64,7 @@ func advance(previous: float) -> void:
 	if previous < AWAKEN_AT and elapsed >= AWAKEN_AT:
 		play(AWAKEN, 0.0)
 	if previous < DESCEND_AT and elapsed >= DESCEND_AT:
-		play(DESCEND, -3.0)
+		play(DESCEND, -6.0)
 	if previous < IMPACT_AT and elapsed >= IMPACT_AT:
 		pedestal.hide()
 		play(IMPACT, 0.0)

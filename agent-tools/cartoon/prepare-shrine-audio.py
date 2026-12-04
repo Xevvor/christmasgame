@@ -54,34 +54,52 @@ def make(name, length, sample, peak):
 
 
 def scrape(t):
-    # Short dry grit catches and releases under an uneven hand turn.
-    i = int(t*RATE)
-    shape = fade(t, .046, .52, .12)
-    grains = sum(exp(-((t-at)/width)**2)*gain for at,width,gain in (
-        (.08,.039,.50),(.17,.032,.48),(.26,.061,.55),(.39,.035,.28)))
-    texture = 6.8*lo[i]+.65*(mid[i]-lo[i])+.045*noise[i]
-    return texture*(.43+grains)*shape+.12*hit(t,.22)
+    # Dry broadband grit rides on four uneven contacts during the hand turn.
+    i = int(t * RATE)
+    bite = sum(exp(-((t - onset) / width)**2) * strength
+               for onset, width, strength in (
+                   (.07, .039, .58), (.14, .018, .27), (.24, .061, .7),
+                   (.36, .031, .45), (.43, .021, .22)))
+    rough = (2.1 * lo[i] + 1.7 * (mid[i] - lo[i]) + .12 * noise[i])
+    chatter = .7 + .30 * abs(mid[i + 731] - mid[i + 449])
+    return rough * bite * chatter * fade(t, .027, .52, .08)
 
 
 def descent(t):
-    # The floor bears a much larger load: slow pressure changes, irregular
-    # low impacts and muffled grit, with little of the small stone's bite.
-    i = int(t*RATE)+6027
-    pressure = .69+.16*sin(tau*(1.15*t+.11*t*t))+.11*sin(tau*2.7*t)
-    weight = (.085*sin(tau*(43*t-.72*t*t))+.035*sin(tau*(57*t-.41*t*t))
-              +3.5*lo[i]+.17*mid[i])*pressure
-    chunks = sum(hit(t-onset,.64)*gain for onset,gain in ((.33,.16),(.91,.20),
-                 (1.52,.23),(2.0,.13),(2.69,.25),(3.10,.19)) if t>=onset)
-    return weight*fade(t,.16,3.55,.19)+chunks
+    # Slow pressure under the floor, broken up by shudders and buried debris.
+    i = int(t * RATE)
+    pressure = .51 + .49 * smooth_contact(t)
+    weight = (10.0 * deep[i] + .55 * lo[i] + .035 * mid[i]) * pressure
+    chunks = 0.0
+    for onset, gain in ((.21, .22), (.66, .13), (1.22, .17), (1.54, .23),
+                        (2.00, .14), (2.49, .24), (2.91, .21), (3.20, .15)):
+        age = t - onset
+        if age >= 0:
+            j = int(age * RATE) + 171
+            chunks += gain * (9.0 * deep[j] + .65 * lo[j]) * exp(-age * 9) * min(age * 75, 1)
+    return (weight + chunks) * fade(t, .19, 3.55, .25)
 
 
-make("rune-stone-turn.wav", .52, scrape, .38)
+def smooth_contact(t):
+    return sum(exp(-((t - onset) / width)**2) * strength
+               for onset, width, strength in ((.34, .27, .61), (1.4, .45, .90),
+                                              (2.44, .41, 1.0), (3.21, .19, .47)))
+
+
+deep = []
+pressure_sample = 0.0
+for sample in lo:
+    pressure_sample = .9965 * pressure_sample + .0035 * sample
+    deep.append(pressure_sample)
+
+
+make("rune-stone-turn.wav", .52, scrape, .31)
 make("rune-stone-match.wav", .66, lambda t: bell(t,932.33)+.3*bell(t-.04,1396.91), .49)
 make("shrine-activate.wav", .80, lambda t: bell(t,392,.74,2.4)+bell(t-.12,587,.62,3)+
      bell(t-.23,783.99,.60,3.0), .54)
 make("shrine-awaken.wav", 1.20, lambda t: rock(t,1.20,862)+sum(hit(t-a,.38)*.25
      for a in (.14,.45,.79) if t>=a), .54)
-make("shrine-descend.wav", 3.55, descent, .43)
+make("shrine-descend.wav", 3.55, descent, .37)
 make("shrine-impact.wav", .82, lambda t: hit(t,1.1)+(.22*hit(t-.13,.45) if t>.13 else 0), .72)
 make("shrine-reveal.wav", 1.12, lambda t: bell(t,523.25,.84,3.0)+bell(t-.13,659.25,.75,3.4)+
      bell(t-.26,783.99,.81,3.1)+bell(t-.38,1046.5,.67,3.8), .56)

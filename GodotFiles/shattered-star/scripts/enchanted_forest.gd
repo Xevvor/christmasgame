@@ -113,7 +113,7 @@ func populate() -> void:
 		engravings.append(symbol)
 
 	configure_sound(chime, CHIME, -3.0)
-	configure_sound(scrape, SCRAPE, -5.0)
+	configure_sound(scrape, SCRAPE, -8.0)
 	scrape.max_polyphony = 3
 	chime.max_polyphony = 3
 	rotation_fx.z_index = 2
