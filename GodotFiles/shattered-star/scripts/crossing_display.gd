@@ -27,6 +27,8 @@ func _enter_tree() -> void:
 	$WorldDisplay/WorldViewport.set_meta(&"dialogue_overlay", $DialogueOverlay)
 
 func _ready() -> void:
+	get_window().size_changed.connect(update_fullscreen_scale, CONNECT_DEFERRED)
+	update_fullscreen_scale()
 	area.travel_requested.connect(travel)
 	fade.size = Vector2(384, 216)
 	fade.color = Color("#181626")
@@ -54,6 +56,12 @@ func save_shards(_id: int) -> void:
 	var result := ProgressStore.save_progress(save_path, shards)
 	if result != OK:
 		push_warning("Could not save shard progress: " + error_string(result))
+
+func update_fullscreen_scale() -> void:
+	var window := get_window()
+	# Fit the complete frame on displays such as 720p that need a fractional step.
+	var fullscreen := window.mode == Window.MODE_FULLSCREEN or window.mode == Window.MODE_EXCLUSIVE_FULLSCREEN
+	window.content_scale_stretch = Window.CONTENT_SCALE_STRETCH_FRACTIONAL if fullscreen else Window.CONTENT_SCALE_STRETCH_INTEGER
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventKey and event.physical_keycode == KEY_R and event.alt_pressed:
