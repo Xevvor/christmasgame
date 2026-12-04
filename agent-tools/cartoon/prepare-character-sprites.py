@@ -31,12 +31,12 @@ CAST = {
 }
 
 # Player: roll onto a rounded boot, compress, then lift the trailing heel.
-PLAYER_STEPS = [(5, 0), (2, 0), (-2, 0), (-5, 1),
-                (-4, 3), (-2, 4), (1, 3), (4, 1)]
-PLAYER_BOB = [0, 1, 0, -1, 0, 1, 0, -1]
+PLAYER_STEPS = [(4, 0), (1, 0), (-2, 0), (-4, 1),
+                (-3, 3), (0, 4), (2, 3), (3, 1)]
+PLAYER_BOB = [0, 1, 0, 0, 0, 1, 0, 0]
 # Villagers: a low toe clearance and near-level shoulders keep the pace casual.
-NPC_STEPS = [(4, 0), (0, 0), (-4, 0), (-3, 1), (0, 2), (3, 1)]
-NPC_BOB = [0, 0, 1, 0, 0, 1]
+NPC_STEPS = [(3, 0), (0, 0), (-3, 0), (-2, 1), (0, 1), (2, 0)]
+NPC_BOB = [0, 0, 0, 0, 0, 0]
 TRAVEL = {"right": (1, 0), "down": (0, 1), "up": (0, -1),
           "down_right": (.707, .707), "up_right": (.707, -.707)}
 FRAME_HEIGHT = 38
@@ -136,7 +136,7 @@ def walking_cel(name, direction, column):
         for _, leg, hip_x, x, y in sorted(feet):
             bent = active and y < 28
             knee_x = round((hip_x+x)/2) + (round(forward_x) if bent else 0)
-            knee_y = min(hem + 2, y - 2)
+            knee_y = min(hem + (1 if bent else 2), y - 2)
             d.line([(hip_x,hem-2),(knee_x,knee_y),(x,y-1)],fill=INK,width=4)
             toe = 2 if horizontal else 1
             d.polygon([(x-2,y-2),(x+1,y-2),(x+toe,y-1),(x+toe,y),
@@ -187,10 +187,10 @@ def walking_cel(name, direction, column):
         end_y = top+6
         if walk and active:
             end_x += round(swing*forward_x*.46)
-            end_y += round(swing*forward_y*.32) - (1 if swing > 1 else 0)
+            end_y += round(swing*forward_y*.40) - (2 if swing > 1 else 0)
         elif walk:
-            end_x = min(20, end_x + round(swing*forward_x*.20))
-            end_y += round(swing*forward_y*.18)
+            end_x = min(20, end_x + round(swing*forward_x*.23))
+            end_y += 1
         end = (end_x, end_y)
         d.line([(x,top+2),(end[0],end[1]-1),end],fill=INK,width=4)
         d.line([(x,top+2),(end[0],end[1]-1)],fill=low if arm==1 else high,width=2)

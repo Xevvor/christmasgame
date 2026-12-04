@@ -188,7 +188,7 @@ func build_player() -> void:
 	player = Player.new()
 	player.name = "Player"
 	player.position = entrances[entrance]
-	player.dress(PLAYER_ART, PLAYER_DIAGONALS, 4.5)
+	player.dress(PLAYER_ART, PLAYER_DIAGONALS, 3.75)
 	add_ground_detail(player, 5)
 	world.add_child(player)
 	var camera := Camera2D.new()
@@ -206,7 +206,7 @@ func add_villager(person: String, art: Texture2D, diagonals: Texture2D, point: V
 	npc.display_name = person
 	npc.lines.assign(lines)
 	npc.voice_pitch = pitch
-	npc.dress(art, diagonals, 4.0)
+	npc.dress(art, diagonals, 3.5)
 	add_ground_detail(npc, 5)
 	world.add_child(npc)
 	villagers.append(npc)
