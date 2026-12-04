@@ -62,3 +62,12 @@ func add_icicle(point: Vector2, height: float, warning_radius: float) -> void:
 	icicle.trigger_radius = warning_radius
 	icicles.append(icicle)
 	world.add_child(icicle)
+
+
+func can_use_sleigh() -> bool:
+	if not super():
+		return false
+	for icicle in icicles:
+		if icicle.phase == Icicle.Phase.SHAKING or icicle.phase == Icicle.Phase.FALLING:
+			return false
+	return true

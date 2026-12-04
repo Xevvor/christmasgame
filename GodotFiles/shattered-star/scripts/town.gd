@@ -20,7 +20,8 @@ var tree_time := 0.0
 
 func _init() -> void:
 	area_title = "Žibintų miestelis"
-	entrances = {&"start": Vector2(231, 184), &"east": Vector2(604, 207), &"west": Vector2(36, 251)}
+	entrances = {&"start": Vector2(231, 184), &"east": Vector2(604, 207), &"west": Vector2(36, 251),
+		&"sleigh": Vector2(244, 228)}
 	exit_rect = Rect2(620, 189, 20, 39)
 	destination = "res://winter_crossing.tscn"
 	destination_entrance = &"west"

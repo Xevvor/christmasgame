@@ -65,6 +65,7 @@ var incoming_player: Player
 var entrance := &"start"
 var transitioning := false
 var journal_open := false
+var scripted_lock := false
 var area_title := "Žiemos kryžkelė"
 var entrances := {&"start": Vector2(194, 205), &"east": Vector2(604, 207)}
 var exit_rect := Rect2(620, 189, 20, 39)
@@ -362,7 +363,7 @@ func nearest_sign(npc: Villager) -> Dictionary:
 	return result
 
 func _process(delta: float) -> void:
-	if transitioning or journal_open:
+	if transitioning or journal_open or scripted_lock:
 		return
 	reopen_delay = maxf(0.0, reopen_delay - delta)
 	if speaker != null:
@@ -389,7 +390,7 @@ func _input(event: InputEvent) -> void:
 		var full := DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED if full else DisplayServer.WINDOW_MODE_FULLSCREEN)
 		return
-	if journal_open:
+	if journal_open or scripted_lock:
 		return
 	if sign_reader.visible:
 		if not event.is_echo() and (event.is_action_pressed("interact") or event.is_action_pressed("ui_cancel")):
@@ -474,8 +475,12 @@ func end_dialogue() -> void:
 	player.input_locked = false
 	help_hint.visible = not controls_card.visible
 
+func can_use_sleigh() -> bool:
+	return (not transitioning and not journal_open and not scripted_lock and speaker == null
+		and not sign_reader.visible and not player.input_locked and player.stagger_left <= 0.0)
+
 func _physics_process(_delta: float) -> void:
-	if transitioning or journal_open:
+	if transitioning or journal_open or scripted_lock:
 		return
 	if not destination.is_empty() and exit_rect.has_point(player.position):
 		travel_requested.emit(destination, destination_entrance)

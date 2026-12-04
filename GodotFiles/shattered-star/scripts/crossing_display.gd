@@ -1,12 +1,16 @@
 extends Node
 
 const ShardProgress := preload("res://scripts/shard_progress.gd")
+const ProgressStore := preload("res://scripts/progress_store.gd")
+const SleighTravel := preload("res://scripts/sleigh_travel.gd")
 const ShardJournal := preload("res://scripts/shard_journal.gd")
 const AreaScroll := preload("res://scripts/area_scroll.gd")
 
 @onready var viewport: SubViewport = $WorldDisplay/WorldViewport
 @onready var area: Node2D = $WorldDisplay/WorldViewport/LanternTown
 var shards := ShardProgress.new()
+var save_path := ProgressStore.SAVE_PATH
+var sleigh := SleighTravel.new()
 var journal := ShardJournal.new()
 var journal_previous_lock := false
 var scroll := AreaScroll.new()
@@ -14,6 +18,7 @@ var fade := ColorRect.new()
 var changing := false
 
 func _enter_tree() -> void:
+	shards = ProgressStore.load_progress(save_path, shards)
 	$WorldDisplay/WorldViewport/LanternTown.shards = shards
 	$WorldDisplay/WorldViewport.set_meta(&"dialogue_overlay", $DialogueOverlay)
 
@@ -34,8 +39,25 @@ func _ready() -> void:
 	$DialogueOverlay.add_child(journal)
 	journal.attach_notice($DialogueOverlay)
 
+	sleigh.name = "MagicSleigh"
+	sleigh.display = self
+	sleigh.unlocked = shards.sleigh_unlocked()
+	$DialogueOverlay.add_child(sleigh)
+	shards.collected.connect(save_shards)
+	shards.collected.connect(sleigh.on_collection)
+
+func save_shards(_id: int) -> void:
+	var result := ProgressStore.save_progress(save_path, shards)
+	if result != OK:
+		push_warning("Could not save shard progress: " + error_string(result))
+
 func _input(event: InputEvent) -> void:
-	if changing or event.is_echo():
+	if changing:
+		return
+	if sleigh.handle_input(event):
+		get_viewport().set_input_as_handled()
+		return
+	if event.is_echo() or sleigh.blocks_area():
 		return
 	var toggle := event.is_action_pressed("star_progress")
 	if journal.visible and (toggle or event.is_action_pressed("ui_cancel")):
@@ -51,8 +73,8 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 
-func travel(destination: String, entrance: StringName) -> void:
-	if changing or journal.visible:
+func travel(destination: String, entrance: StringName, magical := false) -> void:
+	if changing or journal.visible or (sleigh.blocks_area() and not magical):
 		return
 	var scene := load(destination) as PackedScene
 	if scene == null:
@@ -60,7 +82,7 @@ func travel(destination: String, entrance: StringName) -> void:
 	changing = true
 	area.prepare_departure()
 	scroll.close_for_travel()
-	await create_tween().tween_property(fade, "modulate:a", 1.0, 0.18).finished
+	await create_tween().tween_property(fade, "modulate:a", 1.0, 0.52 if magical else 0.18).finished
 	var old := area
 	area = scene.instantiate()
 	area.entrance = entrance
@@ -71,7 +93,7 @@ func travel(destination: String, entrance: StringName) -> void:
 	area.travel_requested.connect(travel)
 	old.queue_free()
 	scroll.arrive(area.area_title)
-	await create_tween().tween_property(fade, "modulate:a", 0.0, 0.20).finished
+	await create_tween().tween_property(fade, "modulate:a", 0.0, 0.55 if magical else 0.20).finished
 	area.transitioning = false
 	area.player.input_locked = false
 	changing = false

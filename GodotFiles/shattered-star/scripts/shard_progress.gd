@@ -15,6 +15,12 @@ var forest_shrine_open := false
 func _init(saved_mask := 0) -> void:
 	_mask = saved_mask & VALID_MASK
 
+static func unlocks_sleigh(id: int) -> bool:
+	return id == OLD_SPRUCE or id == FOREST_SHRINE
+
+func sleigh_unlocked() -> bool:
+	return has_shard(OLD_SPRUCE) or has_shard(FOREST_SHRINE)
+
 func snapshot() -> int:
 	return _mask
 

@@ -174,7 +174,7 @@ func _process(delta: float) -> void:
 	rune_hint.track(stones[rune] if rune >= 0 else null, delta)
 
 func _input(event: InputEvent) -> void:
-	if not transitioning and not journal_open and event.is_action_pressed("interact") and not event.is_echo():
+	if not transitioning and not journal_open and not scripted_lock and event.is_action_pressed("interact") and not event.is_echo():
 		var rune := nearest_rune()
 		if rune >= 0:
 			rotate_rune(rune)
@@ -240,6 +240,9 @@ func reveal_shard() -> void:
 	pedestal.hide()
 	pedestal_wall.queue_free()
 	place_shard(ShardProgress.FOREST_SHRINE, SHRINE_FOOT)
+
+func can_use_sleigh() -> bool:
+	return super() and not opening and not turning.has(true)
 
 func prepare_departure() -> void:
 	if opening:
