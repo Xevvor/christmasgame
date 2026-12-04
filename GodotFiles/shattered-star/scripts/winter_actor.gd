@@ -3,13 +3,15 @@ extends CharacterBody2D
 const DIRECTIONS := ["down", "right", "up", "left", "down_right", "up_right", "up_left", "down_left"]
 const ANGLE_ROWS := [1, 4, 0, 7, 3, 6, 2, 5]
 const FRAME_SIZE := Vector2i(24, 38)
-const WALK_FRAMES := 6
-const DISTANCE_PER_POSE := 6.0
 var facing := 0
 var stride_distance := 0.0
+var walk_frames: int
+var distance_per_pose: float
 var sprite: AnimatedSprite2D
 
-func dress(sheet: Texture2D, diagonals: Texture2D) -> void:
+func dress(sheet: Texture2D, diagonals: Texture2D, step_spacing: float) -> void:
+	walk_frames = floori(float(sheet.get_width()) / FRAME_SIZE.x) - 3
+	distance_per_pose = step_spacing
 	var frames := SpriteFrames.new()
 	frames.remove_animation("default")
 	for row in range(DIRECTIONS.size()):
@@ -17,7 +19,7 @@ func dress(sheet: Texture2D, diagonals: Texture2D) -> void:
 			var animation := animation_name(row, walking)
 			frames.add_animation(animation)
 			frames.set_animation_speed(animation, 4.0)
-			for column in range(3, 3 + WALK_FRAMES) if walking else range(3):
+			for column in range(3, 3 + walk_frames) if walking else range(3):
 				var frame := AtlasTexture.new()
 				frame.atlas = sheet if row < 4 else diagonals
 				frame.region = Rect2i(Vector2i(column, row % 4) * FRAME_SIZE, FRAME_SIZE)
@@ -58,11 +60,11 @@ func animate(motion: Vector2) -> void:
 
 	# Keep the same support foot when changing heading, and advance only
 	# when the body actually travels, including on snow and along walls.
-	stride_distance = fposmod(stride_distance + motion.length(), DISTANCE_PER_POSE * WALK_FRAMES)
+	stride_distance = fposmod(stride_distance + motion.length(), distance_per_pose * walk_frames)
 	if next != sprite.animation:
 		sprite.pause()
 		sprite.animation = next
-	sprite.frame = int(stride_distance / DISTANCE_PER_POSE)
+	sprite.frame = int(stride_distance / distance_per_pose)
 
 func animation_name(row: int, walking: bool) -> StringName:
 	return StringName(("walk_" if walking else "idle_") + DIRECTIONS[row])

@@ -30,10 +30,13 @@ CAST = {
         ("#ad645c","#e5a487"),("#294c56","#427a7e","#76aaa4"),"#573b51", 7,6,16,24),
 }
 
-# Midpoints of three planted poses, followed by toe-off, pass and reach.
-# The planted boot moves back six pixels per pose as the actor moves forward.
-STEPS = [(6, 0), (0, 0), (-6, 0), (-5, 2), (-1, 3), (4, 2)]
-BOB = [0, 1, 0, 0, 1, 0]
+# Player: roll onto a rounded boot, compress, then lift the trailing heel.
+PLAYER_STEPS = [(5, 0), (2, 0), (-2, 0), (-5, 1),
+                (-4, 3), (-2, 4), (1, 3), (4, 1)]
+PLAYER_BOB = [0, 1, 0, -1, 0, 1, 0, -1]
+# Villagers: a low toe clearance and near-level shoulders keep the pace casual.
+NPC_STEPS = [(4, 0), (0, 0), (-4, 0), (-3, 1), (0, 2), (3, 1)]
+NPC_BOB = [0, 0, 1, 0, 0, 1]
 TRAVEL = {"right": (1, 0), "down": (0, 1), "up": (0, -1),
           "down_right": (.707, .707), "up_right": (.707, -.707)}
 FRAME_HEIGHT = 38
@@ -107,7 +110,11 @@ def walking_cel(name, direction, column):
     back=direction.startswith("up")
     walk=column>=3
     frame=column-3 if walk else 0
-    rise=BOB[frame] if walk else (1 if column==2 else 0)
+    active = name == "traveler"
+    steps = PLAYER_STEPS if active else NPC_STEPS
+    bob = PLAYER_BOB if active else NPC_BOB
+    half_cycle = len(steps)//2
+    rise = bob[frame] if walk else (1 if column==2 else 0)
     im=Image.new("RGBA",(24,FRAME_HEIGHT))
     d=ImageDraw.Draw(im)
     low, mid, high=outfit.coat
@@ -118,7 +125,7 @@ def walking_cel(name, direction, column):
         forward_x, forward_y = TRAVEL[direction]
         feet = []
         for leg, sign in enumerate((-1, 1)):
-            reach, lift = STEPS[(frame+leg*3)%6]
+            reach, lift = steps[(frame+leg*half_cycle)%len(steps)]
             hip_x = (12 if side else midx) + sign*(1 if side else 2)
             sole_x = hip_x + round(reach*forward_x)
             # Camera depth staggers the two boots even during a passing pose.
@@ -127,8 +134,9 @@ def walking_cel(name, direction, column):
             feet.append((sole_y+lift, leg, hip_x, sole_x, sole_y))
 
         for _, leg, hip_x, x, y in sorted(feet):
-            knee_x = round((hip_x+x)/2)
-            knee_y = min(hem+2, y-2)
+            bent = active and y < 28
+            knee_x = round((hip_x+x)/2) + (round(forward_x) if bent else 0)
+            knee_y = min(hem + 2, y - 2)
             d.line([(hip_x,hem-2),(knee_x,knee_y),(x,y-1)],fill=INK,width=4)
             toe = 2 if horizontal else 1
             d.polygon([(x-2,y-2),(x+1,y-2),(x+toe,y-1),(x+toe,y),
@@ -171,19 +179,25 @@ def walking_cel(name, direction, column):
     for arm in (0,1):
         if side and arm==0:
             continue
-        swing=STEPS[(frame+(1-arm)*3)%6][0] if walk else 0
+        swing=steps[(frame+(1-arm)*half_cycle)%len(steps)][0] if walk else 0
         sign=-1 if arm==0 else 1
         x=midx+sign*(shoulder-1)
         forward_x, forward_y = TRAVEL[direction]
-        end_x = min(20, x + (0 if side else sign) + round(swing*forward_x*.36)) if walk else x + (0 if side else sign)
-        end_y = top+6+round(swing*forward_y*.26) if walk else top+6
+        end_x = x + (0 if side else sign)
+        end_y = top+6
+        if walk and active:
+            end_x += round(swing*forward_x*.46)
+            end_y += round(swing*forward_y*.32) - (1 if swing > 1 else 0)
+        elif walk:
+            end_x = min(20, end_x + round(swing*forward_x*.20))
+            end_y += round(swing*forward_y*.18)
         end = (end_x, end_y)
         d.line([(x,top+2),(end[0],end[1]-1),end],fill=INK,width=4)
         d.line([(x,top+2),(end[0],end[1]-1)],fill=low if arm==1 else high,width=2)
         d.point(end,fill=outfit.trim if name=="elin" else mid)
-    head(d,name,outfit,direction,2 if side else horizontal,9+rise)
+    head(d,name,outfit,direction,2 if side else horizontal,9+max(0,rise))
     # The loose end trails the body rise by one cel.
-    lag=BOB[(frame-1)%6] if walk else (1 if column else 0)
+    lag=bob[(frame-1)%len(bob)] if walk else (1 if column else 0)
     x=12+(2 if horizontal else 0)
     y=19+rise
     d.line([(x-5,y-1),(x-2,y),(x+2,y),(x+5,y-1)],fill=INK,width=3)
@@ -200,9 +214,10 @@ def paint(name):
     for diagonal, directions in enumerate((
         ("down","right","up","left"),("down_right","up_right","up_left","down_left")
     )):
-        im=Image.new("RGBA",(216,4*FRAME_HEIGHT))
+        columns = 3 + len(PLAYER_STEPS if name == "traveler" else NPC_STEPS)
+        im=Image.new("RGBA",(24*columns,4*FRAME_HEIGHT))
         for row,direction in enumerate(directions):
-            for column in range(9):
+            for column in range(columns):
                 im.paste(walking_cel(name,direction,column),(24*column,FRAME_HEIGHT*row))
         stem=name+("-diagonal" if diagonal else "")
         if name=="ruta":
