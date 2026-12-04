@@ -9,8 +9,8 @@ const ART := preload("res://art/cartoon/icicle-cave/hanging-icicle.png")
 const WARNING := preload("res://art/audio/icicle-warning.wav")
 const SHATTER := preload("res://art/audio/icicle-shatter.wav")
 const SHAKE_TIME := 1.0
-const FALL_TIME := 0.19
-const IMPACT_RADIUS := 14.0
+const FALL_TIME := 0.15
+const IMPACT_RADIUS := 19.0
 const BURST_TIME := 0.36
 const FLECKS: Array[Vector2] = [
 	Vector2(-17, -8), Vector2(-11, 6), Vector2(-5, -12), Vector2(4, -15),
@@ -50,7 +50,7 @@ func _physics_process(delta: float) -> void:
 			if elapsed + 0.000001 >= FALL_TIME:
 				var hit := close_to_player(IMPACT_RADIUS)
 				if hit:
-					target.stagger(0.45)
+					target.stagger(0.55)
 				change_phase(Phase.SHATTERING)
 				play_sound(SHATTER)
 				impacted.emit(hit)
@@ -77,12 +77,16 @@ func draw_impact_mark() -> void:
 	if phase >= Phase.SHATTERING:
 		return
 	var tint := Color("#212e4d59")
-	var rim := Color("#cbe4e885")
+	var urgent := 1.0 if phase == Phase.FALLING else clampf(elapsed / SHAKE_TIME, 0.0, 1.0)
+	var rim := Color("#e8f3ffc9").lerp(Color("#ffcf99"), urgent)
 	if phase == Phase.HANGING:
 		mark.draw_circle(Vector2.ZERO, 5.0, Color("#24375445"))
 		return
 	mark.draw_circle(Vector2.ZERO, IMPACT_RADIUS, tint)
-	mark.draw_arc(Vector2.ZERO, IMPACT_RADIUS, 0.0, TAU, 20, rim, 1.0)
+	mark.draw_arc(Vector2.ZERO, IMPACT_RADIUS, 0.0, TAU, 24, rim, 1.0)
+	var inner := Color(rim, 0.28 + urgent * 0.29)
+	mark.draw_arc(Vector2.ZERO, lerpf(3.0, IMPACT_RADIUS - 2.0, urgent),
+		0.0, TAU, 20, inner, 1.0)
 
 func _draw() -> void:
 	var socket := Vector2(0, -hang_height - ART.get_height())
@@ -105,7 +109,7 @@ func _draw() -> void:
 	if phase <= Phase.FALLING:
 		var offset := Vector2.ZERO
 		if phase == Phase.SHAKING:
-			offset.x = roundf(sin(elapsed * 46.0) * (1.0 + elapsed))
+			offset.x = roundf(sin(elapsed * 55.0) * (1.0 + elapsed * 3.0))
 		elif phase == Phase.FALLING:
 			offset.y = roundf(hang_height * pow(minf(elapsed / FALL_TIME, 1.0), 1.7))
 		draw_texture(ART, socket + Vector2(-8, 0) + offset)

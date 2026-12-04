@@ -42,12 +42,12 @@ func populate() -> void:
 	air.play()
 
 	# Roomy teaching lane, then two bends and the return shelf.
-	add_icicle(Vector2(536, 253), 27.0, 50.0)
-	add_icicle(Vector2(411, 277), 25.0, 44.0)
-	add_icicle(Vector2(296, 260), 34.0, 42.0)
-	add_icicle(Vector2(133, 216), 36.0, 41.0)
-	add_icicle(Vector2(231, 125), 23.0, 42.0)
-	add_icicle(Vector2(373, 106), 31.0, 44.0)
+	add_icicle(Vector2(536, 253), 27.0, 75.0)
+	add_icicle(Vector2(411, 277), 25.0, 73.0)
+	add_icicle(Vector2(296, 260), 34.0, 72.0)
+	add_icicle(Vector2(133, 216), 36.0, 70.0)
+	add_icicle(Vector2(231, 125), 23.0, 72.0)
+	add_icicle(Vector2(373, 106), 31.0, 73.0)
 	build_player()
 	player.update_facing(Vector2.LEFT)
 	player.animate(Vector2.ZERO)
