@@ -53,19 +53,35 @@ def make(name, length, sample, peak):
         stream.writeframes(b"".join(pack("<h",round(value*gain*32767)) for value in raw))
 
 
+def scrape(t):
+    # Short dry grit catches and releases under an uneven hand turn.
+    i = int(t*RATE)
+    shape = fade(t, .046, .52, .12)
+    grains = sum(exp(-((t-at)/width)**2)*gain for at,width,gain in (
+        (.08,.039,.50),(.17,.032,.48),(.26,.061,.55),(.39,.035,.28)))
+    texture = 6.8*lo[i]+.65*(mid[i]-lo[i])+.045*noise[i]
+    return texture*(.43+grains)*shape+.12*hit(t,.22)
+
+
 def descent(t):
-    chunks = sum(hit(t-onset,.48)*gain for onset,gain in ((.26,.36),(.82,.31),
-                 (1.39,.40),(1.85,.30),(2.42,.37),(3.04,.46),(3.27,.33)) if t>=onset)
-    return rock(t,3.55,8575)+chunks
+    # The floor bears a much larger load: slow pressure changes, irregular
+    # low impacts and muffled grit, with little of the small stone's bite.
+    i = int(t*RATE)+6027
+    pressure = .69+.16*sin(tau*(1.15*t+.11*t*t))+.11*sin(tau*2.7*t)
+    weight = (.085*sin(tau*(43*t-.72*t*t))+.035*sin(tau*(57*t-.41*t*t))
+              +3.5*lo[i]+.17*mid[i])*pressure
+    chunks = sum(hit(t-onset,.64)*gain for onset,gain in ((.33,.16),(.91,.20),
+                 (1.52,.23),(2.0,.13),(2.69,.25),(3.10,.19)) if t>=onset)
+    return weight*fade(t,.16,3.55,.19)+chunks
 
 
-make("rune-stone-turn.wav", .52, lambda t: rock(t,.52)+.23*hit(t,.27), .62)
+make("rune-stone-turn.wav", .52, scrape, .38)
 make("rune-stone-match.wav", .66, lambda t: bell(t,932.33)+.3*bell(t-.04,1396.91), .49)
 make("shrine-activate.wav", .80, lambda t: bell(t,392,.74,2.4)+bell(t-.12,587,.62,3)+
      bell(t-.23,783.99,.60,3.0), .54)
 make("shrine-awaken.wav", 1.20, lambda t: rock(t,1.20,862)+sum(hit(t-a,.38)*.25
      for a in (.14,.45,.79) if t>=a), .54)
-make("shrine-descend.wav", 3.55, descent, .63)
+make("shrine-descend.wav", 3.55, descent, .43)
 make("shrine-impact.wav", .82, lambda t: hit(t,1.1)+(.22*hit(t-.13,.45) if t>.13 else 0), .72)
 make("shrine-reveal.wav", 1.12, lambda t: bell(t,523.25,.84,3.0)+bell(t-.13,659.25,.75,3.4)+
      bell(t-.26,783.99,.81,3.1)+bell(t-.38,1046.5,.67,3.8), .56)

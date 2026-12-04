@@ -37,7 +37,7 @@ func populate() -> void:
 	loop.loop_mode = AudioStreamWAV.LOOP_FORWARD
 	loop.loop_end = roundi(loop.get_length() * loop.mix_rate)
 	air.stream = loop
-	air.volume_db = -14
+	air.volume_db = -11
 	add_child(air)
 	air.play()
 
