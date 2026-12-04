@@ -35,3 +35,7 @@ Rūtos dovaną tebeįjungia tik paskutinis pasirinkimas. Elės paaiškinimas api
 ## Varveklių ola
 
 Vakarinis Žibintų miestelio takas ir rytinė olos anga sudaro abipusį perėjimą. Olą sudaro vingiuotas takas iki užšalusios kaskados. Pirmos iškyšos plati aikštelė leidžia pamatyti įspėjimą ir atsitraukti. Kituose vingiuose veikia ta pati taisyklė. Smūgis trumpam sustabdo judesį. Nukritę varvekliai lieka sudužę iki kito įėjimo į olą.
+
+## v0.0.14 · Ėjimo ritmas
+
+Šešios kiekvienos krypties pozos keičiamos pagal tikrą veikėjo poslinkį po susidūrimų, kas šešis nueitus pikselius. Posūkis einant išlaiko žingsnio fazę. Sustojus rodoma ramybės animacija.

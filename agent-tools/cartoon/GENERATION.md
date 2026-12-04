@@ -45,3 +45,5 @@ Nuo v0.0.12 vykdykite `python agent-tools/cartoon/prepare-character-sprites.py` 
 ## Varveklių olos ištekliai
 
 `python agent-tools/cartoon/prepare-icicle-cave.py` atkuria originalius olos ir varveklio PNG, tako kraštus atitinkančią susidūrimo sceną bei du sintezuotus WAV failus. Tako kontūras aprašytas vienoje vietoje ir naudojamas ledui nupiešti bei sienų kraštams nustatyti. DI naudotas piešiniams, garsų sintezei, programavimui ir patikroms.
+
+v0.0.14 veikėjų atlasuose celės matmenys yra 24 × 38 px. Papildoma vieta po esama atrama leidžia nupiešti ištiestą batą išlaikant ankstesnę viršutinę celės padėtį ir ramybės piešinius. Kiekvienos krypties eilutėje yra trys ramybės ir šešios ėjimo celės. „Varveklių olos“ dekoras tebėra įpieštas į `passage.png`. Jį atkuria `prepare-icicle-cave.py`, o dekoracijų atramos remiasi esamu uolų kontūru.

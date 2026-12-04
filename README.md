@@ -1,6 +1,6 @@
 # Shattered Star · Sudužusi žvaigždė
 
-**v0.0.13** – kalėdinio nuotykių žaidimo pradžia, kuriama konkursui „TECHIN Kalėdų vibe coding 2026“.
+**v0.0.14** – kalėdinio nuotykių žaidimo pradžia, kuriama konkursui „TECHIN Kalėdų vibe coding 2026“.
 
 Gruodžio 23-iosios naktį virš Kalėdų Senelio dirbtuvių užgeso Kelrodė žvaigždė. Grinčas ją suskaldė į dvylika šukių. Jas reikia surasti iki Kūčių vidurnakčio, kad elniai vėl rastų kelią. Ką Kalėdų Senelis padarė prieš penkiasdešimt metų, tebėra paslaptis.
 

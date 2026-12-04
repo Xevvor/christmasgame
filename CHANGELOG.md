@@ -1,5 +1,11 @@
 # Pakeitimų žurnalas
 
+## v0.0.14 · Ėjimo, dialogo ženklo ir olos apdaila
+
+- Perpieštos Keliautojo, Rūtos, Elės ir Miko ėjimo pozos visomis aštuoniomis kryptimis. Atraminis batas remiasi į žemę, o priešinga ranka juda kartu su žingsniu. Animacijos tempą lemia nueitas atstumas, tad pusnyse sulėtėja ir žingsniai.
+- Dialogo tęsinio raidė E glotniai atvaizduojama ekrano raiška. Ženklo rėmelis, fonas, rodyklė, vieta ir išryškėjimas išlaikyti.
+- Smulkūs varvekliai pritvirtinti prie uolų briaunų. Grindų ledo kristalų pagrindai pereina į ledą ir uolą.
+
 ## v0.0.13 · Varveklių ola
 
 - Vakarinis Žibintų miestelio takas veda į Varveklių olą. Originaliame piešinyje ledą supa skalūno uolų sluoksniai, ties anga matyti sniegas, o takas baigiasi užšalusia kaskada.

@@ -1,3 +1,15 @@
+## v0.0.14 · Vaizdo apdailos patikra
+
+- Ankstesnė ėjimo animacija naudojo pastovų kadrų dažnį, o įstrižų batų eiga nesutapo su poslinkiu. Šešios kiekvienos krypties pozos dabar keičiamos kas šešis nueitus pikselius. Perpieštos atramos, keliai, rankų mostai ir batų kontūrai. Keičiant kryptį išlaikoma žingsnio fazė, sustojus grįžtama į esamą ramybės animaciją. Patikrintos 288 vientisos celės ir patvirtinta, kad 96 ramybės celės pikseliais sutampa su v0.0.13.
+- Tęsinio raidė naudojo fiksuotą šrifto rastravimo mastelį ir artimiausio kaimyno filtravimą. Tik šiai raidei pritaikytas numatytasis šrifto rastravimas pagal ekrano mastelį ir tiesinis filtravimas. Ženklo matmenys bei atramos taškas skaičiuojami pagal ankstesnį šriftą. Palyginus Rūtos pokalbio kadrus 1920 × 1080 raiška, ženklo ribose pakitę pikseliai rasti tik raidės plote.
+- Smulkūs varvekliai buvo piešiami pagal grindų kontūrą, keliais pikseliais žemiau uolų briaunos. Dabar jų šaknys dengia briauną ir seka uolos gylį. Stambesniems kristalams perpiešti ledo pagrindai ir vietiniai sąlyčio šešėliai ties grindų bei uolos sandūra. Olos piešinys peržiūrėtas 1920 × 1080 raiška ties įėjimu, abiejuose vingiuose ir prie kaskados.
+- Su „Godot 4.7.2“ ir „Compatibility“ išbandytos aštuonios kryptys, posūkis nenustojant eiti, sustojimas ir pakartotinis startas. Atskiroje patikroje išmatuotas 76 px/s Keliautojo greitis ir 25 px/s Miko patrulis. „Klampiose pusnyse“ patikrintas 38 px/s greitis ir žingsnio fazės atitikimas nueitam atstumui. Patikrinti šeši 60 fizikos žingsnių perspėjimai, smūgis, penki išvengti smūgiai, sustingimas, judėjimo atkūrimas ir varveklių atkūrimas grįžus į olą. Bandymų scenarijus naudojo paruoštus žaidėjo pradžios taškus. Įėjimo ir išėjimo patikroje naudoti judėjimo veiksmai.
+- DI padėjo rengti žingsnių ir olos dekoracijų piešinius, programinį kodą ir patikras. Vaizdo įrodymai laikomi vietinėje darbo kopijoje.
+
+### Sesijos perdavimas
+
+Tolesniam etapui atidėti Užburto eglių miško vaizdai, galvosūkiai, naujos vietovės ir mechanikos. Krintančių varveklių taisyklės bei olos takas lieka v0.0.13 versijos. Šešių pozų pikselinė animacija išlaiko atskirus atramos kadrus, todėl tarp jų matomas pikselių žingsnis. Visas ekranas patikrintas 1920 × 1080 raiška.
+
 ## v0.0.13 · Varveklių olos patikra
 
 - Su „Godot 4.7.2“ išbandytas perėjimas iš miestelio vakarinio tako į olą, kelias iki kaskados, grįžimas ir pakartotinis įėjimas. Artimiausias paruoštų taškų maršrutas iki kaskados ir atgal truko apie 25 sekundes. Pirmo žaidėjo bandymo trukmė atskirai nematuota.

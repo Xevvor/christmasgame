@@ -15,3 +15,5 @@ v0.0.8 pergamento garsai, įrėžtų antraščių pikselinės raidės ir naujų 
 Miestelio pastatai, tvoros, eglės kadrai, Rūtos piešiniai, dangaus žurnalas ir šukės dalelių grafika sukurti šiam projektui. Rūtos dialogui ir toliau naudojamas esamas projekto balsą imituojantis garso išteklius.
 
 v0.0.13 olos, varveklių, veikėjų, portretų ir sąsajos piešiniai bei nauji garsai parengti šiam projektui. Žaidimo ekrano vaizdai užfiksuoti iš veikiančio projekto. Išoriniai vaizdiniai pavyzdžiai naudoti analizei ir į saugyklą neįtraukti. Kuriant originalius išteklius naudoti DI įrankiai.
+
+v0.0.14 originalios ėjimo pozos ir Varveklių olos dekoracijų pataisos rengtos su DI pagalba. Judesio atskaitai naudotos [Slynyrd aštuonių krypčių animacijos studijos](https://www.slynyrd.com/blog/2025/3/24/pixelblog-55-top-down-character-animation) ir [„Moonlighter“ oficialus žaidimo pristatymas](https://www.youtube.com/watch?v=81FJurvZuOg). Žaidime naudojami originalūs projekto piešiniai.
